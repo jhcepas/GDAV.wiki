@@ -64,7 +64,9 @@ $ blastp -task blastp -query /home/compgenomics/4proteomes/G3T0S8_LOXAF.faa -db 
 3. Are they orthologs?
 
 
-#### 4. Obtain the sequence of the closest homolog of G3T0S8_LOXAF in HUMAN and save it a new file called `G3T0S8_best_human_hit.faa`
+#### 4. Save homolog sequences
+
+Extract the sequence of the closest homolog of G3T0S8_LOXAF in HUMAN and save it a new file called `G3T0S8_best_human_hit.faa`. 
 
 There are many different ways to do this. You can open the FASTA file containing all proteomes, search by the sequence name and extract it manually, or you can (as you should) do it from the command line. 
 
