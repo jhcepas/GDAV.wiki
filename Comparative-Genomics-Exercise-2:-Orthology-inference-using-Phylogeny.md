@@ -99,7 +99,7 @@ $ ete3 view --text -t TPH2_homologs.alg.treefile
 
 ### 5. Root the tree
 
-By default, phylogenetic trees returned by almost all programs are UNROOTED. There are many methods to root a tree, but a common one is the midpoint_rooting. For convenience, an *ad hoc* script to root Newick trees is provided in `/home/compgenomics/ex1/scripts/extract_seqs_from_blast_result.py` 
+By default, phylogenetic trees returned by almost all programs are UNROOTED. There are many methods to root a tree, but a common one is the midpoint_rooting. For convenience, an *ad hoc* script to root Newick trees is provided in `/home/compgenomics/ex1/scripts/midpoint_rooting.py` 
 
 You can use to root your tree before visualizing it: 
 
