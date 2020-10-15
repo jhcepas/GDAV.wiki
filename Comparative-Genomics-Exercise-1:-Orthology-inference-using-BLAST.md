@@ -1,4 +1,4 @@
-# Preparing and checking the environment:
+# Environment:
 
 Login into the GDAV server
 
@@ -24,9 +24,11 @@ scripts/          ->  a directory with ad hoc programs and scripts`
 ```
 
 ## Tools needed
-- BLAST+ (already installed in the GDAV server)
+(already installed in the GDAV server)
 
-# Running the exercise
+- BLAST+ 
+
+# Exercise
 
 ## Goal 1 (Loxodonta orthologs)
 Using just BLAST reciprocal searches, could you identify which is the human ortholog of the Loxodonta protein G3T0S8? (remember that the protein sequence of G3T0S8 is available in `/home/compgenomics/4proteomes/G3T0S8_LOXAF.faa`)
