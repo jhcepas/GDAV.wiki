@@ -1,6 +1,4 @@
-# Comparative Genomics Exercise 1: Orthology inference
-
-## Preparing and checking the environment:
+# Preparing and checking the environment:
 
 Login into the GDAV server
 
@@ -25,12 +23,12 @@ TPH1A_rerio.faa   ->  protein sequence of the Zebrafish gene called TPH1A
 scripts/          ->  a directory with ad hoc programs and scripts`
 ```
 
-## Running the exercise
+# Running the exercise
 
-### Goal 1
+## Goal 1
 Using just BLAST reciprocal searches, could you identify which is the human ortholog of the Loxodonta protein G3T0S8? (remember that the protein sequence of G3T0S8 is available in `/home/compgenomics/ex1/G3T0S8_LOXAF.faa`)
 
-### Protocol
+## Protocol
 
 1. Make a blast database containing the 4 input proteomes (Human, Danio rerio, Ciona intestinalis, and Loxodonta africana) and name the database as “4proteomes.blastdb’. All proteomes are already merged into a single FASTA file `/home/compgenomics/ex1/4proteomes.faa`
 
