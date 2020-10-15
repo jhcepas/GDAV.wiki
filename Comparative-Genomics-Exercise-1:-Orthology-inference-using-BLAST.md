@@ -2,24 +2,24 @@
 
 Login into the GDAV server
 
-`ssh youruser@IP`
+`$ ssh youruser@IP`
 
 Create a directory in your home folder called compgenomics_ex1
 
-`mkdir compgenomics_ex1`
+`$ mkdir compgenomics_ex1`
 
 and Enter the directory 
 
-`cd compgenomics_ex1`
+`$ cd compgenomics_ex1`
 
 All the files needed for this exercise are copied in the GDAV server at `/home/compgenomics/4proteomes/`. Make sure you can see them and take a few seconds to understand what they contain: 
 
 ```
-ls  /home/compgenomics/4proteomes/
 $ ls /home/compgenomics/4proteomes/
 4proteomes.faa    -> all protein sequences from 4 species: human, elefant, Zebrafish and Ciona intestinalis. 
 G3T0S8_LOXAF.faa  -> protein sequence of the elefant gene called G3T0G8
 TPH1A_rerio.faa   ->  protein sequence of the Zebrafish gene called TPH1A
+TPH2_human.faa    -> protein sequence of Human TPH2 
 scripts/          ->  a directory with ad hoc programs and scripts`
 ```
 
@@ -64,7 +64,7 @@ $ blastp -task blastp -query /home/compgenomics/4proteomes/G3T0S8_LOXAF.faa -db 
 3. Are they orthologs?
 
 
-#### 4. Save homolog sequences
+#### 4. Save homologous sequences
 
 Extract the sequence of the closest homolog of G3T0S8_LOXAF in HUMAN and save it a new file called `G3T0S8_best_human_hit.faa`. 
 
