@@ -38,12 +38,21 @@ scripts/          ->  a directory with ad hoc programs and scripts`
 
 ## Goal 1
 
+Reconstruct the phylogeny of all TPH2 proteins in the 4 target proteomes, and interpret the tree to identify orthologs. 
+
+### Identify homologs
+As in exercise 1, use BLAST to identify all significant hits of the query protein `TPH2_human.faa` in the 4proteomes dataset. 
+
+Tip: You can reuse the BLAST database of exercise 1 and use a command similar to:
 
 ```
-$ blastp -task blastp -query TPH1_HUMAN.faa -db all_species.parsed.fasta -outfmt 6 -evalue 0.001 > blast_result
+$ blastp -task blastp -query /home/compgenomics/ex1/TPH1_HUMAN.faa -db ~/compgenomics_ex1/4proteomes.blastdb -outfmt 6 -evalue 0.001 > TPH2_homologs.faa
 ```
+
+### Extract homologs in FASTA format
 
 Extract all homologs of the TPH1 sequences using the provided script extract_seqs_from_blast_result.py
+
 ```
 $ python extract_seqs_from_blast_result.py blast_result all_species.parsed.fasta > all_homologs.faa
 ```
