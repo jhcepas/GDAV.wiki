@@ -58,42 +58,79 @@ $ python /home/compgenomics/ex1/scripts/extract_seqs_from_blast_result.py TPH2_h
 ```
 
 ### 3. Multiple Sequence Alignment (MSA)
-Align sequences in a multiple sequence alignment
+Before inferring a phylogenetic tree, homologous sequences need to be aligned. There are multiple programs to do it: ClustalOmega, MAFFT, MUSLE, etc. Here, we will use MAFFT, which has a very simple command line. 
 
 ```
-$ mafft all_homologs.faa > all_homologs.alg
+$ mafft TPH2_homologs.faa > TPH2_homologs.alg
 ```
 
-Reconstruct a phylogenetic tree
+Check the content of the output (saved in TPH2_homologs.alg). What's the main difference compared to the input FASTA file?
+
+### 4. Phylogenetic Reconstruction
+Similarly to MSA programs, there are many software to build phylogenetic trees: RAXML, IQ-TREE, PhyML, FastTree, MrBayes, PhyloBayes, etc. Here we will use IQ-Tree, which uses a Maximum Likelihood approximation. 
+
+You only need to provide the MSA file as input, and some parameters defining how exhaustive should be the inference. To get a fast result, the following arguments are recommended (avoiding the step of model testing, which is very slow).
+
 ```
-$ ./iqtree -s all_homologs.alg
+$ iqtree -s TPH2_homologs.alg -m LG
 ```
 
 
-Visualize tree (*.treefile) in http://etetoolkit.org/treeview/ Could you explain the co-orthology scenario of Danio rerio and Loxodonta sequences? 
+### 5. Visualize tree
 
-Visualize tree and alignment. Could you guess what’s happening with Loxodonta homologs?
-Comparative Genomics Exercise 2
-(Fine-grained phylogenetic detection of orthologs and paralogs)
+Main IQ-Tree output is the file ending with the `.treefile` extension. The tree file is in (https://en.wikipedia.org/wiki/Newick_format)[Newick Format]. 
+
+You can use the command line tool `ete3` to display the directly in the terminal: 
+
+```
+$ ete3 view --text -t TPH2_homologs.alg.treefile 
+
+   /-A0A0R4ILE6_DANRE_tph2
+  |
+  |                  /-A0A2R8RPJ0_DANRE_th
+  |               /-|
+  |              |  |   /-TY3H_HUMAN_TH
+  |            /-|   \-|
+  |           |  |      \-G3U1E7_LOXAF_TH
+  |         /-|  |
+  |        |  |   \-Q1LWZ5_DANRE_th2
+  ...
+```
+
+Alternatively, you can print the content of the file directly in the terminal and upload it into any of the online tree visualization server: 
+
+(http://etetoolkit.org/treeview/)[ETE Toolkit]
+(http://itol.embl.de)[iTOL]
+
+```
+(base) [test@gdav compgenomics_ex1]$ cat TPH2_homologs.alg.treefile
+(A0A0R4ILE6_DANRE_tph2:0.1569529552,((((((A0A2R8RPJ0_DANRE_th:0.1691238474,(TY3H_HUMAN_TH:0.0948740448,G3U1E7_LOXAF_TH:0.0029792591):0.1650475760):0.1199391051,Q1LWZ5_DANRE_th2:0.2677490061):0.1777782555,F6Y7Q5_CIOIN_th:0.6635049990):0.1857915246,((Q7SYH6_DANRE_pah:0.1268193193,(PH4H_HUMAN_PAH:0.0286218563,G3TIW0_LOXAF_PAH:0.0484238279):0.1868643900):0.1008085275,F6PGY3_CIOIN_ENSCING00000006533:0.2231501212):0.1540074119):0.1180491276,F6UB18_CIOIN_LOC100049066:0.6025050994):0.1467516247,((F1R1D3_DANRE_tph1a:0.0944646472,Q6IWP4_DANRE_tph1b:0.1418489692):0.0571925364,((TPH1_HUMAN_TPH1:0.0000028777,G3UBE5_LOXAF_ENSLAFG00000030056:0.1342566642):0.0305475019,G3T0S8_LOXAF_ENSLAFG00000007862:0.0261417079):0.1204085782):0.0617355282):0.1239003379,(TPH2_HUMAN_TPH2:0.0185318728,G3SPB9_LOXAF_TPH2:0.0093203511):0.0859838737);
+```
+
+### Questions: 
+
+- 
+- 
+- 
+
+
 
 ## Goal 2
 
-Find homologs of human protein TP53 in the same 4 species from exercise 1 (Human, D.rerio, C.intestinalis, L.affricana). Tip: blast the sequence and filter by evalue. 
-
+Repeat the same protocol to find all homologs of the P53 sequence in the 4 target proteomes, build a phylogeny, and identigy orthologs. 
+```
 >P53_HUMAN_TP53
 MEEPQSDPSVEPPLSQETFSDLWKLLPENNVLSPLPSQAMDDLMLSPDDIEQWFTEDPGPDEAPRMPEAAPPVAPAPAAPTPAAPAPAPSWPLSSSVPSQKTYQGSYGFRLGFLHSGTAKSVTCTYSPALNKMFCQLAKTCPVQLWVDSTPPPGTRVRAMAIYKQSQHMTEVVRRCPHHERCSDSDGLAP
 PQHLIRVEGNLRVEYLDDRNTFRHSVVVPYEPPEVGSDCTTIHYNYMCNSSCMGGMNRRPILTIITLEDSSGNLLGRNSFEVRVCACPGRDRRTEEENLRKKGEPHHELPPGSTKRALPNNTSSSPQPKKKPLDGEYFTLQIRGRERFEMFRELNEALELKDAQAGKEPGGSRAHSSHLKSKKGQSTSRH
 KKLMFKTEGPDSD
+```
 
-Extract the sequences of all homologs and build a phylogenetic tree with them. Visualize the tree using http://etetoolkit.org/treeview or http://itol.embl.de 
-Could you identify duplication and speciation events?
-How many putative orthologous groups can you identify?  
-Is there anything unusual in the evolution of this gene family?
+### Questions:
+1. Could you identify duplication and speciation events?
+2. How many putative orthologous groups can you identify?  
+3. Is there anything unusual in the evolution of this gene family?
+4. Is the tree rooted? Where would you root it? 
+5. Upload the tree into http://itol.embl.de and explore rooting options. Does it change the inference of duplication events?
 
-Is the tree rooted? Where would you root it? 
-
-Upload the tree into http://itol.embl.de and explore rooting options. Does it change the inference of duplication events?
-
-Advanced tip: Handling phylogenetic trees programmatically using ete3
 
  
