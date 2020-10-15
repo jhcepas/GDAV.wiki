@@ -31,8 +31,9 @@ scripts/          ->  a directory with ad hoc programs and scripts`
 - IQ-Tree
 - MAFFT
 - BioPython
+- ete3
 - scripts/extract_seqs_from_blast_result.py
-
+- scripts/midpoint_rooting.py
 
 # Exercise
 
@@ -75,7 +76,6 @@ You only need to provide the MSA file as input, and some parameters defining how
 $ iqtree -s TPH2_homologs.alg -m LG
 ```
 
-
 ### 5. Visualize tree
 
 Main IQ-Tree output is the file ending with the `.treefile` extension. The tree file is in (https://en.wikipedia.org/wiki/Newick_format)[Newick Format]. 
@@ -97,23 +97,45 @@ $ ete3 view --text -t TPH2_homologs.alg.treefile
   ...
 ```
 
-Alternatively, you can print the content of the file directly in the terminal and upload it into any of the online tree visualization server: 
+### 5. Root the tree
+
+By default, phylogenetic trees returned by almost all programs are UNROOTED. There are many methods to root a tree, but a common one is the midpoint_rooting. For convenience, an *ad hoc* script to root Newick trees is provided in `/home/compgenomics/ex1/scripts/extract_seqs_from_blast_result.py` 
+
+You can use to root your tree before visualizing it: 
+
+```
+$ python /home/compgenomics/ex1/scripts/midpoint_rooting.py TPH2_homologs.alg.treefile | ete3 view --text 
+
+            /-A0A2R8RPJ0_DANRE_th
+         /-|
+        |  |   /-TY3H_HUMAN_TH
+      /-|   \-|
+     |  |      \-G3U1E7_LOXAF_TH
+   /-|  |
+  |  |   \-Q1LWZ5_DANRE_th2
+  |  |
+  |   \-F6Y7Q5_CIOIN_th
+  |
+  |         /-Q7SYH6_DANRE_pah
+--|      /-|
+  |     |  |   /-PH4H_HUMAN_PAH
+  |   /-|   \-|
+...
+```
+
+
+Alternatively, you can print the content of the file directly in the terminal and pasted it into any of the online tree visualization server (or transfer the file and upload it): 
 
 (http://etetoolkit.org/treeview/)[ETE Toolkit]
 (http://itol.embl.de)[iTOL]
 
-```
-(base) [test@gdav compgenomics_ex1]$ cat TPH2_homologs.alg.treefile
-(A0A0R4ILE6_DANRE_tph2:0.1569529552,((((((A0A2R8RPJ0_DANRE_th:0.1691238474,(TY3H_HUMAN_TH:0.0948740448,G3U1E7_LOXAF_TH:0.0029792591):0.1650475760):0.1199391051,Q1LWZ5_DANRE_th2:0.2677490061):0.1777782555,F6Y7Q5_CIOIN_th:0.6635049990):0.1857915246,((Q7SYH6_DANRE_pah:0.1268193193,(PH4H_HUMAN_PAH:0.0286218563,G3TIW0_LOXAF_PAH:0.0484238279):0.1868643900):0.1008085275,F6PGY3_CIOIN_ENSCING00000006533:0.2231501212):0.1540074119):0.1180491276,F6UB18_CIOIN_LOC100049066:0.6025050994):0.1467516247,((F1R1D3_DANRE_tph1a:0.0944646472,Q6IWP4_DANRE_tph1b:0.1418489692):0.0571925364,((TPH1_HUMAN_TPH1:0.0000028777,G3UBE5_LOXAF_ENSLAFG00000030056:0.1342566642):0.0305475019,G3T0S8_LOXAF_ENSLAFG00000007862:0.0261417079):0.1204085782):0.0617355282):0.1239003379,(TPH2_HUMAN_TPH2:0.0185318728,G3SPB9_LOXAF_TPH2:0.0093203511):0.0859838737);
-```
-
 ### Questions: 
 
-- 
-- 
-- 
-
-
+- What's the evolutionary relationship between F1R1D3_DANRE_tph1a and Q6IWP4_DANRE_tph1b ?
+- What's the evolutionary relationship between TPH2_HUMAN_TPH2 and TPH1_HUMAN_TPH1 ?
+- What's the Zebrafish (Danio Rerio) ortholog(s) of the human sequence `TPH1_HUMAN_TPH1`? 
+- How many duplication events can you identify?
+- How many putative orthologous groups can you identify?  
 
 ## Goal 2
 
