@@ -126,8 +126,8 @@ $ python /home/compgenomics/ex1/scripts/midpoint_rooting.py TPH2_homologs.alg.tr
 
 Alternatively, you can print the content of the file directly in the terminal and pasted it into any of the online tree visualization server (or transfer the file and upload it): 
 
-[http://etetoolkit.org/treeview/](ETE Toolkit)
-[http://itol.embl.de](iTOL)
+- (http://etetoolkit.org/treeview)
+- (http://itol.embl.de)
 
 ### Questions: 
 
