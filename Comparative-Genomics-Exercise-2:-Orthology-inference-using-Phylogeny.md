@@ -4,7 +4,7 @@ Login into the GDAV server
 
 `ssh youruser@IP`
 
-Create a directory in your home folder called `compgenomics_ex1`
+Create a directory in your home folder called `compgenomics_ex2`
 
 `mkdir compgenomics_ex2`
 
