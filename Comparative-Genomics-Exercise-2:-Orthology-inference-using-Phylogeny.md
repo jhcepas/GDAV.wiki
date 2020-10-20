@@ -47,7 +47,7 @@ As in exercise 1, use BLAST to identify all significant hits of the query protei
 Tip: You can reuse the BLAST database of exercise 1 and use a command similar to:
 
 ```
-$ blastp -task blastp -query /home/compgenomics/ex1/TPH2_human.faa -db ~/compgenomics_ex1/4proteomes.blastdb -outfmt 6 -evalue 0.001 > TPH2_homologs.blastout
+$ blastp -task blastp -query /home/compgenomics/4proteomes/TPH2_human.faa -db ~/compgenomics_ex1/4proteomes.blastdb -outfmt 6 -evalue 0.001 > TPH2_homologs.blastout
 ```
 
 ### 2. Extract all homologs in FASTA format
