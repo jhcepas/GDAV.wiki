@@ -2,4 +2,5 @@
 ## Comparative Genomics
 1. [[Comparative Genomics Exercise 1: Orthology inference using BLAST]]
 2. [[Comparative Genomics Exercise 2: Orthology inference using Phylogeny]]
+3. [[Comparative Genomics Exercise 3: Functional annotation resources]]
 
