@@ -52,10 +52,10 @@ $ blastp -task blastp -query /home/compgenomics/4proteomes/TPH2_human.faa -db ~/
 
 ### 2. Extract all homologs in FASTA format
 
-Extract all homologs of the TPH2 sequences using the script provided in `/home/compgenomics/ex1/scripts/extract_seqs_from_blast_result.py`. 
+Extract all homologs of the TPH2 sequences using the script provided in `/home/compgenomics/4proteomes/scripts/extract_seqs_from_blast_result.py`. 
 
 ```
-$ python /home/compgenomics/ex1/scripts/extract_seqs_from_blast_result.py TPH2_homologs.blastout /home/compgenomics/ex1/4proteomes.faa > TPH2_homologs.faa
+$ python /home/compgenomics/4proteomes/scripts/extract_seqs_from_blast_result.py TPH2_homologs.blastout /home/compgenomics/4proteomes/4proteomes.faa > TPH2_homologs.faa
 ```
 
 ### 3. Multiple Sequence Alignment (MSA)
