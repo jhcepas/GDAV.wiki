@@ -1,4 +1,4 @@
-# Functional Annotation 
+# Functional Annotation (Discussion)
 
 ## Goal 1
 Ocean metagenomic sequencing revealed what seems to be a marker gene sequence for which
