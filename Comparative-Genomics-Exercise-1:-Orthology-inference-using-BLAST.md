@@ -71,7 +71,7 @@ Extract the sequence of the closest homolog of G3T0S8_LOXAF in HUMAN and save it
 There are many different ways to do this. You can open the FASTA file containing all proteomes, search by the sequence name and extract it manually, or you can (as you should) do it from the command line. 
 
 ```
-$ grep [HUMAN_homolog_in_blast_result] all_species.parsed.fasta -A1 > G3T0S8_best_human_hit.faa
+$ grep [HUMAN_homolog_in_blast_result] /home/compgenomics/4proteomes/4proteomes.faa -A1 > G3T0S8_best_human_hit.faa
 ```
 
 #### 5. Now, BLAST G3T0S8_best_human_hit.faa against the same databases. 
