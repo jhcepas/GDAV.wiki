@@ -26,6 +26,60 @@ $ls  /home/compgenomics/pangenomics/
 - Prokka
 - Roary
 
-# Exercise
+# Guided Exercise
 
-## Goal 1
+Find how many gene families could be considered part of the core-pangenome of the six genomes provided. 
+
+### Identify Open Reading Frames using Prokka. 
+
+
+```
+for x in /home/compgenomics/genome_assemblies/*.fna; do echo prokka --kingdom Bacteria --outdir prokka/`basename $x`.prokka $x; done
+```
+
+- How many proteins (coding sequences) are detected in each genome?
+
+
+### Cluster proteins into families
+
+
+Let's first concatenate all proteins into a single fasta file
+
+```
+cat /home/compgenomics/pangenomics/GCA*/*.faa > all_proteins.faa
+```
+
+
+Next, we create a database in MMSeqs2 format (similar to a BLAST database)
+
+```
+mmseqs createdb  all_proteins.faa  all_proteins.db
+```
+
+Run a protein clustering with min coverage of 30% and min identity of 20%
+Read documentation [here](https://github.com/soedinglab/MMseqs2/wiki#clustering) 
+
+```
+mmseqs cluster all_proteins.mmseqs.db all_proteins.mmseqs.clustering.db tmp
+```
+
+Convert the clustering into tab delimited format (TSV). 
+```
+mmseqs createtsv  all_proteins.mmseqs.db all_proteins.mmseqs.db clustering.db clustering.tsv
+```
+
+- How many cluster did you get?
+- How many singletons
+- How many families could be considered part of the core genome?
+- What's the effect of varying the cut-offs of identity and coverage?
+- How would you improve our (very simplistic) pipeline? 
+
+
+
+
+
+
+
+
+
+
