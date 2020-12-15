@@ -19,7 +19,7 @@ and Enter the directory
 All the files needed for this exercise are copied in the GDAV server at `/home/compgenomics/pangenomics/`. Make sure you can see them and take a few seconds to understand what they contain: 
 
 ```
-$ls  /home/compgenomics/pangenomics/
+ls  /home/compgenomics/pangenomics/
 ```
 
 ## Tools needed
@@ -38,7 +38,7 @@ Find how many gene families could be considered part of the core-pangenome of th
 
 
 ```
-for x in /home/compgenomics/pangenomics/genome_assemblies/*.fna; do prokka --kingdom Bacteria --outdir prokka/`basename $x`.prokka $x; done
+for x in /home/compgenomics/pangenomics/genome_assemblies/*.fna; do prokka --kingdom Bacteria --prefix `basename $x` --outdir prokka/`basename $x`.prokka $x; done
 ```
 
 Prokka will take a few minutes to complete. If you want to continue with the next steps, you can access Prokka results from `/home/compgenomics/pangenomics/prokka`
