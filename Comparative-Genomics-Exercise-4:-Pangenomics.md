@@ -88,7 +88,10 @@ mmseqs createtsv  all_proteins.db all_proteins.db clustering.db clustering.tsv
 
 Run Roary for pangenome detection
 ```
-roary -e -n *.gff
+mkdir roary
+cd roary/
+roary -f pangeome -v -e -n ../prokka/GCA*/*.gff
+
 ```
 
 
