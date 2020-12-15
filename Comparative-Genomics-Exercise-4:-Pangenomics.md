@@ -86,8 +86,10 @@ mmseqs createtsv  all_proteins.db all_proteins.db clustering.db clustering.tsv
 
 ## Running Roary
 
-
-
+Run Roary for pangenome detection
+```
+roary -e -n *.gff
+```
 
 
 
