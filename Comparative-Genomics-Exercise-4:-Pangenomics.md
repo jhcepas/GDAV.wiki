@@ -34,7 +34,7 @@ Find how many gene families could be considered part of the core-pangenome of th
 
 
 ```
-for x in /home/compgenomics/genome_assemblies/*.fna; do echo prokka --kingdom Bacteria --outdir prokka/`basename $x`.prokka $x; done
+for x in /home/compgenomics/pangenomics/genome_assemblies/*.fna; do echo prokka --kingdom Bacteria --outdir prokka/`basename $x`.prokka $x; done
 ```
 
 - How many proteins (coding sequences) are detected in each genome?
@@ -46,7 +46,7 @@ for x in /home/compgenomics/genome_assemblies/*.fna; do echo prokka --kingdom Ba
 Let's first concatenate all proteins into a single fasta file
 
 ```
-cat /home/compgenomics/pangenomics/GCA*/*.faa > all_proteins.faa
+cat /home/compgenomics/pangenomics/prokka/GCA*/*.faa > all_proteins.faa
 ```
 
 
@@ -60,19 +60,29 @@ Run a protein clustering with min coverage of 30% and min identity of 20%
 Read documentation [here](https://github.com/soedinglab/MMseqs2/wiki#clustering) 
 
 ```
-mmseqs cluster all_proteins.mmseqs.db all_proteins.mmseqs.clustering.db tmp
+mmseqs cluster -c 0.3 --min-seq-id 0.2 all_proteins.db clustering.db tmp
 ```
+
+- Look up the MMseqs documentation and think about the different coverage modes. 
+- Discuss differences. How would you address a clustering of metagenomics sequences/
 
 Convert the clustering into tab delimited format (TSV). 
 ```
-mmseqs createtsv  all_proteins.mmseqs.db all_proteins.mmseqs.db clustering.db clustering.tsv
+mmseqs createtsv  all_proteins.db all_proteins.db clustering.db clustering.tsv
 ```
 
 - How many cluster did you get?
 - How many singletons
-- How many families could be considered part of the core genome?
-- What's the effect of varying the cut-offs of identity and coverage?
-- How would you improve our (very simplistic) pipeline? 
+- How many families could be considered part of the core genome? (i.e. ) 
+
+- What's the effect of varying the cut-offs of identity and coverage? Try different parameters (i.e. 75% identity)
+- How would you improve our (very simplistic) pangenome pipeline? 
+
+## Running Roary
+
+
+
+
 
 
 
