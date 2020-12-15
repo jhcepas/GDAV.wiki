@@ -4,7 +4,11 @@ Login into the GDAV server
 
 `ssh youruser@IP`
 
-Create a directory in your home folder called `compgenomics_ex2`
+Activate the Roary environment
+
+`conda activate roary` 
+
+Create a directory in your home folder called `pangenomics`
 
 `mkdir pangenomics`
 
@@ -34,8 +38,10 @@ Find how many gene families could be considered part of the core-pangenome of th
 
 
 ```
-for x in /home/compgenomics/pangenomics/genome_assemblies/*.fna; do echo prokka --kingdom Bacteria --outdir prokka/`basename $x`.prokka $x; done
+for x in /home/compgenomics/pangenomics/genome_assemblies/*.fna; do prokka --kingdom Bacteria --outdir prokka/`basename $x`.prokka $x; done
 ```
+
+Prokka will take a few minutes to complete. If you want to continue with the next steps, you can access Prokka results from `/home/compgenomics/pangenomics/prokka`
 
 - How many proteins (coding sequences) are detected in each genome?
 
