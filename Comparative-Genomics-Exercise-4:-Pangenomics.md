@@ -78,8 +78,8 @@ mmseqs createtsv  all_proteins.db all_proteins.db clustering.db clustering.tsv
 ```
 
 - How many cluster did you get?
-- How many singletons
-- How many families could be considered part of the core genome? (i.e. ) 
+- How many singletons?
+- How many families could be considered part of the core genome? 
 
 - What's the effect of varying the cut-offs of identity and coverage? Try different parameters (i.e. 75% identity)
 - How would you improve our (very simplistic) pangenome pipeline? 
