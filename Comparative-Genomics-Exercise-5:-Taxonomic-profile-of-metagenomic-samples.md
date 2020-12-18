@@ -22,7 +22,7 @@ The CTR samples are more similar to each other than to the CRC sample.If we had 
 
 Run mOTUs on ```/home/compgenomics/metagenomics/data/sample.fastq```. How many species do you detect?
 
-We will keep on describing the taxonomic diversity of the samples. We already know which species are present, and we could take the names and use them for instance for building a phylogenetic tree. A more standard way to do this is to manually extract the marker genes from the samples and build the tree with the original sequences.
+We will keep on describing the taxonomic diversity of the samples. We already know which species are present, and we could take the names and use them for instance for building a phylogenetic tree. A more standard way to do this, which also reveals sepecies not included mOTUs database, is to manually extract the marker genes from the samples and build the tree with the original sequences.
 
 Before doing that, we need to assemble the reads from the sample into longer sequences. For that purpose, we will use plaas (https://github.com/soedinglab/plass). Plaas is a recent assembling approach which translates the reads into peptide sequences before the assembly step, increasing the accuracy and number of genes predicted compared to other methods. It is also handy because it gives you protein sequences directly, not needing to predict them from the contigs after the assembly. 
 
