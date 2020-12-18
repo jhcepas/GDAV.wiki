@@ -31,7 +31,7 @@ plass assemble data/plass_example.fastq.gz assembly.faa tmp
 Plaas provide us with the protein sequences assembled from our sample. Now we are ready to locate the sequences of the marker genes. For locating bacterial marker genes we will use  FetchMG (https://github.com/motu-tool/fetchMGs). FetchMG contains hmm profiles for 40 genes which we assume are present in all bacteria in a single copy per genome. The program maps the hmm profiles against your query sequences and retrieves the sequences matched. With those sequences, we can already build a tree. 
 
 ```
-soft/fetchMGs/fetchMGs.pl -m extraction -o fetchmg_results -p -x soft/fetchMGs/bin/ assembly.faa
+/home/compgenomics/metagenomics/soft/fetchMGs/fetchMGs.pl -m extraction -o fetchmg_results -p -x soft/fetchMGs/bin/ assembly.faa
 ```
 
 The most accurate approach for building a high quality tree would be to concatenate the alignment of the 40 COGs. However, we will take a simpler approach and build it with only one of the COGs. We will use MAFFT and FastTree to generate the alignment and the tree.
