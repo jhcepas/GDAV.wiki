@@ -12,6 +12,7 @@ We can learn plenty of things from our samples from the mOTUs output. For instan
 
 ```
 perl -F"\t" -lane 'print if $F[1]>0' CTR.motus | wc -l
+find | grep motus > paths_motus.txt
 python scripts/alpha_diversity.py paths_motus.txt
 ```
 
