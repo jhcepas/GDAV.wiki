@@ -1,3 +1,5 @@
+# Taxonomic profile of metagenomic samples
+
 Metagenomic samples come from sequencing simultaneously all the DNA present in a sample. They usually contain millions of genes coming from very different microbial species. It is very useful to know the taxonomic profile of the samples (which species are present and in which abundance). Taxonomic profiles are constantly used for comparing samples (eg. human guts of healthy and unhealthy individuals, ocean water with different temperatures, etc.). In fact, now we are able to predict with good accuracy very relevant features from the samples only by their taxonomic diversity (eg. whether samples come from the gut of healthy or colorectal cancer (CRC) patients).
 
 mOTUs (https://motu-tool.org/tutorial.html) measures the abundance of different microbial species in metagenomic samples. They have a database with marker genes for >7700 microbial species, against which it maps the reads from the samples and counts the number of reads matching every marker gene from each species. mOTUS output is a tab-separated file with the name of the screened species and their abundance in the sample. mOTUS can tell us the relative abundance (abundance of each species normalized by the total abundance in the sample) or the absolute abundance (number of reads mapped to each reference species; ```-c``` flag when calling mOTUs). You can also change the rank taxonomic level of your screening with the -k flag (eg. ```-k phylum``` will only measure the number of reads assigned to each phylum, not to each species). We will run mOTUs on three human gut samples: two from control patients and one from a CRC patient. 
@@ -14,7 +16,9 @@ python scripts/alpha_diversity.py paths_motus.txt
 
 The CTR samples are more similar to each other than to the CRC sample.If we had a higher number of samples, a next step would be to see whether samples with similar origins have similar microbial compositions. For instance, we could create a machine learning model and train it with the microbial composition of CRC and control patients.
 
-### Exercise 1: Run mOTUs on ```/home/compgenomics/metagenomics/data/sample.fastq```. How many species do you detect?
+### Exercise 1
+
+Run mOTUs on ```/home/compgenomics/metagenomics/data/sample.fastq```. How many species do you detect?
 
 We will keep on describing the taxonomic diversity of the samples. We already know which species are present, and we could take the names and use them for instance for building a phylogenetic tree. A more standard way to do this is to manually extract the marker genes from the samples and build the tree with the original sequences.
 
@@ -37,6 +41,10 @@ mafft  fetchmg_results/COG0525.faa >  COG0525.alg.faa
 fasttree COG0525.alg.faa > COG0525.tree
 ```
 
-### Exercise 2: Assemble ```/home/compgenomics/metagenomics/data/sample.fastq``` using plaas; how many sequences do you predict?
+### Exercise 2: 
 
-### Exercise 3: Find the marker genes with fetchMG; what’s the marker with more hits? Use it to build a tree.
+Assemble ```/home/compgenomics/metagenomics/data/sample.fastq``` using plaas; how many sequences do you predict?
+
+### Exercise 3: 
+
+Find the marker genes with fetchMG; what’s the marker with more hits? Use it to build a tree.
