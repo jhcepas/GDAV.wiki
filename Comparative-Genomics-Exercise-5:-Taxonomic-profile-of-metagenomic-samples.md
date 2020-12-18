@@ -37,7 +37,6 @@ mafft  fetchmg_results/COG0525.faa >  COG0525.alg.faa
 fasttree COG0525.alg.faa > COG0525.tree
 ```
 
-Exercise 2: 
+### Exercise 2: Assemble ```/home/compgenomics/metagenomics/data/sample.fastq``` using plaas; how many sequences do you predict?
 
-Assemble ```/home/compgenomics/metagenomics/data/sample.fastq``` using plaas; how many sequences do you predict?
-Find the marker genes with fetchMG; what’s the marker with more hits? Use it to build a tree.
+### Exercise 3: Find the marker genes with fetchMG; what’s the marker with more hits? Use it to build a tree.
