@@ -12,7 +12,7 @@ We can learn plenty of things from our samples from the mOTUs output. For instan
 python scripts/alpha_diversity.py paths_motus.txt
 ```
 
-The CTR samples are more similar to each other than to the CRC sample.If we had a higher number of samples, a next step would be to see whether samples with similar origins have similar microbial compositions. For instance, we could create a machine learning model and train it the microbial composition of CRC and control patients.
+The CTR samples are more similar to each other than to the CRC sample.If we had a higher number of samples, a next step would be to see whether samples with similar origins have similar microbial compositions. For instance, we could create a machine learning model and train it with the microbial composition of CRC and control patients.
 
 ### Exercise 1: Run mOTUs on ```/home/compgenomics/metagenomics/data/sample.fastq```. How many species do you detect?
 
