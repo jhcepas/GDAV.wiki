@@ -161,30 +161,30 @@ eggnog-mapper/emapper.py -i prokka_result/TARA-RED-00089-Stage2.fna.faa --data_d
 
 #### Annotations file fields
 
-1	query_name
-2	seed_eggNOG_ortholog
-3	seed_ortholog_evalue
-4	seed_ortholog_score
-5	eggNOG OGs
-6	narr_og_name
-7	narr_og_cat
-8	narr_og_desc
-9	best_og_name
-10	best_og_cat
-11	best_og_desc
-12	Preferred_name
-13	GOs
-14	EC
-15	KEGG_ko
-16	KEGG_Pathway
-17	KEGG_Module
-18	KEGG_Reaction
-19	KEGG_rclass
-20	BRITE
-21	KEGG_TC
-22	CAZy
-23	BiGG_Reaction
-24	PFAMs
+`1	query_name`
+`2	seed_eggNOG_ortholog`
+`3	seed_ortholog_evalue`
+`4	seed_ortholog_score`
+`5	eggNOG OGs`
+`6	narr_og_name`
+`7	narr_og_cat`
+`8	narr_og_desc`
+`9	best_og_name`
+`10	best_og_cat`
+`11	best_og_desc`
+`12	Preferred_name`
+`13	GOs`
+`14	EC`
+`15	KEGG_ko`
+`16	KEGG_Pathway`
+`17	KEGG_Module`
+`18	KEGG_Reaction`
+`19	KEGG_rclass`
+`20	BRITE`
+`21	KEGG_TC`
+`22	CAZy`
+`23	BiGG_Reaction`
+`24	PFAMs`
 
 
 ```python
