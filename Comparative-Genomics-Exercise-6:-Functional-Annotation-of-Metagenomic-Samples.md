@@ -36,10 +36,11 @@ Hence, with functional annotations we could know following fucntional informatio
 
 Takes advantage of intrinsic characteristicsthat a subset of genes/proteins all contain, based on protein strcutrual features. Hence Ab initio tools rely on highly conserved patterns found in functional motifs and domains
 
+Proteins structure features
 - IUPred (predict disorder regions)
 - SignalP, LipoP, Phobius (predict signal peptides)
 - TMHMM, Tmpred (predict Transmembrane domains) 
-
+- etc..
 
 ```python
 
@@ -54,8 +55,7 @@ Homology based tools boil down to sequence comparisons by alignment, scanning ag
 - Blast (compare sequence to databases of known genomic feature functions)
 - Interproscan (compares against a high quality combined redundancy-free database)
 - PfamScan (compare sequence to Pfam database using HMMER, to gain protein domain functional annotation)
-P.S. Blast and Interproscan could find paralogs
-
+- etc..
 
 ```python
 
@@ -75,7 +75,7 @@ Now that we assembled the data into contigs the next natural step to do is annot
 PROKKA automates the process of locating open reading frames (ORFs) and RNA regions on contigs, translating ORFs to protein sequences, searching for protein homologs and producing standard output files. For gene finding and translation, PROKKA makes use of the program Prodigal. Homology searching (via BLAST and HMMER) is then performed using the translated protein sequences as queries against a set of public databases (CDD, PFAM, TIGRFAM) as well as custom databases that come with PROKKA.
 
 ```python
-for x in /home/compgenomics/pangenomics/genome_assemblies/*.fna; do prokka --kingdom Bacteria --prefix `basename $x` --outdir prokka/`basename $x`.prokka $x; done
+for x in /home/compgenomics/funtional_annotation/*.fna; do prokka --kingdom Bacteria --prefix `basename $x` --outdir ./prokka_output/`basename $x`.prokka $x; done
 ```
 
 ##### PROKKA produces several types of output, such as:
@@ -130,7 +130,7 @@ EggNOG-mapper Tutorial https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-map
 
 
 ```python
-eggnog-mapper/emapper.py -i prokka_result/TARA-RED-00089-Stage2.fna.faa --data_dir eggnog-mapper/data/ -m diamond
+emapper.py -i prokka_output/TARA-RED-00089-Stage2.fna.prokka/TARA-RED-00089-Stage2.fna.faa --output TARA-RED-00089-Stage2.emapper -m diamond --cpu 6 --override
 ```
 
 
