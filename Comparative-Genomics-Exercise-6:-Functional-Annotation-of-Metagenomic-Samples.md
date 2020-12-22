@@ -53,7 +53,7 @@ Homology based tools boil down to sequence comparisons by alignment, scanning ag
 - EggNOG-mapper (compare against eggNOG database to gain COG, KEGG, GO, Pfam/SMART information for Pathways and Ontology annotations (masively faster!!))
 - Blast (compare sequence to databases of known genomic feature functions)
 - Interproscan (compares against a high quality combined redundancy-free database)
-
+- PfamScan (compare sequence to Pfam database using HMMER, to gain protein domain functional annotation)
 P.S. Blast and Interproscan could find paralogs
 
 
