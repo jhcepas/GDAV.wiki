@@ -122,7 +122,7 @@ Then we extract COG identifiers:
 
 
 ```bash
-egrep "COG[0-9]{4}" TARA-RED-00089-Stage2.fna.gff | cut -f9 | sed 's/ID=\(\w\+\).*\(COG[0-9]\+\).*/\1\t\2/g'|cut -f9,10 > TARA-RED-00089-Stage2.fna.gff.cog
+egrep "COG[0-9]{4}" TARA-RED-00089-Stage2.fna.gff |sed 's/ID=\(\w\+\).*\(COG[0-9]\+\).*/\1\t\2/g'| cut -f9,10 > TARA-RED-00089-Stage2.fna.gff.cog
 ```
 
 
