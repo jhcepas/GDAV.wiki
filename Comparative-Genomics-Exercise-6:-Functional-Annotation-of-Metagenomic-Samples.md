@@ -74,12 +74,8 @@ Now that we assembled the data into contigs the next natural step to do is annot
 
 PROKKA automates the process of locating open reading frames (ORFs) and RNA regions on contigs, translating ORFs to protein sequences, searching for protein homologs and producing standard output files. For gene finding and translation, PROKKA makes use of the program Prodigal. Homology searching (via BLAST and HMMER) is then performed using the translated protein sequences as queries against a set of public databases (CDD, PFAM, TIGRFAM) as well as custom databases that come with PROKKA.
 
-`
-for x in /home/compgenomics/pangenomics/genome_assemblies/*.fna; do prokka --kingdom Bacteria --prefix `basename $x` --outdir prokka/`basename $x`.prokka $x; done
-`
-
 ```python
-
+for x in /home/compgenomics/pangenomics/genome_assemblies/*.fna; do prokka --kingdom Bacteria --prefix `basename $x` --outdir prokka/`basename $x`.prokka $x; done
 ```
 
 ##### PROKKA produces several types of output, such as:
@@ -107,7 +103,6 @@ In the downstream analyses we will quantify and compare the abundance of enzymes
 
 
 ```bash
-%%bash
 grep "eC_number=" TARA-RED-00089-Stage2.fna.gff | cut -f9 | cut -f1,2 -d ';'| sed 's/ID=//g'| sed 's/;eC_number=/\t/g' > TARA-RED-00089-Stage2.fna.gff.ec
 ```
 
@@ -115,7 +110,6 @@ Then we extract COG identifiers:
 
 
 ```bash
-%%bash
 grep "COG[0-9]{4}" TARA-RED-00089-Stage2.fna.gff | cut -f9 | sed 's/.\+COG\([0-9]\+\);locus_tag=\(PROKKA_[0-9]\+\);.\+/\2\tCOG\1/g' > TARA-RED-00089-Stage2.fna.gff.cog
 ```
 
@@ -136,8 +130,6 @@ EggNOG-mapper Tutorial https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-map
 
 
 ```python
-%%python
-
 eggnog-mapper/emapper.py -i prokka_result/TARA-RED-00089-Stage2.fna.faa --data_dir eggnog-mapper/data/ -m diamond
 ```
 
