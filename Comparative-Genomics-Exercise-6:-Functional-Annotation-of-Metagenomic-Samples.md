@@ -84,6 +84,9 @@ PROKKA automates the process of locating open reading frames (ORFs) and RNA regi
  - as well as custom databases that come with PROKKA.
 
 ```python
+# enter your home diretory
+cd
+# run prokka
 for x in /home/compgenomics/funtional_annotation/*.fna; do prokka --kingdom Bacteria --prefix `basename $x` --outdir ./prokka_output/`basename $x`.prokka $x; done
 ```
 
