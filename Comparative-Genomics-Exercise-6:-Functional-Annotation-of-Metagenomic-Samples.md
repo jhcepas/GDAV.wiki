@@ -74,9 +74,9 @@ Now that we assembled the data into contigs the next natural step to do is annot
 
 PROKKA automates the process of locating open reading frames (ORFs) and RNA regions on contigs, translating ORFs to protein sequences, searching for protein homologs and producing standard output files. For gene finding and translation, PROKKA makes use of the program Prodigal. Homology searching (via BLAST and HMMER) is then performed using the translated protein sequences as queries against a set of public databases (CDD, PFAM, TIGRFAM) as well as custom databases that come with PROKKA.
 
-
-`for x in /home/compgenomics/pangenomics/genome_assemblies/*.fna; do prokka --kingdom Bacteria --prefix `basename $x` --outdir prokka/`basename $x`.prokka $x; done`
-
+`
+for x in /home/compgenomics/pangenomics/genome_assemblies/*.fna; do prokka --kingdom Bacteria --prefix `basename $x` --outdir prokka/`basename $x`.prokka $x; done
+`
 
 ```python
 
