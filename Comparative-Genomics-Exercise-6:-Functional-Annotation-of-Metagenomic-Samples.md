@@ -74,13 +74,13 @@ Now that we assembled the data into contigs the next natural step to do is annot
 
 PROKKA automates the process of locating open reading frames (ORFs) and RNA regions on contigs, translating ORFs to protein sequences, searching for protein homologs and producing standard output files. For gene finding and translation, PROKKA makes use of the program Prodigal. Homology searching (via BLAST and HMMER) is then performed using the translated protein sequences as queries against a set of public databases 
 - Small
- - CARD database- continuously curated datbase of AMR genes
+   - CARD database- continuously curated datbase of AMR genes
 - Medium, Domain Specific
- - UniProt/Swiss-Prot, manually curated, non-reduntant
+   - UniProt/Swiss-Prot, manually curated, non-reduntant
 - Large- Protein Families
- - RefSeq
- - Pfam
- - TIGRFAMS
+   - RefSeq
+   - Pfam
+   - TIGRFAMS
  - as well as custom databases that come with PROKKA.
 
 ```python
