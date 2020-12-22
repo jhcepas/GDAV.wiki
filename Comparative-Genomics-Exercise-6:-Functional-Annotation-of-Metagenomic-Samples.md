@@ -207,3 +207,6 @@ emapper.py -i prokka_output/TARA-RED-00089-Stage2.fna.prokka/TARA-RED-00089-Stag
 ```python
 
 ```
+
+### Data Reference
+Graham, E.D., Tully, B.J. Marine Dadabacteria exhibit genome streamlining and phototrophy-driven niche partitioning. ISME J (2020). https://doi.org/10.1038/s41396-020-00834-5
