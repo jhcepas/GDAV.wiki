@@ -17,7 +17,6 @@ Hence, with functional annotations we could know following fucntional informatio
     - Ribosomes and tRNA
     - CRISPR
     - sRNA
-    - etc
 - Operons
 - Biological Roles
     - Pathways
