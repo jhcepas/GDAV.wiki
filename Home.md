@@ -5,5 +5,5 @@
 3. [[Comparative Genomics Exercise 3: Functional annotation resources]]
 4. [[Comparative Genomics Exercise 4: Pangenomics]]
 5. [[Comparative Genomics Exercise 5: Taxonomic profile of metagenomic samples]]
-
+6. [[Comparative Genomics Exercise 6: Functional Annotation of Metagenomic Samples]]
 
