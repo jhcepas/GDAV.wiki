@@ -104,7 +104,7 @@ By default, phylogenetic trees returned by almost all programs are UNROOTED. The
 You can use to root your tree before visualizing it: 
 
 ```
-$ python /home/compgenomics/ex1/scripts/midpoint_rooting.py TPH2_homologs.alg.treefile | ete3 view --text 
+$ python /home/compgenomics/4proteomes/scripts/midpoint_rooting.py TPH2_homologs.alg.treefile | ete3 view --text 
 
             /-A0A2R8RPJ0_DANRE_th
          /-|
