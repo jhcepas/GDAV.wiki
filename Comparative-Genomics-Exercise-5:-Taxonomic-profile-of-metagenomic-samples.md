@@ -5,7 +5,7 @@ Metagenomic samples come from sequencing simultaneously all the DNA present in a
 mOTUs (https://motu-tool.org/tutorial.html) measures the abundance of different microbial species in metagenomic samples. They have a database with marker genes for >7700 microbial species, against which it maps the reads from the samples and counts the number of reads matching every marker gene from each species. mOTUS output is a tab-separated file with the name of the screened species and their abundance in the sample. mOTUS can tell us the relative abundance (abundance of each species normalized by the total abundance in the sample) or the absolute abundance (number of reads mapped to each reference species; ```-c``` flag when calling mOTUs). You can also change the rank taxonomic level of your screening with the -k flag (eg. ```-k phylum``` will only measure the number of reads assigned to each phylum, not to each species). We will run mOTUs on three human gut samples: two from control patients and one from a CRC patient. 
 
 ```
-motus  profile -s data/ERR688359.fastq.gz -o CTR.motus -t 20
+motus  profile -s /home/compgenomics/metagenomics/data/ERR688359.fastq.gz -o CTR.motus -t 20
 ```
 
 We can learn plenty of things from our samples from the mOTUs output. For instance, we can measure the alpha diversity (microbial diversity within the sample). There are several beta diversity measurements. The simplest one consists of counting the total number of species present in the sample. There are some more advanced which also incorporate the relative abundances (eg. Shannon index, you can see how it behaves here: https://demonstrations.wolfram.com/ShannonDiversityIndexInPopulationEcology/) or the phylogenetic structure (Faith’s PD) into the diversity estimate. The microbial composition of a sample can also help us to understand how different two or more samples are (beta diversity). The most widely used beta diversity estimate is Bray Curtis, which takes into account the abundances of the species in the different samples. We will calculate the alpha diversity of our three samples and their beta diversity. 
@@ -13,7 +13,7 @@ We can learn plenty of things from our samples from the mOTUs output. For instan
 ```
 perl -F"\t" -lane 'print if $F[1]>0' CTR.motus | wc -l
 find | grep motus > paths_motus.txt
-python scripts/alpha_diversity.py paths_motus.txt
+python /home/compgenomics/metagenomics/scripts/alpha_diversity.py paths_motus.txt
 ```
 
 The CTR samples are more similar to each other than to the CRC sample.If we had a higher number of samples, a next step would be to see whether samples with similar origins have similar microbial compositions. For instance, we could create a machine learning model and train it with the microbial composition of CRC and control patients.
