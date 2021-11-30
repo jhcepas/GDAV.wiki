@@ -49,7 +49,7 @@ Plaas provide us with the protein sequences assembled from our sample. Now we ar
 ```
 /home/compgenomics/metagenomics/soft/fetchMGs/fetchMGs.pl -m extraction -o fetchmg_results -p -x /home/compgenomics/metagenomics/soft/fetchMGs/bin/ assembly.faa
 ```
-This takes a while to run, the results are in  /home/compgenomics/metagenomics/fetchmg_results/
+This takes a while to run, the results are in  ```/home/compgenomics/metagenomics/fetchmg_results/```
 
 The most accurate approach for building a high quality tree would be to concatenate the alignment of the 40 COGs. However, we will take a simpler approach and build it with only one of the COGs. We will use MAFFT and FastTree to generate the alignment and the tree.
 
