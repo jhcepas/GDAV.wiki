@@ -1,12 +1,15 @@
 # Functional Annotation of Metagenomic Samples
 
-## What is Functional Annotations
+## What are functional annotations?
 
-After we gain assembled genomes, we predcit genes with taxonomic annotation in order to know "who are they", we also need function annotations to know "what do they do" 
+Metagenomic samples do not only carry taxonomic information. Because we are sequencing all the DNA from the samples, we also recover the gene repertoire of the microbes. Knowing the functions of this genes (ie. building functional profiles) allows to understand the metabolic potential of the microbes in the sample (ie. "what they do"). 
+
+After assembling reads into genomic bins , we predict genes with taxonomic annotation in order to know "who are they", we also need function annotations to know "what do they do" 
 
 - To a microbiologist, function might refer to phenotypes that they study and observe in the lab, like antimicrobial resistance
 - To a cell biologist, function might refer to the network of interactions in which the protein participates or to its locationin a certain cellular compartment
 - To a biochemist, function refers to the metabolic process in which a protein is involved or to the reaction catalyzedby an enzyme
+
 
 Hence, with functional annotations we could know following fucntional informations of target genomes:
 - Proteins
