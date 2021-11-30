@@ -4,87 +4,55 @@
 
 Metagenomic samples do not only carry taxonomic information. Because we are sequencing all the DNA from the samples, we also recover the gene repertoire of the microbes. Knowing the functions of this genes (ie. building functional profiles) allows to understand the metabolic potential of the microbes in the sample (ie. "what they do"). 
 
-After assembling reads into genomic bins , we predict genes with taxonomic annotation in order to know "who are they", we also need function annotations to know "what do they do" 
-
-- To a microbiologist, function might refer to phenotypes that they study and observe in the lab, like antimicrobial resistance
-- To a cell biologist, function might refer to the network of interactions in which the protein participates or to its locationin a certain cellular compartment
-- To a biochemist, function refers to the metabolic process in which a protein is involved or to the reaction catalyzedby an enzyme
-
-
-Hence, with functional annotations we could know following fucntional informations of target genomes:
-- Proteins
-    - Domains/Motifs
-    - Signal peptides
-    - Transmembrane regions
-- Non-coding RNA
-    - Ribosomes and tRNA
-    - CRISPR
-    - sRNA
-- Operons
-- Biological Roles
-    - Pathways
-    - Gene ontology
-- Others
-    - Antibiotic resistance
-    - Virulence factors
-
-
-```python
-
-```
+After assembling reads into genomic bins , we predict genes with taxonomic annotation in order to know "who are they", we also need function annotations to know "what do they do". In order to do so, we need first to assemble the reads into contigs, and later run gene predictions on the contigs (we already did this with plaas in the previous session). After calculating the set of genes present in a sample, we can start gathering insights about their function. 
 
 ## Annotation approaches
 
+There are two main types of gene annotation approaches. The most widely used, and which provides better resolutions, consists on propagating the function of characterized genes to the homolog genes in the sample. If a gene has no homolog with known function, a second approach for understanding its possible function consists on running ab inition predictions on the sequence. 
+
+### a) Homology based
+
+There are a number of tools which allow to scann the genes against databases of genes with known function, but the most widely used are:
+
+- Prokka: it is a complete annotation tookit (also runs gene predictions). PROKKA automates the process of locating open reading frames (ORFs) and RNA regions on contigs, translating ORFs to protein sequences, searching for protein homologs and producing standard output files. For gene finding and translation, PROKKA makes use of the program Prodigal. Homology searching (via BLAST and HMMER) is then performed using the translated protein sequences as queries against a set of public databases 
+   - CARD database- continuously curated datbase of AMR genes
+   - UniProt/Swiss-Prot, manually curated, non-reduntant
+   - RefSeq
+   - Pfam
+   - TIGRFAMS
+   - custom PROKKA databases
+
+- EggNOG-mapper: maps genes against the eggNOG database and annotates genes with information from different sources (ie. KEGG, OGs, ...). It runs fast and is scalable to metagenomes. 
+
+```python
+
+```
+
+
 ### a) Ab initio
 
-Takes advantage of intrinsic characteristicsthat a subset of genes/proteins all contain, based on protein strcutrual features. Hence Ab initio tools rely on highly conserved patterns found in functional motifs and domains
+When genes do not have known homologs, it is useful to get information from their sequences, which give an idea of their possible role. There are different software that allow to calculate different aspects of proteins:
 
-Proteins structure features
-- IUPred (predict disorder regions)
-- SignalP, LipoP, Phobius (predict signal peptides)
-- TMHMM, Tmpred (predict Transmembrane domains) 
+- IUPred: predicts disordered regions.
+- SignalP, LipoP, Phobius: predict signal peptides.
+- TMHMM, Tmpred: predict Transmembrane domains
 - etc..
+
 
 ```python
 
 ```
 
-### b) Homology based
-
-Homology based tools boil down to sequence comparisons by alignment, scanning against databases of known genes
-
-- Prokka (designed for prokaryotic genomes, a complete annotations tookit)
-- EggNOG-mapper (compare against eggNOG database to gain COG, KEGG, GO, Pfam/SMART information for Pathways and Ontology annotations (masively faster!!))
-- Blast (compare sequence to databases of known genomic feature functions)
-- Interproscan (compares against a high quality combined redundancy-free database)
-- PfamScan (compare sequence to Pfam database using HMMER, to gain protein domain functional annotation)
-- etc..
-
-```python
-
-```
+## Guided Exercise
 
 #### Tool needed
 
 - Prokka
 - EggNOG-mapper 
 
-## Guided Exercise
-
 #### Annotation with Prokka
 
-Now that we assembled the data into contigs the next natural step to do is annotation of the data, i.e. finding the genes and doing functional annotation of those. A range of programs are available for these tasks but here we will use PROKKA, which is essentially a pipeline comprising several open source bioinformatic tools and databases
-
-PROKKA automates the process of locating open reading frames (ORFs) and RNA regions on contigs, translating ORFs to protein sequences, searching for protein homologs and producing standard output files. For gene finding and translation, PROKKA makes use of the program Prodigal. Homology searching (via BLAST and HMMER) is then performed using the translated protein sequences as queries against a set of public databases 
-- Small
-   - CARD database- continuously curated datbase of AMR genes
-- Medium, Domain Specific
-   - UniProt/Swiss-Prot, manually curated, non-reduntant
-- Large- Protein Families
-   - RefSeq
-   - Pfam
-   - TIGRFAMS
- - as well as custom databases that come with PROKKA.
+After assembling the reads into contigs, the next natural step to do is the functional annotation of the data, i.e. finding the genes and getting their functional annotation. For such purpose, here we will use PROKKA. 
 
 ```python
 # enter your home diretory
@@ -92,8 +60,7 @@ cd
 # run prokka
 for x in /home/compgenomics/funtional_annotation/*.fna; do prokka --kingdom Bacteria --prefix `basename $x` --outdir ./prokka_output/`basename $x`.prokka $x; done
 ```
-
-##### PROKKA produces several types of output, such as:
+##### PROKKA produces different output files, including:
 
 - .faa, Amino Acid sequence translated from CDS
 - .gff, a standardised, tab-delimited, format for genome annotations
@@ -135,14 +102,11 @@ egrep "COG[0-9]{4}" TARA-RED-00089-Stage2.fna.gff |sed 's/ID=\(\w\+\).*\(COG[0-9
 
 #### Annotation with EggNOG-mapper
 
-After we gained protein sequences translated from Coding Regions, Prokka generated .gff which contains functinal annotation of each proteins/rna, such as COG information, Protein family, etc. But as you notice from the last exercise, those information are categorized and need secondary parse to the result. 
+After we gained protein sequences translated from Coding Regions, PROKKA generated .gff which contains functional annotation of each proteins/rna, such as COG information, Protein family, etc. But as you notice from the last exercise, those information are categorized and need secondary parsing to get the results. 
 
-Therefore here we need to specifically annotate the proteins in order to gain more information in downstream analysis, such as COG, KEGG pathway, GO annoations, etc
-
-EggNOG-mapper Tutorial https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-mapper-v2-*refactor*
+To specifically annotate the with dbs such as COG, KEGG pathway, GO annoations, we can use EggNOG-mapper (EggNOG-mapper Tutorial https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-mapper-v2-*refactor*)
 
 #### Execute eggnog-mapper on our sample
-
 
 ```python
 emapper.py -i prokka_output/TARA-RED-00089-Stage2.fna.prokka/TARA-RED-00089-Stage2.fna.faa --output TARA-RED-00089-Stage2 -m diamond --cpu 6 --override
