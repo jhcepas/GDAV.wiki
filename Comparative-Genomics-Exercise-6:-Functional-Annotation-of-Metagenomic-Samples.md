@@ -49,7 +49,7 @@ When genes do not have known homologs, it is useful to get information from thei
 
 #### Annotation with Prokka
 
-After assembling the reads into contigs, the next natural step to do is the functional annotation of the data, i.e. finding the genes and getting their functional annotation. For such purpose, here we will use PROKKA. 
+After assembling the reads into contigs, the next natural step to do is the functional annotation of the data, i.e. finding the genes and getting their functional annotation. For such purpose, here we will use PROKKA, which calculates gene predictions and subsequently performs homology searches for functionally annotating the genes. 
 
 ```python
 # enter your home diretory
@@ -78,7 +78,7 @@ for x in /home/compgenomics/funtional_annotation/*.fna; do prokka --kingdom Bact
 
 ##### Question: How many of the coding regions were given an enzyme identifier in TARA-RED-00089-Stage2? Were all of them given a COG identifier?
 
-In the downstream analyses we will quantify and compare the abundance of enzymes and metabolic pathways, as well as COGs in the different samples. In order to do this, we will first extract lists of the genes with enzyme and COG IDs from the GFF file
+In the downstream analyses we will quantify and compare the abundance of enzymes, metabolic pathways, and COGs in the different samples. In order to do this, we will first extract lists of the genes with enzyme and COG IDs from the GFF file:
 
 
 ```bash
@@ -99,16 +99,13 @@ egrep "COG[0-9]{4}" TARA-RED-00089-Stage2.fna.gff |sed 's/ID=\(\w\+\).*\(COG[0-9
 
 #### Annotation with EggNOG-mapper
 
-After we gained protein sequences translated from Coding Regions, PROKKA generated .gff which contains functional annotation of each proteins/rna, such as COG information, Protein family, etc. But as you notice from the last exercise, those information are categorized and need secondary parsing to get the results. 
-
-To specifically annotate the with dbs such as COG, KEGG pathway, GO annoations, we can better use EggNOG-mapper (EggNOG-mapper Tutorial https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-mapper-v2-*refactor*)
+PROKKA generated a .gff file which contains functional annotation of each protein/RNA, but, as you notice from the last exercise, that information is categorized and needs secondary parsing to get the results. To specifically annotate genes, it may be  more suited to use EggNOG-mapper (https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-mapper-v2-*refactor*), which returns a tab-separated file with functional information gathered from different resources (more than PROKKA).
 
 #### Execute eggnog-mapper on our sample
 
 ```python
 emapper.py -i prokka_output/TARA-RED-00089-Stage2.fna.prokka/TARA-RED-00089-Stage2.fna.faa --output TARA-RED-00089-Stage2 -m diamond --cpu 6 --override
 ```
-
 
 ```python
 
