@@ -1,5 +1,7 @@
 # Taxonomic profile of metagenomic samples
 
+### Alpha and beta diversities
+
 Metagenomic samples come from sequencing simultaneously all the DNA present in a sample, and usually contain thousands of sequences coming from different microbial species. Usually, the first approach for characterizing a metagenomic sample is to describe which species are present and in which abundance (ie. to build a taxonomic profile of the sample).
 
 mOTUs (https://motu-tool.org/tutorial.html) is a program widely used for measuring the abundance of different microbial species in metagenomic samples. They have built a database with marker genes for >7700 microbial species, against which the software maps the reads from the samples and counts the number of reads matching every marker gene from each species. mOTUS output is a tab-separated file with the name of the screened species and their abundance in the sample. mOTUS can tell us the relative abundance (abundance of each species normalized by the total abundance in the sample) or the absolute abundance (number of reads mapped to each reference species; ```-c``` flag when calling mOTUs). You can also change the taxonomic level of your screening with the -k flag (eg. ```-k phylum``` will only measure the number of reads assigned to each phylum, not to each species). 
@@ -29,6 +31,8 @@ Although this is a toy example, you can already see that the CTR samples are mor
 ### Exercise 1
 
 Run mOTUs on ```/home/compgenomics/metagenomics/data/sample.fastq```. How many species do you detect?
+
+### Phylogenetic relations of the taxa present in the sample
 
 We will keep on describing the taxonomic diversity of the samples. After describing which species are present, another common analysis consists on building a phylogenetic tree of the species present. This allows to know the evolutionary relations of the species in the sample, and also reveals taxa not included in the mOTUS database. 
 
