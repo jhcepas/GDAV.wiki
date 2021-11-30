@@ -10,6 +10,8 @@ Taxonomic profiles are constantly used for comparing samples with different orig
 
 ```
 motus  profile -s /home/compgenomics/metagenomics/data/ERR688359.fastq.gz -o CTR.motus -t 20
+motus  profile -s /home/compgenomics/metagenomics/data/ERR688435.fastq.gz -o CRC.motus -t 20
+motus  profile -s /home/compgenomics/metagenomics/data/ERR688360.fastq.gz -o CTR_1.motus -t 20
 ```
 
 We can learn many things from our samples from the mOTUs output. For instance, we can measure the alpha diversity (microbial diversity within the sample). There are several alpha diversity measurements. The simplest one consists of counting the total number of species present in the sample, which we can do directly on the mOTUs output. 
@@ -39,14 +41,15 @@ We will keep on describing the taxonomic diversity of the samples. After describ
 Before doing that, we need to assemble the reads from the sample into longer sequences. For that purpose, we will use plaas (https://github.com/soedinglab/plass). Plaas is a recent assembling approach which translates the reads into peptide sequences before the assembly step, increasing the accuracy and number of genes predicted compared to other methods. It is also handy because it gives you protein sequences directly, not needing to predict them from the contigs after the assembly. 
 
 ```
-plass assemble data/plass_example.fastq.gz assembly.faa tmp
+plass assemble /home/compgenomics/metagenomics/data/plass_example.fastq.gz assembly.faa tmp
 ```
 
 Plaas provide us with the protein sequences assembled from our sample. Now we are ready to locate the sequences of the marker genes. For locating bacterial marker genes we will use  FetchMG (https://github.com/motu-tool/fetchMGs). FetchMG contains hmm profiles for 40 genes which we assume are present in all bacteria in a single copy per genome. The program maps the hmm profiles against your query sequences and retrieves the sequences matched. With those sequences, we can already build a tree. 
 
 ```
-/home/compgenomics/metagenomics/soft/fetchMGs/fetchMGs.pl -m extraction -o fetchmg_results -p -x soft/fetchMGs/bin/ assembly.faa
+/home/compgenomics/metagenomics/soft/fetchMGs/fetchMGs.pl -m extraction -o fetchmg_results -p -x /home/compgenomics/metagenomics/soft/fetchMGs/bin/ assembly.faa
 ```
+This takes a while to run, the results are in  /home/compgenomics/metagenomics/fetchmg_results/
 
 The most accurate approach for building a high quality tree would be to concatenate the alignment of the 40 COGs. However, we will take a simpler approach and build it with only one of the COGs. We will use MAFFT and FastTree to generate the alignment and the tree.
 
@@ -61,4 +64,4 @@ Assemble ```/home/compgenomics/metagenomics/data/sample.fastq``` using plaas; ho
 
 ### Exercise 3: 
 
-Find the marker genes with fetchMG; what’s the marker with more hits? Use it to build a tree.
+Find the marker genes in  ```/home/compgenomics/metagenomics/data/sample.fastq``` with fetchMG; what’s the marker with more hits? Use it to build a tree.
