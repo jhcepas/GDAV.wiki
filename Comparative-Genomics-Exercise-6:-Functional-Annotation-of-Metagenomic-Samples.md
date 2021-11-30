@@ -54,6 +54,7 @@ After assembling the reads into contigs, the next natural step to do is the func
 ```python
 # enter your home diretory
 cd
+conda activate roary
 # run prokka
 for x in /home/compgenomics/funtional_annotation/*.fna; do prokka --kingdom Bacteria --prefix `basename $x` --outdir ./prokka_output/`basename $x`.prokka $x; done
 ```
