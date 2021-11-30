@@ -25,7 +25,7 @@ There are some more advanced which also incorporate the relative abundances (eg.
 The microbial composition of several samples can also help us to understand how different two or more samples are (beta diversity). The most widely used beta diversity estimate is Bray Curtis, which takes into account the abundances of the species in the different samples. We will calculate the beta diversity across our three samples. 
 
 ```
-find | grep motus > paths_motus.txt
+ls *.motus > paths_motus.txt
 python /home/compgenomics/metagenomics/scripts/alpha_diversity.py paths_motus.txt
 ```
 Although this is a toy example, you can already see that the CTR samples are more similar to each other than to the CRC sample.
