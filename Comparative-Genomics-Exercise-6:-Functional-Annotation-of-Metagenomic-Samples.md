@@ -2,17 +2,15 @@
 
 ## What are functional annotations?
 
-Metagenomic samples do not only carry taxonomic information. Because we are sequencing all the DNA from the samples, we also recover the gene repertoire of the microbes. Knowing the functions of this genes (ie. building functional profiles) allows to understand the metabolic potential of the microbes in the sample (ie. "what they do"). 
-
-After assembling reads into genomic bins , we predict genes with taxonomic annotation in order to know "who are they", we also need function annotations to know "what do they do". In order to do so, we need first to assemble the reads into contigs, and later run gene predictions on the contigs (we already did this with plaas in the previous session). After calculating the set of genes present in a sample, we can start gathering insights about their function. 
+Metagenomic samples do not only carry taxonomic information. Because we are sequencing all the DNA from the samples, we also recover the gene repertoire of the microbes. Knowing the functions of this genes (ie. building functional profiles) allows to understand the metabolic potential of the microbes in the sample (ie. "what they do"). In order to do so, we need first to assemble the reads into contigs (we already did this with plaas in the previous session), and later run gene predictions on the contigs. After calculating the set of genes present in a sample, we can start gathering insights about their function. 
 
 ## Annotation approaches
 
-There are two main types of gene annotation approaches. The most widely used, and which provides better resolutions, consists on propagating the function of characterized genes to the homolog genes in the sample. If a gene has no homolog with known function, a second approach for understanding its possible function consists on running ab inition predictions on the sequence. 
+There are two main types of gene annotation approaches. The most widely used, and which provides better resolution, consists on propagating the function of characterized genes to the homolog genes in the sample (if a gene from our sample shows significant homolog to a gene with known function, we can assume it will retain its function). If a gene has no homolog with known function, a second approach for understanding its possible role consists on running ab initio predictions on the sequence. 
 
-### a) Homology based
+### a) Homology based predictions
 
-There are a number of tools which allow to scann the genes against databases of genes with known function, but the most widely used are:
+There are a number of tools which allow to scan the genes in you data against databases of genes with known function. The most widely used are:
 
 - Prokka: it is a complete annotation tookit (also runs gene predictions). PROKKA automates the process of locating open reading frames (ORFs) and RNA regions on contigs, translating ORFs to protein sequences, searching for protein homologs and producing standard output files. For gene finding and translation, PROKKA makes use of the program Prodigal. Homology searching (via BLAST and HMMER) is then performed using the translated protein sequences as queries against a set of public databases 
    - CARD database- continuously curated datbase of AMR genes
@@ -31,12 +29,11 @@ There are a number of tools which allow to scann the genes against databases of 
 
 ### a) Ab initio
 
-When genes do not have known homologs, it is useful to get information from their sequences, which give an idea of their possible role. There are different software that allow to calculate different aspects of proteins:
+When genes do not have known homologs, it is useful to get information from their sequences, which give an idea of their possible role. There are different software that allow to calculate different features from proteins:
 
 - IUPred: predicts disordered regions.
-- SignalP, LipoP, Phobius: predict signal peptides.
-- TMHMM, Tmpred: predict Transmembrane domains
-- etc..
+- SignalP, LipoP, Phobius: predict signal peptides, indicating whether the protein is targeted to the extracellular space. 
+- TMHMM, Tmpred: predict Transmembrane domains, indicating whether the protein is targeted to the membrane.
 
 
 ```python
@@ -104,7 +101,7 @@ egrep "COG[0-9]{4}" TARA-RED-00089-Stage2.fna.gff |sed 's/ID=\(\w\+\).*\(COG[0-9
 
 After we gained protein sequences translated from Coding Regions, PROKKA generated .gff which contains functional annotation of each proteins/rna, such as COG information, Protein family, etc. But as you notice from the last exercise, those information are categorized and need secondary parsing to get the results. 
 
-To specifically annotate the with dbs such as COG, KEGG pathway, GO annoations, we can use EggNOG-mapper (EggNOG-mapper Tutorial https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-mapper-v2-*refactor*)
+To specifically annotate the with dbs such as COG, KEGG pathway, GO annoations, we can better use EggNOG-mapper (EggNOG-mapper Tutorial https://github.com/eggnogdb/eggnog-mapper/wiki/eggNOG-mapper-v2-*refactor*)
 
 #### Execute eggnog-mapper on our sample
 
@@ -167,13 +164,3 @@ emapper.py -i prokka_output/TARA-RED-00089-Stage2.fna.prokka/TARA-RED-00089-Stag
 ```python
 
 ```
-
-### Enrichment analysis
-
-
-```python
-
-```
-
-### Data Reference
-Graham, E.D., Tully, B.J. Marine Dadabacteria exhibit genome streamlining and phototrophy-driven niche partitioning. ISME J (2020). https://doi.org/10.1038/s41396-020-00834-5
