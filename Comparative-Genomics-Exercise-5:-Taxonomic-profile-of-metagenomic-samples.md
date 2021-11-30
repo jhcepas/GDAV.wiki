@@ -22,7 +22,7 @@ perl -F"\t" -lane 'print if $F[1]>0' CTR.motus | wc -l
 
 There are some more advanced which also incorporate the relative abundances (eg. Shannon index, you can see how it behaves here: https://demonstrations.wolfram.com/ShannonDiversityIndexInPopulationEcology/) or the phylogenetic structure (Faith’s PD) into the diversity estimate. 
 
-The microbial composition of a sample can also help us to understand how different two or more samples are (beta diversity). The most widely used beta diversity estimate is Bray Curtis, which takes into account the abundances of the species in the different samples. We will calculate the beta diversity across our three samples. 
+The microbial composition of several samples can also help us to understand how different two or more samples are (beta diversity). The most widely used beta diversity estimate is Bray Curtis, which takes into account the abundances of the species in the different samples. We will calculate the beta diversity across our three samples. 
 
 ```
 find | grep motus > paths_motus.txt
