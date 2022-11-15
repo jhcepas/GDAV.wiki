@@ -22,7 +22,7 @@ All the files needed for this exercise are copied in the GDAV server at /home/co
 
 # Exercise
 
-## Goal 1 (Loxodonta orthologs)
+## Goal 1 
 Using the program `spades`, run a basic assembly and ORF prediction out of the two fastq files in `/home/compgenomics/assembly`. 
 
 ### Protocol
