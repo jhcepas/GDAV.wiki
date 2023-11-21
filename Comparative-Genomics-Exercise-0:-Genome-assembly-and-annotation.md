@@ -1,16 +1,22 @@
 Login into the GDAV server
 
+```sh
 $ ssh youruser@IP
+```
 
-Create a directory in your home folder called compgenomics_ex1
+Create a directory in your home folder called `compgenomics_ex0`
 
+```sh
 $ mkdir compgenomics_ex0
+```
 
-and Enter the directory
+and enter the directory
 
+```sh
 $ cd compgenomics_ex0
+```
 
-All the files needed for this exercise are copied in the GDAV server at /home/compgenomics/assembly/. Make sure you can see them and take a few seconds to understand what they contain. 
+All the files needed for this exercise are copied in the GDAV server at /home/compgenomics/assembly/. Make sure you can see them and take a few seconds to understand what they contain.
 
 
 ## Tools needed
@@ -18,35 +24,33 @@ All the files needed for this exercise are copied in the GDAV server at /home/co
 
 - Spades
 - Prokka
-- bwa 
+- bwa
 
 # Exercise
 
-## Goal 1 
-Using the program `spades`, run a basic assembly and ORF prediction out of the two fastq files in `/home/compgenomics/assembly`. 
+## Goal 1
+Using the program `spades`, run a basic assembly and ORF prediction out of the two fastq files in `/home/compgenomics/assembly`.
 
 ### Protocol
 
-#### 1. Run assembly: 
+#### 1. Run assembly:
 
-```
+```sh
 $ spades.py -1 /home/compgenomics/assembly/SRR292770_1.fastq.gz -2 /home/compgenomics/assembly/SRR292770_2.fastq.gz -o my_assembly
 ```
 
-#### 2. Annotate ORFs and other elements with Prokka. 
+#### 2. Annotate ORFs and other elements with Prokka.
 
-Use `prokka`, get a list of predicted genes in your assembly. 
+Use `prokka`, get a list of predicted genes in your assembly.
 
-```
-conda activate roary
+```sh
+$ conda activate roary
 $ prokka my_assembly/scaffolds.fasta
 ```
 
-#### 3. Map reads back to the assembly and genes. 
+#### 3. Map reads back to the assembly and genes.
 
-```
+```sh
 bwa index scaffolds.fasta
 bwa mem scaffolds.fasta /home/compgenomics/assembly/SRR292770_1.fastq.gz /home/compgenomics/assembly/SRR292770_2.fastq.gz > SRR292770.sam
-````
-
-
+```
