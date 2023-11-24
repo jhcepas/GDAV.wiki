@@ -47,11 +47,12 @@ scripts/          ->  a directory with ad hoc programs and scripts`
 Reconstruct the phylogeny of all TPH2 proteins in the 4 target proteomes, and interpret the tree to identify orthologs. 
 
 ### 1. Identify TPH homologs
+
 As in exercise 1, use BLAST to identify all significant hits of the query protein `TPH2_human.faa` in the 4proteomes dataset. 
 
 Tip: You can reuse the BLAST database of exercise 1 and use a command similar to:
 
-```
+```sh
 $ blastp -task blastp -query /home/compgenomics/4proteomes/TPH2_human.faa -db ~/compgenomics_ex1/4proteomes.blastdb -outfmt 6 -evalue 0.001 > TPH2_homologs.blastout
 ```
 
@@ -59,14 +60,15 @@ $ blastp -task blastp -query /home/compgenomics/4proteomes/TPH2_human.faa -db ~/
 
 Extract all homologs of the TPH2 sequences using the script provided in `/home/compgenomics/4proteomes/scripts/extract_seqs_from_blast_result.py`. 
 
-```
+```sh
 $ python /home/compgenomics/4proteomes/scripts/extract_seqs_from_blast_result.py TPH2_homologs.blastout /home/compgenomics/4proteomes/4proteomes.faa > TPH2_homologs.faa
 ```
 
 ### 3. Multiple Sequence Alignment (MSA)
+
 Before inferring a phylogenetic tree, homologous sequences need to be aligned. There are multiple programs to do it: ClustalOmega, MAFFT, MUSLE, etc. Here, we will use MAFFT, which has a very simple command line. 
 
-```
+```sh
 $ mafft TPH2_homologs.faa > TPH2_homologs.alg
 ```
 
@@ -77,7 +79,7 @@ Similarly to MSA programs, there are many software to build phylogenetic trees: 
 
 You only need to provide the MSA file as input, and some parameters defining how exhaustive should be the inference. To get a fast result, the following arguments are recommended (avoiding the step of model testing, which is very slow).
 
-```
+```sh
 $ iqtree -s TPH2_homologs.alg -m LG
 ```
 
@@ -87,7 +89,7 @@ Main IQ-Tree output is the file ending with the `.treefile` extension. The tree 
 
 You can use the command line tool `ete3` to display the directly in the terminal: 
 
-```
+```sh
 $ ete3 view --text -t TPH2_homologs.alg.treefile 
 
    /-A0A0R4ILE6_DANRE_tph2
@@ -108,7 +110,7 @@ By default, phylogenetic trees returned by almost all programs are UNROOTED. The
 
 You can use to root your tree before visualizing it: 
 
-```
+```sh
 $ python /home/compgenomics/4proteomes/scripts/midpoint_rooting.py TPH2_homologs.alg.treefile | ete3 view --text 
 
             /-A0A2R8RPJ0_DANRE_th
@@ -131,8 +133,8 @@ $ python /home/compgenomics/4proteomes/scripts/midpoint_rooting.py TPH2_homologs
 
 Alternatively, you can print the content of the file directly in the terminal and pasted it into any of the online tree visualization server (or transfer the file and upload it): 
 
-- (http://etetoolkit.org/treeview)
-- (http://itol.embl.de)
+- http://etetoolkit.org/treeview
+- http://itol.embl.de
 
 ### Questions: 
 
@@ -144,7 +146,8 @@ Alternatively, you can print the content of the file directly in the terminal an
 
 ## Goal 2
 
-Repeat the same protocol to find all homologs of the P53 sequence in the 4 target proteomes, build a phylogeny, and identigy orthologs. 
+Repeat the same protocol to find all homologs of the P53 sequence in the 4 target proteomes, build a phylogeny, and identigy orthologs.
+
 ```
 >P53_HUMAN_TP53
 MEEPQSDPSVEPPLSQETFSDLWKLLPENNVLSPLPSQAMDDLMLSPDDIEQWFTEDPGPDEAPRMPEAAPPVAPAPAAPTPAAPAPAPSWPLSSSVPSQKTYQGSYGFRLGFLHSGTAKSVTCTYSPALNKMFCQLAKTCPVQLWVDSTPPPGTRVRAMAIYKQSQHMTEVVRRCPHHERCSDSDGLAP
@@ -153,11 +156,9 @@ KKLMFKTEGPDSD
 ```
 
 ### Questions:
+
 1. Could you identify duplication and speciation events?
 2. How many putative orthologous groups can you identify?  
 3. Is there anything unusual in the evolution of this gene family?
 4. Is the tree rooted? Where would you root it? 
 5. Upload the tree into http://itol.embl.de and explore rooting options. Does it change the inference of duplication events?
-
-
- 
