@@ -2,28 +2,39 @@
 
 Login into the GDAV server
 
-`ssh youruser@IP`
+```sh
+$ ssh youruser@IP
+```
 
 Activate the Roary environment
 
-`conda activate roary` 
-
-Create a directory in your home folder called `pangenomics`
-
-`mkdir pangenomics`
-
-and Enter the directory 
-
-`cd pangenomics`
-
-All the files needed for this exercise are copied in the GDAV server at `/home/compgenomics/pangenomics/`. Make sure you can see them and take a few seconds to understand what they contain: 
-
+```sh
+$ conda activate roary
 ```
-ls  /home/compgenomics/pangenomics/
+
+Create a directory in your home folder called `pangenomics`:
+
+```sh
+$ mkdir pangenomics
+```
+
+and enter the directory
+
+```sh
+$ cd pangenomics
+```
+
+All the files needed for this exercise are copied in the GDAV server
+at `/home/compgenomics/pangenomics/`. Make sure you can see them and
+take a few seconds to understand what they contain:
+
+```sh
+$ ls /home/compgenomics/pangenomics/
 ```
 
 ## Tools needed
-(already installed in the GDAV server)
+
+(Already installed in the GDAV server.)
 
 - DIAMOND
 - MMSeqs2
@@ -32,75 +43,70 @@ ls  /home/compgenomics/pangenomics/
 
 # Guided Exercise
 
-Find how many gene families could be considered part of the core-pangenome of the six genomes provided. 
+Find how many gene families could be considered part of the
+core-pangenome of the six genomes provided.
 
-### Identify Open Reading Frames using Prokka. 
+### Identify Open Reading Frames using Prokka.
 
+You can do it in bash with:
 
+```sh
+$ for x in /home/compgenomics/pangenomics/genome_assemblies/*.fna; do \
+      prokka --kingdom Bacteria --prefix `basename $x` \
+             --outdir prokka/`basename $x`.prokka $x; \
+  done
 ```
-for x in /home/compgenomics/pangenomics/genome_assemblies/*.fna; do prokka --kingdom Bacteria --prefix `basename $x` --outdir prokka/`basename $x`.prokka $x; done
-```
 
-Prokka will take a few minutes to complete. If you want to continue with the next steps, you can access Prokka results from `/home/compgenomics/pangenomics/prokka`
+Prokka will take a few minutes to complete. If you want to continue
+with the next steps, you can access Prokka's results from
+`/home/compgenomics/pangenomics/prokka`
 
 - How many proteins (coding sequences) are detected in each genome?
 
 
 ### Cluster proteins into families
 
+Let's first concatenate all proteins into a single fasta file:
 
-Let's first concatenate all proteins into a single fasta file
-
-```
-cat /home/compgenomics/pangenomics/prokka/GCA*/*.faa > all_proteins.faa
-```
-
-
-Next, we create a database in MMSeqs2 format (similar to a BLAST database)
-
-```
-mmseqs createdb  all_proteins.faa  all_proteins.db
+```sh
+$ cat /home/compgenomics/pangenomics/prokka/GCA*/*.faa > all_proteins.faa
 ```
 
-Run a protein clustering with min coverage of 30% and min identity of 20%
-Read documentation [here](https://github.com/soedinglab/MMseqs2/wiki#clustering) 
+Next, we create a database in MMSeqs2 format (similar to a BLAST database):
 
-```
-mmseqs cluster -c 0.3 --min-seq-id 0.2 all_proteins.db clustering.db tmp
+```sh
+$ mmseqs createdb all_proteins.faa all_proteins.db
 ```
 
-- Look up the MMseqs documentation and think about the different coverage modes. 
-- Discuss differences. How would you address a clustering of metagenomics sequences/
+Run a protein clustering with min coverage of 30% and min identity of 20%.
+You can check [MMSeqs2 documentation](https://github.com/soedinglab/MMseqs2/wiki#clustering).
 
-Convert the clustering into tab delimited format (TSV). 
+```sh
+$ mmseqs cluster -c 0.3 --min-seq-id 0.2 all_proteins.db clustering.db tmp
 ```
-mmseqs createtsv  all_proteins.db all_proteins.db clustering.db clustering.tsv
+
+- Look up the MMseqs documentation and think about the different coverage modes.
+- Discuss differences. How would you address a clustering of metagenomics sequences?
+
+Convert the clustering into tab delimited format (TSV):
+
+```sh
+$ mmseqs createtsv  all_proteins.db all_proteins.db clustering.db clustering.tsv
 ```
 
 - How many cluster did you get?
 - How many singletons?
-- How many families could be considered part of the core genome? 
+- How many families could be considered part of the core genome?
 
 - What's the effect of varying the cut-offs of identity and coverage? Try different parameters (i.e. 75% identity)
-- How would you improve our (very simplistic) pangenome pipeline? 
+- How would you improve our (very simplistic) pangenome pipeline?
 
 ## Running Roary
 
-Run Roary for pangenome detection
+Run Roary for pangenome detection:
+
+```sh
+$ mkdir roary
+$ cd roary
+$ roary -f pangeome -v -e -n ../prokka/GCA*/*.gff
 ```
-mkdir roary
-cd roary/
-roary -f pangeome -v -e -n ../prokka/GCA*/*.gff
-
-```
-
-
-
-
-
-
-
-
-
-
-
