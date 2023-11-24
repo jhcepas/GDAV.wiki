@@ -2,20 +2,25 @@
 
 Login into the GDAV server
 
-`ssh youruser@IP`
+```sh
+ssh youruser@IP
+```
 
 Create a directory in your home folder called `compgenomics_ex2`
 
-`mkdir compgenomics_ex2`
+```sh
+mkdir compgenomics_ex2
+```
 
 and Enter the directory 
 
-`cd compgenomics_ex2`
+```sh
+$ cd compgenomics_ex2
+```
 
 All the files needed for this exercise are copied in the GDAV server at `/home/compgenomics/4proteomes/`. Make sure you can see them and take a few seconds to understand what they contain: 
 
-```
-ls  /home/compgenomics/4proteomes/
+```sh
 $ ls /home/compgenomics/4proteomes/
 4proteomes.faa    -> all protein sequences from 4 species: human, elefant, Zebrafish and Ciona intestinalis. 
 G3T0S8_LOXAF.faa  -> protein sequence of the elefant gene called G3T0G8
