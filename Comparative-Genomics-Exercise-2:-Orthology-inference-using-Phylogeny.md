@@ -3,13 +3,13 @@
 Login into the GDAV server
 
 ```sh
-ssh youruser@IP
+$ ssh youruser@IP
 ```
 
 Create a directory in your home folder called `compgenomics_ex2`
 
 ```sh
-mkdir compgenomics_ex2
+$ mkdir compgenomics_ex2
 ```
 
 and Enter the directory 
