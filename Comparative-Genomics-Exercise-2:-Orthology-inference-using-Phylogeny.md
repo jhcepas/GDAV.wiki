@@ -86,9 +86,9 @@ $ iqtree -s TPH2_homologs.alg -m LG
 
 ### 5. Visualize tree
 
-Main IQ-Tree output is the file ending with the `.treefile` extension. The tree file is in [https://en.wikipedia.org/wiki/Newick_format](Newick Format). 
+Main IQ-Tree output is the file ending with the `.treefile` extension. The tree file is in [Newick format](https://en.wikipedia.org/wiki/Newick_format).
 
-You can use the command line tool `ete3` to display the directly in the terminal: 
+You can use the command line tool `ete3` to display the directly in the terminal:
 
 ```sh
 $ ete3 view --text -t TPH2_homologs.alg.treefile 
