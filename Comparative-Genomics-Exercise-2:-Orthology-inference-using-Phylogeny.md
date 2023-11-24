@@ -22,14 +22,15 @@ All the files needed for this exercise are copied in the GDAV server at `/home/c
 
 ```sh
 $ ls /home/compgenomics/4proteomes/
-4proteomes.faa    -> all protein sequences from 4 species: human, elefant, Zebrafish and Ciona intestinalis. 
+4proteomes.faa    -> all protein sequences from 4 species: Human, Elefant, Zebrafish and Ciona intestinalis
 G3T0S8_LOXAF.faa  -> protein sequence of the elefant gene called G3T0G8
-TPH1A_rerio.faa   ->  protein sequence of the Zebrafish gene called TPH1A
-TPH2_human.faa    -> protein sequence of Human TPH2 
-scripts/          ->  a directory with ad hoc programs and scripts`
+TPH1A_rerio.faa   -> protein sequence of the Zebrafish gene called TPH1A
+TPH2_human.faa    -> protein sequence of Human TPH2
+scripts/          -> a directory with ad-hoc programs and scripts
 ```
 
 ## Tools needed
+
 (already installed in the GDAV server)
 
 - BLAST+
