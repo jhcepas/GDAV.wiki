@@ -13,18 +13,13 @@ There are two main types of gene annotation approaches. The most widely used, an
 There are a number of tools which allow to scan the genes in you data against databases of genes with known function. The most widely used are:
 
 - Prokka: it is a complete annotation tookit (also runs gene predictions). PROKKA automates the process of locating open reading frames (ORFs) and RNA regions on contigs, translating ORFs to protein sequences, searching for protein homologs and producing standard output files. For gene finding and translation, PROKKA makes use of the program Prodigal. Homology searching (via BLAST and HMMER) is then performed using the translated protein sequences as queries against a set of public databases 
-   - CARD database- continuously curated datbase of AMR genes
-   - UniProt/Swiss-Prot, manually curated, non-reduntant
-   - RefSeq
-   - Pfam
-   - TIGRFAMS
-   - custom PROKKA databases
-
+- CARD database- continuously curated datbase of AMR genes
+- UniProt/Swiss-Prot, manually curated, non-reduntant
+- RefSeq
+- Pfam
+- TIGRFAMS
+- custom PROKKA databases
 - EggNOG-mapper: maps genes against the eggNOG database and annotates genes with information from different sources (ie. KEGG, OGs, ...). It runs fast and is scalable to metagenomes. 
-
-```python
-
-```
 
 
 ### a) Ab initio
@@ -35,10 +30,6 @@ When genes do not have known homologs, it is useful to get information from thei
 - SignalP, LipoP, Phobius: predict signal peptides, indicating whether the protein is targeted to the extracellular space. 
 - TMHMM, Tmpred: predict Transmembrane domains, indicating whether the protein is targeted to the membrane.
 
-
-```python
-
-```
 
 ## Guided Exercise
 
@@ -51,13 +42,16 @@ When genes do not have known homologs, it is useful to get information from thei
 
 After assembling the reads into contigs, the next natural step to do is the functional annotation of the data, i.e. finding the genes and getting their functional annotation. For such purpose, here we will use PROKKA, which calculates gene predictions and subsequently performs homology searches for functionally annotating the genes. 
 
-```python
-# enter your home diretory
-cd
-conda activate roary
-# run prokka
-for x in /home/compgenomics/funtional_annotation/*.fna; do prokka --kingdom Bacteria --prefix `basename $x` --outdir ./prokka_output/`basename $x`.prokka $x; done
+```bash
+$ cd  # go to your home diretory
+$ conda activate roary
+$ # run prokka
+$ for x in /home/compgenomics/funtional_annotation/*.fna; do \
+      prokka --kingdom Bacteria --prefix `basename $x` \
+             --outdir ./prokka_output/`basename $x`.prokka $x; \
+  done
 ```
+
 ##### PROKKA produces different output files, including:
 
 - .faa, Amino Acid sequence translated from CDS
@@ -66,16 +60,8 @@ for x in /home/compgenomics/funtional_annotation/*.fna; do prokka --kingdom Bact
 - .txt, stats summary 
 
 
-```python
-
-```
-
 ##### Question: How many coding regions were found in TARA-RED-00089-Stage2 genome? 
 
-
-```python
-
-```
 
 ##### Question: How many of the coding regions were given an enzyme identifier in TARA-RED-00089-Stage2? Were all of them given a COG identifier?
 
@@ -83,20 +69,19 @@ In the downstream analyses we will quantify and compare the abundance of enzymes
 
 
 ```bash
-grep "eC_number=" TARA-RED-00089-Stage2.fna.gff | cut -f9 | cut -f1,2 -d ';'| sed 's/ID=//g'| sed 's/;eC_number=/\t/g' > TARA-RED-00089-Stage2.fna.gff.ec
+$ grep "eC_number=" TARA-RED-00089-Stage2.fna.gff | \
+      cut -f9 | cut -f1,2 -d ';' | sed 's/ID=//g' | \
+      sed 's/;eC_number=/\t/g' > TARA-RED-00089-Stage2.fna.gff.ec
 ```
 
 Then we extract COG identifiers:
 
-
 ```bash
-egrep "COG[0-9]{4}" TARA-RED-00089-Stage2.fna.gff |sed 's/ID=\(\w\+\).*\(COG[0-9]\+\).*/\1\t\2/g'| cut -f9,10 > TARA-RED-00089-Stage2.fna.gff.cog
+$ egrep "COG[0-9]{4}" TARA-RED-00089-Stage2.fna.gff | \
+      sed 's/ID=\(\w\+\).*\(COG[0-9]\+\).*/\1\t\2/g'| \
+      cut -f9,10 > TARA-RED-00089-Stage2.fna.gff.cog
 ```
 
-
-```python
-
-```
 
 #### Annotation with EggNOG-mapper
 
@@ -104,13 +89,11 @@ PROKKA generated a .gff file which contains functional annotation of each protei
 
 #### Execute eggnog-mapper on our sample
 
-```python
-emapper.py -i prokka_output/TARA-RED-00089-Stage2.fna.prokka/TARA-RED-00089-Stage2.fna.faa --output TARA-RED-00089-Stage2 -m diamond --cpu 6 --override
+```bash
+$ emapper.py -i prokka_output/TARA-RED-00089-Stage2.fna.prokka/TARA-RED-00089-Stage2.fna.faa \
+      --output TARA-RED-00089-Stage2 -m diamond --cpu 6 --override
 ```
 
-```python
-
-```
 
 ##### Output files
 
@@ -119,10 +102,6 @@ emapper.py -i prokka_output/TARA-RED-00089-Stage2.fna.prokka/TARA-RED-00089-Stag
 - Orthologs (prefix.orthologs) file, a file with the list of orthologs found for each query. This file is created only if using the --report_orthologs option.
 - HMM hits (prefix.hmm_hits) file, a file with the results from the search phase, using hmm_mapper or emapper -m hmmer, which reports query-HMM target pairs, including the e-value and score of the hit, the starting and ending positions of the hit, as well as the query covered by the alignment to the HMM hit.
 
-
-```python
-
-```
 
 #### Annotations file fields
 
@@ -152,13 +131,5 @@ emapper.py -i prokka_output/TARA-RED-00089-Stage2.fna.prokka/TARA-RED-00089-Stag
 * 24	PFAMs
 
 
-```python
-
-```
 
 #### Question: How many of the coding regions were given an enzyme identifier in TARA-RED-00089-Stage2 from eggnog-mapper annotations? which protein has the most GO and KEGG annotations? 
-
-
-```python
-
-```
