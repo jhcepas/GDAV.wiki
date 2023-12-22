@@ -30,7 +30,7 @@ enriched in samples from colorectal cancer patients compared to
 samples from control patients. We will run mOTUs on three human gut
 samples: two from control patients and one from a CRC patient.
 
-```console
+```sh
 motus profile -s /home/compgenomics/metagenomics/data/ERR688359.fastq.gz -o CTR.motus -t 20
 motus profile -s /home/compgenomics/metagenomics/data/ERR688435.fastq.gz -o CRC.motus -t 20
 motus profile -s /home/compgenomics/metagenomics/data/ERR688360.fastq.gz -o CTR_1.motus -t 20
@@ -61,8 +61,8 @@ different samples. We will calculate the beta diversity across our
 three samples.
 
 ```sh
-ls *.motus > paths_motus.txt
-python /home/compgenomics/metagenomics/scripts/alpha_diversity.py paths_motus.txt
+$ ls *.motus > paths_motus.txt
+$ python /home/compgenomics/metagenomics/scripts/alpha_diversity.py paths_motus.txt
 ```
 
 Although this is a toy example, you can already see that the CTR
@@ -90,7 +90,7 @@ predicted compared to other methods. It is also handy because it gives
 you protein sequences directly, not needing to predict them from the
 contigs after the assembly.
 
-```console
+```sh
 $ plass assemble /home/compgenomics/metagenomics/data/plass_example.fastq.gz assembly.faa tmp
 ```
 
@@ -103,7 +103,7 @@ single copy per genome. The program maps the hmm profiles against your
 query sequences and retrieves the sequences matched. With those
 sequences, we can already build a tree.
 
-```console
+```sh
 $ /home/compgenomics/metagenomics/soft/fetchMGs/fetchMGs.pl \
       -m extraction -o fetchmg_results -p \
       -x /home/compgenomics/metagenomics/soft/fetchMGs/bin/ \
@@ -118,7 +118,7 @@ to concatenate the alignment of the 40 COGs. However, we will take a
 simpler approach and build it with only one of the COGs. We will use
 MAFFT and FastTree to generate the alignment and the tree.
 
-```console
+```sh
 $ mafft fetchmg_results/COG0525.faa >  COG0525.alg.faa
 $ fasttree COG0525.alg.faa > COG0525.tree
 ```
