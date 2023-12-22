@@ -43,7 +43,7 @@ measurements. The simplest one consists of counting the total number
 of species present in the sample, which we can do directly on the
 mOTUs output.
 
-```console
+```sh
 $ perl -F"\t" -lane 'print if $F[1]>0' CTR.motus | wc -l
 ```
 
@@ -60,9 +60,9 @@ Curtis, which takes into account the abundances of the species in the
 different samples. We will calculate the beta diversity across our
 three samples.
 
-```console
-$ ls *.motus > paths_motus.txt
-$ python /home/compgenomics/metagenomics/scripts/alpha_diversity.py paths_motus.txt
+```sh
+ls *.motus > paths_motus.txt
+python /home/compgenomics/metagenomics/scripts/alpha_diversity.py paths_motus.txt
 ```
 
 Although this is a toy example, you can already see that the CTR
