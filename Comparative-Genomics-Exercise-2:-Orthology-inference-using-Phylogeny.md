@@ -189,7 +189,7 @@ servers (or transfer the file and upload it):
 ## Goal 2
 
 Repeat the same protocol to find all homologs of the P53 sequence in
-the 4 target proteomes, build a phylogeny, and identigy orthologs.
+the 4 target proteomes, build a phylogeny, and identify orthologs.
 
 ```
 >P53_HUMAN_TP53
