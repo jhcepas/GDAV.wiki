@@ -67,7 +67,7 @@ $ makeblastdb \
 You should now see something like this in your exercise home folder:
 
 ```sh
-(base) [test@gdav compgenomics_ex1]$ ls -l
+$ ls -l
 total 48604
 -rw-rw-r--. 1 test test  7434160 oct 15 15:58 4proteomes.blastdb.phr
 -rw-rw-r--. 1 test test   683920 oct 15 15:58 4proteomes.blastdb.pin
@@ -82,9 +82,9 @@ sequence. Use an evalue threshold of 0.001.
 ```sh
 $ blastp \
       -task blastp \
-      -query /home/compgenomics/4proteomes/G3T0S8_LOXAF.faa
-      -db 4proteomes.blastdb
-      -outfmt 6
+      -query /home/compgenomics/4proteomes/G3T0S8_LOXAF.faa \
+      -db 4proteomes.blastdb \
+      -outfmt 6 \
       -evalue 0.001
 ```
 
@@ -115,10 +115,10 @@ $ grep -A 1 \
 
 ```sh
 $ blastp \
-      -task blastp
-      -query [HUMAN_seq_file]
-      -db 4proteomes.blastdb
-      -outfmt 6
+      -task blastp \
+      -query [HUMAN_seq_file] \
+      -db 4proteomes.blastdb \
+      -outfmt 6 \
       -evalue 0.001
 ```
 
