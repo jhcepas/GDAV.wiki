@@ -14,7 +14,9 @@ $ mkdir compgenomics_ex1
 
 and enter the directory
 
-`$ cd compgenomics_ex1`
+```sh
+$ cd compgenomics_ex1
+```
 
 All the files needed for this exercise are copied in the GDAV server
 at `/home/compgenomics/4proteomes/`. Make sure you can see them and
@@ -43,9 +45,9 @@ scripts/          -> a directory with ad-hoc programs and scripts
 ## Goal 1 (Loxodonta orthologs)
 
 Using just BLAST reciprocal searches, could you identify which is the
-human ortholog of the Loxodonta protein G3T0S8? (remember that the
+human ortholog of the Loxodonta protein G3T0S8? (Remember that the
 protein sequence of G3T0S8 is available in
-`/home/compgenomics/4proteomes/G3T0S8_LOXAF.faa`).
+`/home/compgenomics/4proteomes/G3T0S8_LOXAF.faa`.)
 
 ### Protocol
 
