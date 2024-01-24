@@ -51,15 +51,16 @@ $ spades.py \
 Use `prokka` to get a list of predicted genes in your assembly.
 
 ```sh
-$ conda activate roary
+$ conda activate roary  # we have a working prokka in the roary environment
 $ prokka my_assembly/scaffolds.fasta
 ```
 
 #### 3. Map reads back to the assembly and genes
 
 ```sh
-$ bwa index scaffolds.fasta
-$ bwa mem scaffolds.fasta \
+$ conda activate base  # we have bwa installed in the base environment
+$ bwa index my_assembly/scaffolds.fasta
+$ bwa mem my_assembly/scaffolds.fasta \
       /home/compgenomics/assembly/SRR292770_1.fastq.gz \
       /home/compgenomics/assembly/SRR292770_2.fastq.gz > SRR292770.sam
 ```
