@@ -138,6 +138,6 @@ file `TPH1A_rerio.faa` (Danio rerio homolog).
 ###  Answer these questions
 
 1. What are the Zebrafish homologs in human?
-2. Are the same as in the Loxodonta example?
+2. Are they the same as in the Loxodonta example?
 3. What is the ortholog in human (based on reciprocal blast)?
 4. What could you tell about the gene TPH1B in Danio rerio?
