@@ -86,7 +86,7 @@ $ python /home/compgenomics/4proteomes/scripts/extract_seqs_from_blast_result.py
 
 Before inferring a phylogenetic tree, homologous sequences need to be
 aligned. There are multiple programs to do it: ClustalOmega, MAFFT,
-MUSLE, etc. Here, we will use MAFFT, which has a very simple command
+MUSCLE, etc. Here, we will use MAFFT, which has a very simple command
 line.
 
 ```sh
