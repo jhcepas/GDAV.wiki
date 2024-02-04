@@ -136,7 +136,7 @@ $ ete3 view --text -t TPH2_homologs.alg.treefile
   ...
 ```
 
-### 5. Root the tree
+### 6. Root the tree
 
 By default, phylogenetic trees returned by almost all programs are
 *unrooted*. There are many methods to root a tree, but a common one is
