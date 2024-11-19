@@ -46,8 +46,11 @@ scripts/          -> a directory with ad-hoc programs and scripts
 - extract_seqs_from_blast_result.py
 - midpoint_rooting.py
 
-**Note: to activate a conda environment with all needed software, use: **
-`$ eval "$(/home/miniforge3/bin/conda shell.bash hook)" && conda activate gdav23`
+** Note: to activate a conda environment with all needed software, use: **
+
+```
+$ eval "$(/home/miniforge3/bin/conda shell.bash hook)" && conda activate gdav23
+```
 
 # Exercise
 
