@@ -9,7 +9,7 @@ $ ssh youruser@IP
 Activate the Roary environment
 
 ```sh
-$ conda activate roary
+$ conda activate gdav23
 ```
 
 Create a directory in your home folder called `pangenomics`:
@@ -51,6 +51,10 @@ core-pangenome of the six genomes provided.
 Using a the following online tool at https://www.ezbiocloud.net/tools/ani calculate ANI between two genomes from `/home/compgenomics/pangenomics/genome_assemblies/`
 
 Are they the same species? 
+
+Now calculate ANI between any of your genomes and the genome located at `/home/compgenomics/pangenomics/other_genomes/another_genome.fna`
+
+- are they from microorganisms in the same species/genus/family rank? 
 
 ### Identify Open Reading Frames using Prokka.
 
