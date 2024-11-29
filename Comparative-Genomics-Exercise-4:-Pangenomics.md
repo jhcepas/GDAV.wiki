@@ -44,7 +44,7 @@ $ ls /home/compgenomics/pangenomics/
 # Guided Exercise
 
 Find how many gene families could be considered part of the
-core-pangenome of the six genomes provided.
+core-pangenome of the six problem genomes provided.
 
 ### Calculate ANI between two genomes 
 
