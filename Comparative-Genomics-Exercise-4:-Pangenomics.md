@@ -111,12 +111,14 @@ $ mmseqs createtsv  all_proteins.db all_proteins.db clustering.db clustering.tsv
 - What's the effect of varying the cut-offs of identity and coverage? Try different parameters (i.e. 75% identity)
 - How would you improve our (very simplistic) pangenome pipeline?
 
-## Running Roary
+## Phylogenetic classification of your problem genomes
 
-Run Roary for pangenome detection:
+Using everything you have learned so far, try to build a phylogenetic tree that allows you to determine whether all your problem genomes belong to the same species (i.e. they are strains) and is such species. To do so, you can use a set of reference close relative species genomes available at `/home/compgenomics/pangenomics/other_proteomes.faa`
 
-```sh
-$ mkdir roary
-$ cd roary
-$ roary -f pangeome -v -e -n ../prokka/GCA*/*.gff
-```
+
+The produce should include: 
+- identify a cluster of good marker core homologous genes for your genomes
+- blast those sequences against the `other_proteomes.faa`
+- retrieve homologous sequences from other proteomes 
+- build an alignment and a tree
+- visualize tree and interpret it.  
