@@ -46,6 +46,12 @@ $ ls /home/compgenomics/pangenomics/
 Find how many gene families could be considered part of the
 core-pangenome of the six genomes provided.
 
+### Calculate ANI between two genomes 
+
+Using a the following online tool at https://www.ezbiocloud.net/tools/ani calculate ANI between two genomes from `/home/compgenomics/pangenomics/genome_assemblies/`
+
+Are they the same species? 
+
 ### Identify Open Reading Frames using Prokka.
 
 You can do it in bash with:
