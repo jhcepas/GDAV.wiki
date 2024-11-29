@@ -1,4 +1,4 @@
-Bioinformatics Exercise: Pangenome Analysis and Phylogenetic Classification
+Pangenome Analysis and Phylogenetic Classification
 ============================================================================
 
 This exercise will guide you through analyzing the pangenome of six bacterial genomes and determining their phylogenetic relationships.
