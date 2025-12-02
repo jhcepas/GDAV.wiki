@@ -1,5 +1,9 @@
 You can use this environment in the GDAV server to avoid installing all dependencies:
-`eval "$(/home/miniforge3/bin/conda shell.bash hook)" && conda activate gdav23`
+
+```
+eval "$(/home/miniforge3/bin/conda shell.bash hook)" && conda activate gdav23
+```
+
 
 
 ## 1\. Introduction and Biological Context
