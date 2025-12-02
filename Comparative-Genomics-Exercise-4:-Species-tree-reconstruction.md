@@ -1,3 +1,7 @@
+You can use this environment in the GDAV server to avoid installing all dependencies:
+`eval "$(/home/miniforge3/bin/conda shell.bash hook)" && conda activate gdav23`
+
+
 ## 1\. Introduction and Biological Context
 
 In this exercise, you will analyze the proteomes of a newly discovered genus of extremophilic bacteria, *Thermophilus sp.*. The dataset consists of four closely related species (**Species A, B, C, and D**) and one known external species (**Species E**) used as an *outgroup* to root the tree.
