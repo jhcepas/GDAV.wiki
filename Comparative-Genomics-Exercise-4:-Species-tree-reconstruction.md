@@ -138,12 +138,12 @@ Please answer the following questions in your final report:
 **2. Supermatrix Evaluation**
 
   * What is the topology of the concatenated tree?
-  * **Theoretical Question:** Explain why the concatenation method was able to recover a specific topology with high support, even though 40% of the genes (2 out of 5) supported contradictory histories.
+  * Explain why the concatenation method was able to recover a specific topology with high support, even though 40% of the genes (2 out of 5) supported contradictory histories.
 
 **3. Methodological Comparison (Consensus vs. ASTRAL)**
 
   * Compare the ascii outputs of `astral_tree.nw` and `all_newicks.txt.contree`. Did the ASTRAL tree topology differ from the Consensus tree?
-  * **Critical Thinking:** Imagine a scenario where the ancestral population size was very large and speciation events occurred very rapidly (high ILS). In such a case, the "most common gene tree" might mathematically differ from the "true species tree" (a phenomenon known as the **Anomaly Zone**).
+  * Imagine a scenario where the ancestral population size was very large and speciation events occurred very rapidly (high ILS). In such a case, the "most common gene tree" might mathematically differ from the "true species tree" (a phenomenon known as the **Anomaly Zone**).
       * In the Anomaly Zone, which method is theoretically more robust: **Concatenation** or **ASTRAL**? Explain why.
 
 
