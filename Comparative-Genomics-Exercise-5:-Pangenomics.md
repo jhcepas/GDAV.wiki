@@ -38,7 +38,7 @@ This exercise guides you through analyzing the pangenome of six bacterial genome
 ## Tools Required
 
 The following tools are pre-installed on the GDAV server:
-- **DIAMOND**
+
 - **MMSeqs2**. `eval "$(/home/miniforge3/bin/conda shell.bash hook)" && conda activate gdav23`
 - **Prokka** `eval "$(/home/root/miniforge3/bin/conda shell.bash hook)" && conda activate prokka`
 
@@ -121,7 +121,7 @@ $ for x in /home/compgenomics/pangenomics/genome_assemblies/*.fna; do \
 
 ---
 
-### 5. Phylogenetic Classification
+### 5. Phylogenetic Classification (optional)
 
 **Objective:** Build a phylogenetic tree to determine if the problem genomes belong to the same species and identify the species.
 
