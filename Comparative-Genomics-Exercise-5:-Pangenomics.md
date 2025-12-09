@@ -39,8 +39,9 @@ This exercise guides you through analyzing the pangenome of six bacterial genome
 
 The following tools are pre-installed on the GDAV server:
 - **DIAMOND**
-- **MMSeqs2**
-- **Prokka**
+- **MMSeqs2**. `eval "$(/home/miniforge3/bin/conda shell.bash hook)" && conda activate gdav23`
+- **Prokka** `eval "$(/home/root/miniforge3/bin/conda shell.bash hook)" && conda activate prokka`
+
 
 ---
 
