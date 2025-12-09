@@ -114,7 +114,7 @@ $ for x in /home/compgenomics/pangenomics/genome_assemblies/*.fna; do \
    **Questions:**
    - How many clusters did you find?
    - How many singletons are there?
-   - How many families could be considered part of the core genome?
+   - How many families could be considered part of the core pangenome?
    - What is the effect of varying identity and coverage thresholds? Try a stricter parameter set (e.g., 75% identity).
 
    **Discussion:** Refer to the MMSeqs2 documentation. How would you modify the approach to cluster metagenomic sequences?
