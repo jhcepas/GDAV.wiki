@@ -47,3 +47,7 @@ mOTUs output.
 $ perl -F"\t" -lane 'print if $F[1]>0' CTR.motus | wc -l
 ```
 
+
+- How many species do you detect in each sample?
+- Which one is the most abundant? 
+- Can we compare taxonomic profiles from samples directly from the mOTUs result? 
