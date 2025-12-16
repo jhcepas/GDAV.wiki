@@ -17,7 +17,7 @@ We will use **mOTUs** taxonomic profiles generated from metagenomic shotgun sequ
 
 ---
 
-##2. Dataset Overview
+## 2. Dataset Overview
 We are working with a **"Mock Dataset"**, which means the sequencing data was synthetically generated based on a known biological composition.
 
 * **Input Data:** 10 samples total (5 replicates for C0, 5 replicates for C1).
