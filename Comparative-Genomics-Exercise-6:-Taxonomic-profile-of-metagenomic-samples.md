@@ -90,17 +90,32 @@ We will use **mOTUs** taxonomic profiles generated from metagenomic shotgun sequ
 
 ---
 
-## 2. Dataset OverviewWe are working with a "Mock Dataset" (synthetic data where we know the exact composition).
+Here is the updated **Dataset Overview** section with the expanded explanation regarding the simulation variability.
+
+---
+
+##2. Dataset Overview
+We are working with a **"Mock Dataset"**, which means the sequencing data was synthetically generated based on a known biological composition.
 
 * **Input Data:** 10 samples total (5 replicates for C0, 5 replicates for C1).
 * **Sequencing:** Illumina PE150 (approx. 120Mbp per sample).
 * **Location:** `/data/csic_taller/04.taxonomic_profiling/motus/g1/`
 
-### The "Ground Truth"
-Before running the code, look at the biological design of the experiment (the table below). This is what we *expect* our code to find.
+###The Nature of Simulated Replicates
+It is important to understand that the **5 replicates (R0-R4)** for each condition are **not identical copies**.
 
-* **Condition_0 (C0):** High abundance of *Rhizobium* species (binae, etli, leguminosarum, etc.).
-* **Condition_1 (C1):** These *Rhizobium* species are absent (0 abundance). However, it has higher abundance of fungal pathogens (*Colletotrichum*) and neutral bacteria compared to C0.
+While they are all derived from the "Ground Truth" profiles (see table below), the simulation process introduces **stochastic variation** to mimic real-world biological and technical noise. This means:
+
+* **Biological Variation:** Just like in nature, the abundance of specific bacteria varies slightly from plant to plant.
+* **Sequencing Depth & Bias:** The simulation mimics the randomness of the sequencing machine. Some species might be slightly over- or under-represented in different replicates due to random sampling, just as they would be in a real experiment.
+
+Therefore, while the Ground Truth table represents the *target* or *mean* composition, the actual mOTUs files you analyze will contain realistic fluctuations around these values.
+
+###The "Ground Truth" Design
+Before running the code, familiarize yourself with the biological design. This is what we *expect* our code to statistically confirm despite the variation among replicates.
+
+* **Condition_0 (C0 - Inoculated):** Designed to have a high relative abundance of the **PGPR consortium**, specifically *Rhizobium* species (*R. binae, R. etli, R. leguminosarum*, etc.).
+* **Condition_1 (C1 - Dysbiotic/Control):** In these samples, the *Rhizobium* species are absent (0 abundance). Consequently, the relative abundance of other organisms—such as fungal pathogens (*Colletotrichum*) and neutral environmental bacteria—appears higher mathematically, as they occupy the "space" left empty by the missing symbionts.
 <img width="642" height="599" alt="image" src="https://github.com/user-attachments/assets/9d27150b-aa9a-4cab-b142-5ad57cc657cc" />
 
 ---
