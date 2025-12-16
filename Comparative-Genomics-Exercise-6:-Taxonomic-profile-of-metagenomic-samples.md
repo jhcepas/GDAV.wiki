@@ -105,7 +105,8 @@ Before running the code, look at the biological design of the experiment (the ta
 
 ---
 
-## 3. Environment SetupTo run the analysis script, we need specific Python libraries (`scikit-bio`, `pandas`, `seaborn`, `statsmodels`). These are pre-packaged in the `gdav23` environment.
+## 3. Environment Setup
+To run the analysis script, we need specific Python libraries (`scikit-bio`, `pandas`, `seaborn`, `statsmodels`). These are pre-packaged in the `gdav23` environment.
 
 **Step 1:** Open your terminal and activate the environment:
 
@@ -126,7 +127,8 @@ ls /data/csic_taller/04.taxonomic_profiling/motus/g1/
 
 ---
 
-## 4. ExecutionWe will use the `microbiome.py` script. This script automates the loading of mOTUs files, calculates diversity metrics, performs Center Log-Ratio (CLR) transformations, and runs statistical tests.
+## 4. Execution
+We will use the `microbiome.py` script. This script automates the loading of mOTUs files, calculates diversity metrics, performs Center Log-Ratio (CLR) transformations, and runs statistical tests.
 
 **Step 3:** Run the command below.
 
@@ -146,9 +148,11 @@ python /data/csic_taller/microbiome.py \
 
 ---
 
-## 5. Results InterpretationOnce the script finishes, open the generated image (`my_results.png`). It should look similar to the figure below. Let's analyze it panel by panel.
+## 5. Results Interpretation
+Once the script finishes, open the generated image (`my_results.png`). It should look similar to the figure below. Let's analyze it panel by panel.
 
-###Part A: Alpha Diversity (Top Row)* **Observed OTUs:** Shows the total count of distinct species detected.
+###Part A: Alpha Diversity (Top Row)
+* **Observed OTUs:** Shows the total count of distinct species detected.
 * **Shannon Entropy:** Measures diversity considering both richness (count) and evenness (balance).
 * **Chao1:** Estimates total richness (including rare species we might have missed).
 
