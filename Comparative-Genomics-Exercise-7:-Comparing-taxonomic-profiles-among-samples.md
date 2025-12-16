@@ -1,9 +1,5 @@
 
-### Exercise 1
-
-Run mOTUs on `/home/compgenomics/metagenomics/data/sample.fastq`. How many species do you detect?
-
-## Exercise 2: Practical Exercise: Compositional Analysis of Plant Microbiomes
+## Exercise 1: Practical Exercise: Compositional Analysis of Plant Microbiomes
 
 ### 1. Introduction & ObjectivesIn this exercise, we will perform a comparative analysis of the rhizosphere microbiome of tomato plants under two different conditions:
 
