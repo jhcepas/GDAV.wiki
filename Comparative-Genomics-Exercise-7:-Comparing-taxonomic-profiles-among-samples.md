@@ -126,7 +126,6 @@ This plot shows the statistical testing (T-test on CLR data).
 **Analysis Questions:**
 
 1. Notice the cluster of **Red dots** on the far right (Positive Log Fold Change). These are bacteria that are highly abundant in C0 but low/absent in C1. Based on the Ground Truth table, what genus of bacteria are these likely to be?
-> *Answer: These are the Rhizobium species.*
 
 
 2. Notice the **Blue dots** on the left. These are enriched in C1. Looking at the Ground Truth table, which organisms have higher relative abundance in Condition_1?
