@@ -74,14 +74,14 @@ Run mOTUs on `/home/compgenomics/metagenomics/data/sample.fastq`. How many speci
 
 ## Exercise 2: Practical Exercise: Compositional Analysis of Plant Microbiomes
 
-##1. Introduction & ObjectivesIn this exercise, we will perform a comparative analysis of the rhizosphere microbiome of tomato plants under two different conditions:
+## 1. Introduction & ObjectivesIn this exercise, we will perform a comparative analysis of the rhizosphere microbiome of tomato plants under two different conditions:
 
 * **Condition C0:** Plants inoculated with a consortium of Plant Growth-Promoting Rhizobacteria (PGPR), specifically nitrogen-fixing bacteria (*Rhizobium* spp.).
 * **Condition C1:** Control plants or plants under dysbiotic conditions where these specific promoters are absent or depleted.
 
 We will use **mOTUs** taxonomic profiles generated from metagenomic shotgun sequencing. Our goal is to move beyond simple spreadsheets and apply **Compositional Data Analysis (CoDA)** to statistically validate which bacteria differ between these conditions.
 
-**You will learn to:**
+**Steps:**
 
 1. Set up a Python-based bioinformatics environment.
 2. Execute a robust analysis pipeline that handles relative abundance data correctly (CLR transformation).
@@ -96,14 +96,14 @@ We will use **mOTUs** taxonomic profiles generated from metagenomic shotgun sequ
 * **Sequencing:** Illumina PE150 (approx. 120Mbp per sample).
 * **Location:** `/data/csic_taller/04.taxonomic_profiling/motus/g1/`
 
-###The "Ground Truth"Before running the code, look at the biological design of the experiment (the table below). This is what we *expect* our code to find.
+### The "Ground Truth"Before running the code, look at the biological design of the experiment (the table below). This is what we *expect* our code to find.
 
 * **Condition_0 (C0):** High abundance of *Rhizobium* species (binae, etli, leguminosarum, etc.).
 * **Condition_1 (C1):** These *Rhizobium* species are absent (0 abundance). However, it has higher abundance of fungal pathogens (*Colletotrichum*) and neutral bacteria compared to C0.
 
 ---
 
-##3. Environment SetupTo run the analysis script, we need specific Python libraries (`scikit-bio`, `pandas`, `seaborn`, `statsmodels`). These are pre-packaged in the `gdav23` environment.
+## 3. Environment SetupTo run the analysis script, we need specific Python libraries (`scikit-bio`, `pandas`, `seaborn`, `statsmodels`). These are pre-packaged in the `gdav23` environment.
 
 **Step 1:** Open your terminal and activate the environment:
 
@@ -124,7 +124,7 @@ ls /data/csic_taller/04.taxonomic_profiling/motus/g1/
 
 ---
 
-##4. ExecutionWe will use the `microbiome.py` script. This script automates the loading of mOTUs files, calculates diversity metrics, performs Center Log-Ratio (CLR) transformations, and runs statistical tests.
+## 4. ExecutionWe will use the `microbiome.py` script. This script automates the loading of mOTUs files, calculates diversity metrics, performs Center Log-Ratio (CLR) transformations, and runs statistical tests.
 
 **Step 3:** Run the command below.
 
@@ -144,7 +144,7 @@ python /data/csic_taller/microbiome.py \
 
 ---
 
-##5. Results InterpretationOnce the script finishes, open the generated image (`my_results.png`). It should look similar to the figure below. Let's analyze it panel by panel.
+## 5. Results InterpretationOnce the script finishes, open the generated image (`my_results.png`). It should look similar to the figure below. Let's analyze it panel by panel.
 
 ###Part A: Alpha Diversity (Top Row)* **Observed OTUs:** Shows the total count of distinct species detected.
 * **Shannon Entropy:** Measures diversity considering both richness (count) and evenness (balance).
@@ -158,7 +158,7 @@ python /data/csic_taller/microbiome.py \
 
 2. Does the **Shannon Entropy** confirm that C0 is more diverse?
 
-###Part B: Beta Diversity (Middle Row)* **Aitchison Distance (Left):** This uses CLR-transformed data. It is the mathematically correct way to measure distance in compositional data.
+### Part B: Beta Diversity (Middle Row)* **Aitchison Distance (Left):** This uses CLR-transformed data. It is the mathematically correct way to measure distance in compositional data.
 * **Bray-Curtis (Right):** The classical ecological metric.
 
 **Analysis Questions:**
@@ -169,7 +169,7 @@ python /data/csic_taller/microbiome.py \
 
 
 
-###Part C: Differential Analysis / Volcano Plot (Bottom Row)This plot shows the statistical testing (T-test on CLR data).
+### Part C: Differential Analysis / Volcano Plot (Bottom Row)This plot shows the statistical testing (T-test on CLR data).
 
 * **X-axis (Log Fold Change):**
 * **Positive (Right):** Bacteria more abundant in Group 1 (C0).
@@ -187,11 +187,10 @@ python /data/csic_taller/microbiome.py \
 2. Notice the **Blue dots** on the left. These are enriched in C1. Looking at the Ground Truth table, which organisms have higher relative abundance in Condition_1?
 > *Answer: Candidatus Gracilibacteria, Fungi (Colletotrichum), and neutral bacteria like Burkholderia.*
 
-
-
 ---
 
-##6. ConclusionBy comparing our Python analysis with the known biological inputs (the table), we can validate our pipeline:
+##6. Conclusion
+By comparing our Python analysis with the known biological inputs (the table), we can validate our pipeline:
 
 1. **Alpha Diversity:** Correctly identified C0 as richer (due to the added *Rhizobium*).
 2. **Beta Diversity:** Correctly showed massive separation (the community structure is totally changed by the inoculation).
