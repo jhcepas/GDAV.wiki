@@ -21,10 +21,6 @@ We will use **mOTUs** taxonomic profiles generated from metagenomic shotgun sequ
 
 ---
 
-Here is the updated **Dataset Overview** section with the expanded explanation regarding the simulation variability.
-
----
-
 ##2. Dataset Overview
 We are working with a **"Mock Dataset"**, which means the sequencing data was synthetically generated based on a known biological composition.
 
