@@ -116,7 +116,9 @@ Once the script finishes, open the generated image (`my_results.png`). It should
 2. PC1 (the X-axis) explains **72%** of the variance. This is a huge number. What does this tell you about the difference between the two conditions?
 > *Interpretation: The difference is not subtle. The microbial communities are fundamentally different.*
 
-### Part C: Differential Analysis / Volcano Plot (Bottom Row)This plot shows the statistical testing (T-test on CLR data).
+### Part C: Differential Analysis / Volcano Plot (Bottom Row)
+
+This plot shows the statistical testing (T-test on CLR data).
 
 * **X-axis (Log Fold Change):**
 * **Positive (Right):** Bacteria more abundant in Group 1 (C0).
