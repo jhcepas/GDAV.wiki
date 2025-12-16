@@ -7,4 +7,5 @@
 3. [[Comparative Genomics Exercise 4: Species tree reconstruction]]
 5. [[Comparative Genomics Exercise 5: Pangenomics]]
 6. [[Comparative Genomics Exercise 6: Taxonomic profile of metagenomic samples]]
+6. [[Comparative Genomics Exercise 7: Comparing taxonomic profiles among samples]]
 
