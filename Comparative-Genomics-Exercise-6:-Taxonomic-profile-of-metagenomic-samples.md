@@ -74,7 +74,7 @@ Run mOTUs on `/home/compgenomics/metagenomics/data/sample.fastq`. How many speci
 
 ## Exercise 2: Practical Exercise: Compositional Analysis of Plant Microbiomes
 
-## 1. Introduction & ObjectivesIn this exercise, we will perform a comparative analysis of the rhizosphere microbiome of tomato plants under two different conditions:
+### 1. Introduction & ObjectivesIn this exercise, we will perform a comparative analysis of the rhizosphere microbiome of tomato plants under two different conditions:
 
 * **Condition C0:** Plants inoculated with a consortium of Plant Growth-Promoting Rhizobacteria (PGPR), specifically nitrogen-fixing bacteria (*Rhizobium* spp.).
 * **Condition C1:** Control plants or plants under dysbiotic conditions where these specific promoters are absent or depleted.
