@@ -90,16 +90,18 @@ We will use **mOTUs** taxonomic profiles generated from metagenomic shotgun sequ
 
 ---
 
-##2. Dataset OverviewWe are working with a "Mock Dataset" (synthetic data where we know the exact composition).
+## 2. Dataset OverviewWe are working with a "Mock Dataset" (synthetic data where we know the exact composition).
 
 * **Input Data:** 10 samples total (5 replicates for C0, 5 replicates for C1).
 * **Sequencing:** Illumina PE150 (approx. 120Mbp per sample).
 * **Location:** `/data/csic_taller/04.taxonomic_profiling/motus/g1/`
 
-### The "Ground Truth"Before running the code, look at the biological design of the experiment (the table below). This is what we *expect* our code to find.
+### The "Ground Truth"
+Before running the code, look at the biological design of the experiment (the table below). This is what we *expect* our code to find.
 
 * **Condition_0 (C0):** High abundance of *Rhizobium* species (binae, etli, leguminosarum, etc.).
 * **Condition_1 (C1):** These *Rhizobium* species are absent (0 abundance). However, it has higher abundance of fungal pathogens (*Colletotrichum*) and neutral bacteria compared to C0.
+<img width="642" height="599" alt="image" src="https://github.com/user-attachments/assets/9d27150b-aa9a-4cab-b142-5ad57cc657cc" />
 
 ---
 
