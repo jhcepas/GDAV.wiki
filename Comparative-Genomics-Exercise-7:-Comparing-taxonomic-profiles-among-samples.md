@@ -93,7 +93,7 @@ python /data/csic_taller/microbiome.py \
 ## 5. Results Interpretation
 Once the script finishes, open the generated image (`my_results.png`). It should look similar to the figure below. Let's analyze it panel by panel.
 
-###Part A: Alpha Diversity (Top Row)
+### Part A: Alpha Diversity (Top Row)
 * **Observed OTUs:** Shows the total count of distinct species detected.
 * **Shannon Entropy:** Measures diversity considering both richness (count) and evenness (balance).
 * **Chao1:** Estimates total richness (including rare species we might have missed).
@@ -106,7 +106,8 @@ Once the script finishes, open the generated image (`my_results.png`). It should
 
 2. Does the **Shannon Entropy** confirm that C0 is more diverse?
 
-### Part B: Beta Diversity (Middle Row)* **Aitchison Distance (Left):** This uses CLR-transformed data. It is the mathematically correct way to measure distance in compositional data.
+### Part B: Beta Diversity (Middle Row)
+* **Aitchison Distance (Left):** This uses CLR-transformed data. It is the mathematically correct way to measure distance in compositional data.
 * **Bray-Curtis (Right):** The classical ecological metric.
 
 **Analysis Questions:**
@@ -114,8 +115,6 @@ Once the script finishes, open the generated image (`my_results.png`). It should
 1. Look at the **Aitchison PCA**. Do the Red dots (C0) and Blue dots (C1) overlap, or are they completely separated?
 2. PC1 (the X-axis) explains **72%** of the variance. This is a huge number. What does this tell you about the difference between the two conditions?
 > *Interpretation: The difference is not subtle. The microbial communities are fundamentally different.*
-
-
 
 ### Part C: Differential Analysis / Volcano Plot (Bottom Row)This plot shows the statistical testing (T-test on CLR data).
 
@@ -133,7 +132,6 @@ Once the script finishes, open the generated image (`my_results.png`). It should
 
 
 2. Notice the **Blue dots** on the left. These are enriched in C1. Looking at the Ground Truth table, which organisms have higher relative abundance in Condition_1?
-> *Answer: Candidatus Gracilibacteria, Fungi (Colletotrichum), and neutral bacteria like Burkholderia.*
 
 ---
 
