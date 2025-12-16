@@ -72,64 +72,130 @@ samples are more similar to each other than to the CRC sample.
 
 Run mOTUs on `/home/compgenomics/metagenomics/data/sample.fastq`. How many species do you detect?
 
-### Phylogenetic relations of the taxa present in the sample
+## Exercise 2: Practical Exercise: Compositional Analysis of Plant Microbiomes
 
-We will keep on describing the taxonomic diversity of the
-samples. After describing which species are present, another common
-analysis consists on building a phylogenetic tree of the species
-present. This allows to know the evolutionary relations of the species
-in the sample, and also reveals taxa not included in the mOTUS
-database.
+##1. Introduction & ObjectivesIn this exercise, we will perform a comparative analysis of the rhizosphere microbiome of tomato plants under two different conditions:
 
-Before doing that, we need to assemble the reads from the sample into
-longer sequences. For that purpose, we will use
-[plass](https://github.com/soedinglab/plass). Plass is a recent
-assembling approach which translates the reads into peptide sequences
-before the assembly step, increasing the accuracy and number of genes
-predicted compared to other methods. It is also handy because it gives
-you protein sequences directly, not needing to predict them from the
-contigs after the assembly.
+* **Condition C0:** Plants inoculated with a consortium of Plant Growth-Promoting Rhizobacteria (PGPR), specifically nitrogen-fixing bacteria (*Rhizobium* spp.).
+* **Condition C1:** Control plants or plants under dysbiotic conditions where these specific promoters are absent or depleted.
 
-```sh
-$ plass assemble /home/compgenomics/metagenomics/data/plass_example.fastq.gz assembly.faa tmp
+We will use **mOTUs** taxonomic profiles generated from metagenomic shotgun sequencing. Our goal is to move beyond simple spreadsheets and apply **Compositional Data Analysis (CoDA)** to statistically validate which bacteria differ between these conditions.
+
+**You will learn to:**
+
+1. Set up a Python-based bioinformatics environment.
+2. Execute a robust analysis pipeline that handles relative abundance data correctly (CLR transformation).
+3. Interpret Alpha and Beta diversity plots.
+4. Correlate statistical findings (Volcano plots) with "Ground Truth" biological data.
+
+---
+
+##2. Dataset OverviewWe are working with a "Mock Dataset" (synthetic data where we know the exact composition).
+
+* **Input Data:** 10 samples total (5 replicates for C0, 5 replicates for C1).
+* **Sequencing:** Illumina PE150 (approx. 120Mbp per sample).
+* **Location:** `/data/csic_taller/04.taxonomic_profiling/motus/g1/`
+
+###The "Ground Truth"Before running the code, look at the biological design of the experiment (the table below). This is what we *expect* our code to find.
+
+* **Condition_0 (C0):** High abundance of *Rhizobium* species (binae, etli, leguminosarum, etc.).
+* **Condition_1 (C1):** These *Rhizobium* species are absent (0 abundance). However, it has higher abundance of fungal pathogens (*Colletotrichum*) and neutral bacteria compared to C0.
+
+---
+
+##3. Environment SetupTo run the analysis script, we need specific Python libraries (`scikit-bio`, `pandas`, `seaborn`, `statsmodels`). These are pre-packaged in the `gdav23` environment.
+
+**Step 1:** Open your terminal and activate the environment:
+
+```bash
+eval "$(/home/miniforge3/bin/conda shell.bash hook)"
+conda activate gdav23
+
 ```
 
-Plass provide us with the protein sequences assembled from our
-sample. Now we are ready to locate the sequences of the marker
-genes. For locating bacterial marker genes we will use
-[FetchMG](https://github.com/motu-tool/fetchMGs). FetchMG contains hmm
-profiles for 40 genes which we assume are present in all bacteria in a
-single copy per genome. The program maps the hmm profiles against your
-query sequences and retrieves the sequences matched. With those
-sequences, we can already build a tree.
+**Step 2:** Verify that the input files exist:
 
-```sh
-$ /home/compgenomics/metagenomics/soft/fetchMGs/fetchMGs.pl \
-      -m extraction -o fetchmg_results -p \
-      -x /home/compgenomics/metagenomics/soft/fetchMGs/bin/ \
-      assembly.faa
+```bash
+ls /data/csic_taller/04.taxonomic_profiling/motus/g1/
+
 ```
 
-This takes a while to run. The results will be in
-`/home/compgenomics/metagenomics/fetchmg_results/`.
+*You should see files named C0.R0.motus_g1 through C1.R4.motus_g1.*
 
-The most accurate approach for building a high quality tree would be
-to concatenate the alignment of the 40 COGs. However, we will take a
-simpler approach and build it with only one of the COGs. We will use
-MAFFT and FastTree to generate the alignment and the tree.
+---
 
-```sh
-$ mafft fetchmg_results/COG0525.faa >  COG0525.alg.faa
-$ fasttree COG0525.alg.faa > COG0525.tree
+##4. ExecutionWe will use the `microbiome.py` script. This script automates the loading of mOTUs files, calculates diversity metrics, performs Center Log-Ratio (CLR) transformations, and runs statistical tests.
+
+**Step 3:** Run the command below.
+
+* **Note:** We use wildcards (`*`) to group all 5 replicates of Condition 0 into "Group 1" and all replicates of Condition 1 into "Group 2".
+
+```bash
+python /data/csic_taller/microbiome.py \
+  --group1 /data/csic_taller/04.taxonomic_profiling/motus/g1/C0* \
+  --group2 /data/csic_taller/04.taxonomic_profiling/motus/g1/C1* \
+  --output my_results.png
+
 ```
 
-### Exercise 2
+* `--group1`: Defines the first condition (C0 - The PGPR Inoculated group).
+* `--group2`: Defines the second condition (C1 - The Control/Depleted group).
+* `--output`: The name of the resulting image file.
 
-Assemble `/home/compgenomics/metagenomics/data/sample.fastq` using
-plass. How many sequences do you predict?
+---
 
-### Exercise 3
+##5. Results InterpretationOnce the script finishes, open the generated image (`my_results.png`). It should look similar to the figure below. Let's analyze it panel by panel.
 
-Find the marker genes in
-`/home/compgenomics/metagenomics/data/sample.fastq` with fetchMG.
-What’s the marker with more hits? Use it to build a tree.
+###Part A: Alpha Diversity (Top Row)* **Observed OTUs:** Shows the total count of distinct species detected.
+* **Shannon Entropy:** Measures diversity considering both richness (count) and evenness (balance).
+* **Chao1:** Estimates total richness (including rare species we might have missed).
+
+**Analysis Questions:**
+
+1. Look at the **Observed OTUs** boxplot. Group 1 (Red, C0) has ~35 species, while Group 2 (Blue, C1) has ~22. Why is C0 richer?
+> *Hint: Look at the "Ground Truth" table. Count how many Rhizobium species are present in Condition_0 vs Condition_1.*
+
+
+2. Does the **Shannon Entropy** confirm that C0 is more diverse?
+
+###Part B: Beta Diversity (Middle Row)* **Aitchison Distance (Left):** This uses CLR-transformed data. It is the mathematically correct way to measure distance in compositional data.
+* **Bray-Curtis (Right):** The classical ecological metric.
+
+**Analysis Questions:**
+
+1. Look at the **Aitchison PCA**. Do the Red dots (C0) and Blue dots (C1) overlap, or are they completely separated?
+2. PC1 (the X-axis) explains **72%** of the variance. This is a huge number. What does this tell you about the difference between the two conditions?
+> *Interpretation: The difference is not subtle. The microbial communities are fundamentally different.*
+
+
+
+###Part C: Differential Analysis / Volcano Plot (Bottom Row)This plot shows the statistical testing (T-test on CLR data).
+
+* **X-axis (Log Fold Change):**
+* **Positive (Right):** Bacteria more abundant in Group 1 (C0).
+* **Negative (Left):** Bacteria more abundant in Group 2 (C1).
+
+
+* **Y-axis (-Log10 P-value):** Higher points are more statistically significant.
+
+**Analysis Questions:**
+
+1. Notice the cluster of **Red dots** on the far right (Positive Log Fold Change). These are bacteria that are highly abundant in C0 but low/absent in C1. Based on the Ground Truth table, what genus of bacteria are these likely to be?
+> *Answer: These are the Rhizobium species.*
+
+
+2. Notice the **Blue dots** on the left. These are enriched in C1. Looking at the Ground Truth table, which organisms have higher relative abundance in Condition_1?
+> *Answer: Candidatus Gracilibacteria, Fungi (Colletotrichum), and neutral bacteria like Burkholderia.*
+
+
+
+---
+
+##6. ConclusionBy comparing our Python analysis with the known biological inputs (the table), we can validate our pipeline:
+
+1. **Alpha Diversity:** Correctly identified C0 as richer (due to the added *Rhizobium*).
+2. **Beta Diversity:** Correctly showed massive separation (the community structure is totally changed by the inoculation).
+3. **Differential Abundance:** The Volcano plot correctly identified the *Rhizobium* consortium as the driver of the difference (the red dots on the right).
+
+**Final Thought:**
+If this were real experimental data (where we don't have a cheat sheet), this pipeline would have successfully revealed that the inoculation worked and that *Rhizobium* successfully colonized the rhizosphere in Group 1.
