@@ -1,6 +1,6 @@
 # Taxonomic profile of metagenomic samples
 
-### Alpha and beta diversities
+### Running mOTUs taxonomic profiler
 
 Metagenomic samples come from sequencing simultaneously all the DNA
 present in a sample, and usually contain thousands of sequences coming
