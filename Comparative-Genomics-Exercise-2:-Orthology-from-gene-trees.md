@@ -16,12 +16,14 @@ them:
 ## Setup
 
 **1. Install the programs** in your own conda environment (Linux, macOS or Windows with WSL). You need
-BLAST+, MAFFT and IQ-TREE 3; Python 3 you already have.
+BLAST+, MAFFT, IQ-TREE 3 and the [ete4](https://etetoolkit.github.io/ete/) Python library to work with
+trees. (`brotli-python` is listed only because the current ete4 conda package forgets it.)
 
 ```bash
 conda activate <your_env>                      # the environment you use for the course
-conda install -c conda-forge -c bioconda blast mafft "iqtree>=3"
+conda install -c conda-forge -c bioconda blast mafft "iqtree>=3" ete4 brotli-python
 blastp -version; mafft --version; iqtree3 --version     # check: 2.17, 7.526 and 3.1 or newer
+python3 -c "import ete4; print(ete4.__version__)"        # 4.4 or newer
 ```
 
 (`mamba install ...` works the same and is faster. If you already did Exercise 1, BLAST+ is already there.)
@@ -36,12 +38,13 @@ cp GDAV/exercises/orthology_trees/queries/*.faa .
 makeblastdb -dbtype prot -in 4proteomes.faa -out 4proteomes.blastdb
 ```
 
-**Helper scripts** (Python standard library only, in `GDAV/exercises/orthology_trees/`):
+**Helper scripts** (in `GDAV/exercises/orthology_trees/`):
 
 - `extract_hits.py hits.tsv 4proteomes.faa`: writes the sequences of all BLAST hits in FASTA.
-- `root_tree.py tree.treefile`: roots a tree (midpoint by default, or `--outgroup`) and draws it in the
-  terminal with the support values. `--unrooted` draws it without re-rooting, `-o file.nwk` saves the
-  rooted tree, `--dist` adds the branch lengths.
+- `view_tree.py tree.nwk`: draws a tree as text in the terminal, with the support values at the internal
+  nodes (`--dist` adds the branch lengths). It can also be used from Python: `show(t)`.
+
+Trees are rooted and saved with ete4 in Python (section 1.4).
 
 To save typing:
 
@@ -102,8 +105,21 @@ It takes about 30 s. The tree is in `TPH2_homologs.aln.treefile` (Newick); the r
 
 ### 1.4 Look at the tree, unrooted
 
-```bash
-python3 $EX/root_tree.py TPH2_homologs.aln.treefile --unrooted
+Open Python in the same folder (`python3`, or `ipython` if you have it) and keep it open until the end of
+Goal 1:
+
+```python
+import sys
+sys.path.append('GDAV/exercises/orthology_trees')
+from ete4 import Tree
+from view_tree import show          # ASCII drawing: show(t), or show(t, dist=True) for branch lengths
+
+def leaves_of(tree, genes):
+    """Leaves whose gene symbol (2nd field of SPECIES|gene|protein) is in `genes`."""
+    return [leaf for leaf in tree.leaves() if leaf.name.split('|')[1] in genes]
+
+t = Tree(open('TPH2_homologs.aln.treefile'))
+show(t)
 ```
 
 The numbers at the internal nodes are UFBoot support values (%). A clade with **UFBoot ≥ 95** is
@@ -116,12 +132,23 @@ considered well supported (lower values mean "do not trust this grouping yet").
 
 To read duplications and speciations you need a root. Two options from session 3:
 
-```bash
+```python
 # outgroup: the TH and PAH genes (paralogs that split from TPH long before vertebrates)
-python3 $EX/root_tree.py TPH2_homologs.aln.treefile \
-        --outgroup 'TH,th,PAH,pah,ENSCING00000006533' -o TPH_outgroup.nwk
+t.set_outgroup(leaves_of(t, {'TPH2'})[0])        # 1) move the root inside the TPH genes, so that...
+outgroup = t.common_ancestor(leaves_of(t, {'TH', 'th', 'PAH', 'pah', 'ENSCING00000006533'}))
+t.set_outgroup(outgroup)                         # 2) ...TH + PAH form one clade, and root there
+show(t)
+t.write(outfile='TPH_outgroup.nwk')
+
 # midpoint: halfway along the longest path between two leaves
-python3 $EX/root_tree.py TPH2_homologs.aln.treefile --dist -o TPH_midpoint.nwk
+m = Tree(open('TPH2_homologs.aln.treefile'))
+m.set_midpoint_outgroup()
+show(m)
+a, _ = m.get_farthest_node()                     # the two leaves at the ends of the longest path
+b, length = a.get_farthest_node()
+print(a.name, b.name, length)
+show(m, dist=True)                               # branch lengths (substitutions/site)
+m.write(outfile='TPH_midpoint.nwk')
 ```
 
 (`ENSCING00000006533` is the *Ciona* PAH-like gene of Exercise 1, which has no gene symbol. The two branches
@@ -129,8 +156,8 @@ just below the root show the same support value: in the unrooted tree they are o
 
 7. Why is it legitimate to use TH and PAH as the outgroup of the TPH genes? What would you need to root the
    **whole** family (TH vs PAH vs TPH)?
-8. Midpoint: which two leaves define the longest path (first lines of the output)? Look at their branch
-   lengths with `--dist`. What do these two sequences have in common, and why are their branches so long?
+8. Midpoint: which two leaves define the longest path (`a` and `b`)? Look at their branch lengths
+   (`show(m, dist=True)`). What do these two sequences have in common, and why are their branches so long?
 9. Compare the two rooted trees. Do they agree on the history of the TPH genes? Do they agree on the
    order of the TH, PAH and TPH splits? Which assumption of midpoint rooting could fail here?
 
@@ -158,8 +185,8 @@ species (**duplication**) or not (**speciation**)?
     And at the level of **chordates** (including *Ciona*)?
 17. Compare with the tree you drew at the start. What did you get right, and what surprised you?
 
-Optional: open `TPH_outgroup.nwk` in [iTOL](https://itol.embl.de) (Upload, paste the tree) to see it with
-branch lengths.
+Optional: `t.explore()` opens the tree in your browser (ete4 smartview: zoom, search, branch lengths,
+re-rooting with a click). Alternatively, upload `TPH_outgroup.nwk` to [iTOL](https://itol.embl.de).
 
 ## Goal 2. The p53 family (~55 min, after session 4)
 
@@ -177,7 +204,15 @@ blastp -task blastp -query HUMAN_TP53.faa -db 4proteomes.blastdb \
 python3 $EX/extract_hits.py TP53_homologs.tsv 4proteomes.faa > TP53_homologs.faa
 mafft --auto TP53_homologs.faa > TP53_homologs.aln
 iqtree3 -s TP53_homologs.aln -m MFP -B 1000 --seed 12345 -T 1          # ~1 min
-python3 $EX/root_tree.py TP53_homologs.aln.treefile -o TP53_midpoint.nwk
+```
+
+And in Python (with `show` and `leaves_of` defined as in Goal 1):
+
+```python
+p = Tree(open('TP53_homologs.aln.treefile'))
+p.set_midpoint_outgroup()
+show(p)
+p.write(outfile='TP53_midpoint.nwk')
 ```
 
 (If you cannot run MAFFT or IQ-TREE, the alignments and trees are in `GDAV/exercises/orthology_trees/backup/`.)
@@ -231,13 +266,16 @@ python3 $EX/root_tree.py TP53_homologs.aln.treefile -o TP53_midpoint.nwk
     Which human gene is the BRH of `p53/p73-a`? Write the "ortholog" BRH would report, and what the tree
     says. How many of the elephant TP53 genes would BRH have recovered?
 11. Root the tree in two other ways and count the duplications again:
-    ```bash
-    python3 $EX/root_tree.py TP53_homologs.aln.treefile --outgroup 'TP63,tp63,TP73,tp73'
-    python3 $EX/root_tree.py TP53_homologs.aln.treefile --outgroup 'ENSLAFG00000027820'
+    ```python
+    p.set_outgroup(leaves_of(p, {'TP53'})[0])     # as in Goal 1: first move the root away from the outgroup
+    p.set_outgroup(p.common_ancestor(leaves_of(p, {'TP63', 'tp63', 'TP73', 'tp73'})))
+    show(p)
+    p.set_outgroup(leaves_of(p, {'ENSLAFG00000027820'})[0])
+    show(p)
     ```
     Does the number of duplications change? Does any orthology conclusion change (look at *Ciona*)? Which
-    root do you believe, and why? (You can also upload `TP53_midpoint.nwk` to [iTOL](https://itol.embl.de)
-    and re-root it by clicking on a branch.)
+    root do you believe, and why? (You can also re-root it by clicking on a branch in `p.explore()`
+    or in [iTOL](https://itol.embl.de).)
 12. Check your answers with a database (session 4): open the orthologues of human TP53 in Ensembl Compara
     ([ENSG00000141510](https://www.ensembl.org/Homo_sapiens/Gene/Compara_Ortholog?g=ENSG00000141510)) and
     look for the elephant, zebrafish and *Ciona* rows. Do the orthology types agree with your tree?
@@ -254,7 +292,7 @@ wrong did today's trees show you? (Think of question 14 of Goal 1 and question 1
 - Scripts, versions and checksums:
   [`exercises/orthology_trees/`](https://github.com/jhcepas/GDAV/tree/master/exercises/orthology_trees).
 - Results in this page were obtained with BLAST+ 2.17.0, MAFFT 7.526 (`--auto` chose L-INS-i) and
-  IQ-TREE 3.1.4, both with the official binaries and with the conda packages of step 1 (identical alignments and trees) (`-m MFP -B 1000 --seed 12345 -T 1`). Other versions or another number of threads can give
+  IQ-TREE 3.1.4 and ete4 4.4.0, both with the official binaries and with the conda packages of step 1 (identical alignments and trees) (`-m MFP -B 1000 --seed 12345 -T 1`). Other versions or another number of threads can give
   slightly different branch lengths and support values; the conclusions should not change. If one of your
   support values differs by a few points from your neighbour's, that is expected: UFBoot is a resampling
   method.
