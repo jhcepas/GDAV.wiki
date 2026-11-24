@@ -226,10 +226,10 @@ python3 $EX/root_tree.py TP53_homologs.aln.treefile -o TP53_midpoint.nwk
     ```bash
     grep -A 1 -F 'CIOIN|p53/p73-a|' 4proteomes.faa > CIOIN_p53.faa
     blastp -task blastp -query CIOIN_p53.faa -db 4proteomes.blastdb -evalue 0.001 -outfmt "$FMT" \
-           | python3 GDAV/exercises/orthology_brh/coverage.py - --best
+           | grep HUMAN | head -1          # best human hit
     grep -A 1 'HUMAN|TP63|' 4proteomes.faa > HUMAN_TP63.faa
     blastp -task blastp -query HUMAN_TP63.faa -db 4proteomes.blastdb -evalue 0.001 -outfmt "$FMT" \
-           | python3 GDAV/exercises/orthology_brh/coverage.py - --best
+           | grep CIOIN | head -1          # best Ciona hit
     ```
     Which human gene is the BRH of `p53/p73-a`? Write the "ortholog" BRH would report, and what the tree
     says. How many of the elephant TP53 genes would BRH have recovered?
