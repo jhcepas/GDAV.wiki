@@ -4,7 +4,7 @@
 |---|---|
 | **When** | After session 2 (Homology) |
 | **Time** | ~50 min, in pairs |
-| **You need** | BLAST+ (installed on the course server; access details on Moodle) |
+| **You need** | BLAST+ in your conda environment: `conda install -c conda-forge -c bioconda blast` |
 | **You will learn** | How to call orthologs with best reciprocal hits, and when that goes wrong |
 
 ## The case

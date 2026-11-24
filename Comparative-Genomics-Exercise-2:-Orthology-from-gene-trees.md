@@ -15,29 +15,26 @@ them:
 
 ## Setup
 
-**Where to work.** Activate the course environment (see Moodle). You need BLAST+, MAFFT, IQ-TREE 3 and
-Python 3. On your laptop you can install
-[BLAST+](https://ftp.ncbi.nlm.nih.gov/blast/executables/blast+/LATEST/),
-[MAFFT](https://mafft.cbrc.jp/alignment/software/) and
-[IQ-TREE 3](https://iqtree.github.io/) (single binaries, no root needed). The IQ-TREE 3 program is called
-`iqtree3`; if you only have IQ-TREE 2 (`iqtree2`), every option used here works the same.
+**1. Install the programs** in your own conda environment (Linux, macOS or Windows with WSL). You need
+BLAST+, MAFFT and IQ-TREE 3; Python 3 you already have.
 
 ```bash
-mkdir -p ~/compgenomics_ex2 && cd ~/compgenomics_ex2
-git clone https://github.com/jhcepas/GDAV.git          # or `cd GDAV && git pull && cd ..` if you already have it
-ls GDAV/exercises/orthology_trees/ GDAV/exercises/orthology_trees/queries/
+conda activate <your_env>                      # the environment you use for the course
+conda install -c conda-forge -c bioconda blast mafft "iqtree>=3"
+blastp -version; mafft --version; iqtree3 --version     # check: 2.17, 7.526 and 3.1 or newer
 ```
 
-**The data** are the proteomes of Exercise 1 (Ensembl release 116, one canonical protein per gene; human,
-elephant, zebrafish, *Ciona*), with names `SPECIES|gene_symbol|protein_id`:
+(`mamba install ...` works the same and is faster. If you already did Exercise 1, BLAST+ is already there.)
+
+**2. Get the data.** The proteomes are those of Exercise 1 (Ensembl release 116, one canonical protein per
+gene; human, elephant, zebrafish, *Ciona*), with names `SPECIES|gene_symbol|protein_id`.
 
 ```bash
+git clone https://github.com/jhcepas/GDAV.git        # or `git -C GDAV pull` if you already have it
 gunzip -c GDAV/exercises/orthology_brh/data/4proteomes.faa.gz > 4proteomes.faa
 cp GDAV/exercises/orthology_trees/queries/*.faa .
 makeblastdb -dbtype prot -in 4proteomes.faa -out 4proteomes.blastdb
 ```
-
-(If you still have `~/compgenomics_ex1/4proteomes.blastdb` you can use that database instead.)
 
 **Helper scripts** (Python standard library only, in `GDAV/exercises/orthology_trees/`):
 
@@ -257,7 +254,7 @@ wrong did today's trees show you? (Think of question 14 of Goal 1 and question 1
 - Scripts, versions and checksums:
   [`exercises/orthology_trees/`](https://github.com/jhcepas/GDAV/tree/master/exercises/orthology_trees).
 - Results in this page were obtained with BLAST+ 2.17.0, MAFFT 7.526 (`--auto` chose L-INS-i) and
-  IQ-TREE 3.1.4 (`-m MFP -B 1000 --seed 12345 -T 1`). Other versions or another number of threads can give
+  IQ-TREE 3.1.4, both with the official binaries and with the conda packages of step 1 (identical alignments and trees) (`-m MFP -B 1000 --seed 12345 -T 1`). Other versions or another number of threads can give
   slightly different branch lengths and support values; the conclusions should not change. If one of your
   support values differs by a few points from your neighbour's, that is expected: UFBoot is a resampling
   method.
