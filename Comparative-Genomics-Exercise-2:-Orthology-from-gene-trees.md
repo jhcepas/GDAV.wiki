@@ -126,15 +126,7 @@ Outputs: the tree in `TPH2_homologs.aln.treefile` (Newick), the report in `TPH2_
 Open Python in the same folder (`python3`, or `ipython`) and **keep it open until the end of Goal 1**:
 
 ```python
-import sys
-sys.path.append('GDAV/exercises/orthology_trees')
 from ete4 import Tree
-from view_tree import show          # ASCII drawing: show(t), or show(t, dist=True) for branch lengths
-
-def leaves_of(tree, genes):
-    """Leaves whose gene symbol (2nd field of SPECIES|gene|protein) is in `genes`."""
-    return [leaf for leaf in tree.leaves() if leaf.name.split('|')[1] in genes]
-
 t = Tree(open('TPH2_homologs.aln.treefile'))
 print(t)
 ```
