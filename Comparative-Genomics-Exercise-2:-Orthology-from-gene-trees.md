@@ -136,7 +136,7 @@ def leaves_of(tree, genes):
     return [leaf for leaf in tree.leaves() if leaf.name.split('|')[1] in genes]
 
 t = Tree(open('TPH2_homologs.aln.treefile'))
-show(t)
+print(t)
 ```
 
 > The numbers at the internal nodes are **UFBoot support values (%)**. A clade with UFBoot ≥ 95 is
@@ -145,35 +145,19 @@ show(t)
 6. The tree is drawn from the first sequence of the alignment. Is it rooted? Can you say, from this
    drawing, whether TPH2 is "older" than TPH1?
 
-### 1.5 Root the tree: outgroup vs midpoint
+### 1.5 Root the tree:  midpoint
 
 To read duplications and speciations you need a root. Two options from session 3:
 
 **Outgroup**: the TH and PAH genes, paralogs that split from TPH long before vertebrates.
 
 ```python
-t.set_outgroup(leaves_of(t, {'TPH2'})[0])        # 1) move the root inside the TPH genes, so that...
-outgroup = t.common_ancestor(leaves_of(t, {'TH', 'th', 'PAH', 'pah', 'ENSCING00000006533'}))
-t.set_outgroup(outgroup)                         # 2) ...TH + PAH form one clade, and root there
-show(t)
+midpoint = t.get_midpoint()
+t.set_outgroup(midpoint)
+print(t)
 t.write(outfile='TPH_outgroup.nwk')
 ```
 
-`ENSCING00000006533` is the *Ciona* PAH-like gene, which has no gene symbol. The two branches just below the
-root show the same support value: in the unrooted tree they are one single branch.
-
-**Midpoint**: halfway along the longest path between two leaves.
-
-```python
-m = Tree(open('TPH2_homologs.aln.treefile'))
-m.set_midpoint_outgroup()
-show(m)
-a, _ = m.get_farthest_node()                     # the two leaves at the ends of the longest path
-b, length = a.get_farthest_node()
-print(a.name, b.name, length)
-show(m, dist=True)                               # branch lengths (substitutions/site)
-m.write(outfile='TPH_midpoint.nwk')
-```
 
 7. Why is it legitimate to use TH and PAH as the outgroup of the TPH genes? What would you need to root the
    **whole** family (TH vs PAH vs TPH)?
