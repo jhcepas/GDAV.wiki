@@ -144,7 +144,7 @@ To read duplications and speciations you need a root. Two options from session 3
 **Outgroup**: the TH and PAH genes, paralogs that split from TPH long before vertebrates.
 
 ```python
-midpoint = t.get_midpoint()
+midpoint = t.get_midpoint_outgroup()
 t.set_outgroup(midpoint)
 print(t)
 t.write(outfile='TPH_outgroup.nwk')
