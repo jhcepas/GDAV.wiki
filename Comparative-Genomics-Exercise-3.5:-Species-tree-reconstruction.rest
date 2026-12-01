@@ -1,3 +1,5 @@
+**OLD VERSION (2025/26), optional exercise, not updated for this year's course server.** Use the new Comparative Genomics Exercise 4: Species tree reconstruction.
+
 Background
 ==============
 A tertiary care hospital in Madrid has reported a sudden spike in severe lung infections among immunocompromised patients. Despite standard antibiotics and antifungal therapies, the infections persist, suggesting an **unusual pathogen is at play**. A mycology research unit within the hospital’s pathology department has **isolated a fungal specimen** from several patients that, while **resembling Penicillium** species in morphology, exhibits atypical pathogenic behaviors.

@@ -1,158 +1,125 @@
-You can use this environment in the GDAV server to avoid installing all dependencies:
+# Species tree reconstruction: gene trees, supermatrix and ASTRAL
 
+| | |
+|---|---|
+| **When** | After session 5 (Phylogenomics: gene trees vs. species trees) |
+| **Time** | ~60 min, in pairs |
+| **You need** | MAFFT, IQ-TREE 3, ASTRAL (ASTER package) and the Python library ete4 (see Setup) |
+| **You will learn** | Why gene trees disagree, and how concatenation and summary (coalescent) methods combine them |
+
+## The case
+
+You study a newly discovered genus of extremophilic bacteria, *Thermophilus*: four closely related species
+(**A, B, C, D**) and a known external species (**E**) to root the trees. Which of the three species A, B and C
+are sisters is under debate:
+
+| Hypothesis | Sister species |
+|---|---|
+| H1 | A and B |
+| H2 | A and C |
+| H3 | B and C |
+
+Your colleagues used a clustering-based orthology method and sent you **5 families of single-copy orthologs**
+(one protein per species). You will build the species tree in three ways: **gene by gene**, **supermatrix**
+(concatenation) and **coalescent summary method** (ASTRAL).
+
+---
+
+## Setup
+
+> **On the course server everything is installed:** `micromamba activate gdav` and go to step 2.
+
+**1. Install the programs** in your own conda environment (Linux, macOS, or Windows with WSL):
+
+```bash
+conda activate <your_env>
+conda install -c conda-forge -c bioconda mafft "iqtree>=3" aster ete4 brotli-python
+mafft --version; iqtree3 --version; astral -h | head -3; python3 -c "import ete4"
 ```
-eval "$(/home/miniforge3/bin/conda shell.bash hook)" && conda activate gdav23
+
+**2. Get the data**
+
+```bash
+git clone https://github.com/jhcepas/GDAV.git          # or `git -C GDAV pull` if you already have it
+EX=GDAV/exercises/species_tree
+cp $EX/data/gene*.faa .
+grep '>' gene1.faa
 ```
 
+Every file has one protein per species: `Species_A` ... `Species_D` and `Species_E_Outgroup`.
 
+**Helper scripts** in `$EX`:
 
-## 1\. Introduction and Biological Context
+| Script | What it does |
+|---|---|
+| `rooted_tree.py tree.nwk` | roots the tree on `Species_E_Outgroup` (ete4) and draws it as text with the support values (`--dist`: branch lengths) |
+| `concat_alignments.py gene*.aln` | joins alignments into one supermatrix, matching sequences by species name |
 
-In this exercise, you will analyze the proteomes of a newly discovered genus of extremophilic bacteria, *Thermophilus sp.*. The dataset consists of four closely related species (**Species A, B, C, and D**) and one known external species (**Species E**) used as an *outgroup* to root the tree.
+---
 
-**The Problem:**
-There is a taxonomic debate regarding the evolutionary relationship between species **A, B, and C**. Previous morphological and biochemical studies have yielded contradictory results.
+## Part A. One tree per gene
 
-  * **Hypothesis 1:** **A and B** are sister species.
-  * **Hypothesis 2:** **A and C** are sister species.
-  * **Hypothesis 3:** **B and C** are sister species.
+**Do:** align each gene and infer its maximum-likelihood tree (LG model, 1000 ultrafast bootstraps).
 
-This incongruence is often caused by evolutionary events such as **Horizontal Gene Transfer (HGT)** or **Incomplete Lineage Sorting (ILS)**.
-
-**Your Objective:**
-You must reconstruct the phylogeny using three distinct strategies: **Individual Gene Analysis**, **Supermatrix** (Concatenation), and **Coalescence** (ASTRAL), to determine the most likely evolutionary history.
-
------
-
-## 2\. Dataset: Protein Sequences
-
-Below are the sequences for 5 Single Copy Ortholog (SCO) genes.
-
-**Instructions:**
-Using a clustering-based orthology method, your colleagues have sent you a set of 5 gene families with one-to-one orthologs of the problem species and a known outgroup. Each gene family is saved a fasta file: 
-```
-/home/compgenomics/sp_tree/gene1.faa
-/home/compgenomics/sp_tree/gene2.faa
-(...)
-/home/compgenomics/sp_tree/gene5.faa
+```bash
+for i in 1 2 3 4 5; do
+    mafft --auto gene$i.faa > gene$i.faa.aln
+    iqtree3 -s gene$i.faa.aln -m LG -B 1000 --seed 12345 -T 1
+done
+for i in 1 2 3 4 5; do echo "gene $i"; python3 $EX/rooted_tree.py gene$i.faa.aln.treefile; done
 ```
 
------
+1. Which hypothesis (H1, H2, H3) does each gene support? How well supported is each A-B-C node?
+2. If you had sequenced only **gene 3**, what would you have concluded about *Thermophilus*?
+3. Five genes, five well-supported trees, three different answers. Which causes of incongruence from session 5
+   could explain it? Which can you rule out from what you see (support, branch lengths, one copy per species)?
 
-## 3\. Workflow Instructions
+---
 
-### Part A: Individual Analysis (Gene Trees)
+## Part B. Supermatrix (concatenation)
 
-**1. Multiple Sequence Alignment (MSA)**
-Generate an alignment for the first gene. Repeat this step for all 5 genes (`gene1.faa` to `gene5.faa`).
+```bash
+python3 $EX/concat_alignments.py gene*.faa.aln > supermatrix.faa      # gene boundaries are printed on screen
+iqtree3 -s supermatrix.faa -m LG -B 1000 --seed 12345 -T 1
+python3 $EX/rooted_tree.py supermatrix.faa.treefile
+```
 
-  * *Command:*
-    ```bash
-    mafft --auto gene1.faa > gene1.faa.aln
-    ```
+4. Which topology does the supermatrix recover, and with which support?
+5. Why does concatenation give high support to one topology when 2 of the 5 genes contradict it?
 
-**2. Tree Inference**
-Infer the Maximum Likelihood (ML) tree for the alignment. We will force the `LG` model and perform 1000 ultrafast bootstraps. Repeat this for all 5 alignments.
+---
 
-  * *Command:*
-    ```bash
-    iqtree -s gene1.faa.aln -m LG -bb 1000
-    ```
-    *This generates a tree file named `gene1.faa.aln.treefile`.*
+## Part C. Summary methods: ASTRAL and consensus
 
-**3. Visualization and Rooting**
-Use `ete3` to root the tree at the correct outgroup (*Species\_E\_Outgroup*) and visualize it directly in your terminal in text mode. Repeat for all 5 trees.
+Both methods start from the 5 gene trees:
 
-  * *Command:*
-    ```bash
-    ete3 mod --outgroup Species_E_Outgroup -t gene1.faa.aln.treefile | ete3 view --text
-    ```
-    *Note: Analyze the topology of A, B, and C in each output.*
+```bash
+cat gene*.faa.aln.treefile > all_newicks.txt
 
-### Part B: Supermatrix Approach (Concatenation)
+astral --input all_newicks.txt --output astral_tree.nw             # ASTRAL: coalescent (handles ILS)
+python3 $EX/rooted_tree.py astral_tree.nw
 
-**1. Concatenate Alignments**
-Combine the 5 alignments into a single super-alignment file. We have provided a script in the resources folder to perform this task safely (ensuring species names match across files).
+iqtree3 -con -t all_newicks.txt                                      # majority-rule consensus
+python3 $EX/rooted_tree.py all_newicks.txt.contree
+```
 
-  * *Command:*
-    ```bash
-    python3 /home/compgenomics/sp_tree/concat_alignments.py gene*.faa.aln > supermatrix.faa
-    ```
+> ASTRAL's support values are **local posterior probabilities** (0-1) computed from how many gene-tree
+> quartets agree with each branch. The consensus value is the % of gene trees that contain the group.
 
-**2. Run Analysis**
-Run the phylogenetic analysis on the concatenated file using the LG model.
+6. Do ASTRAL and the consensus recover the same topology as the supermatrix?
+7. Compare the support for the A-B-C node: supermatrix vs ASTRAL vs consensus. What does each number measure,
+   and which one would you report in a paper?
 
-  * *Command:*
-    ```bash
-    iqtree -s supermatrix.faa -m LG -bb 1000
-    ```
+---
 
-**3. Visualization**
-Root and view the resulting supermatrix tree.
+## Closing question: the anomaly zone
 
-  * *Command:*
-    ```bash
-    ete3 mod --outgroup Species_E_Outgroup -t supermatrix.faa.treefile | ete3 view --text
-    ```
+Imagine a very large ancestral population and very fast speciations (strong ILS). Then the **most frequent gene
+tree can differ from the species tree** (the *anomaly zone*). In that case, which method is theoretically more
+robust, **concatenation** or **ASTRAL**? Why?
 
+---
 
-### Part C: Supertree & Coalescence Approaches
-
-**1. Preparation**
-Concatenate all 5 individual gene trees into a single file to serve as input for the consensus and coalescence tools.
-
-  * *Command:*
-    ```bash
-    cat gene*.treefile > all_newicks.txt
-    ```
-
-**2. Method 1: Coalescence Method (ASTRAL)**
-Run **ASTRAL** to estimate the species tree. This method accounts for Incomplete Lineage Sorting (ILS).
-
-  * *Command:*
-    ```bash
-    astral --input all_newicks.txt --output astral_tree.nw
-    ```
-  * *Visualize the ASTRAL result (Rooting on Outgroup):*
-    ```bash
-    ete3 mod --outgroup Species_E_Outgroup -t astral_tree.nw | ete3 view --text
-    ```
-
-**3. Method 2: Majority Rule Consensus**
-Use IQ-TREE to calculate the consensus tree from your set of gene trees.
-
-  * *Command:*
-    ```bash
-    iqtree -con -t all_newicks.txt
-    ```
-    *This creates a file named `all_newicks.txt.contree`.*
-  * *Visualize the Consensus result:*
-    ```bash
-    ete3 mod --outgroup Species_E_Outgroup -t all_newicks.txt.contree | ete3 view --text
-    ```
-
------
-
-## 4\. Report Questions
-
-Please answer the following questions in your final report:
-
-**1. Discordance Analysis**
-
-  * Compare the individual trees you viewed with `ete3`. Which topology do Genes 1, 2, and 5 support?
-  * Which topology does Gene 3 support? Which topology does Gene 4 support?
-  * If you had only sequenced **Gene 3**, what would have been your conclusion regarding the evolution of *Thermophilus*?
-
-**2. Supermatrix Evaluation**
-
-  * What is the topology of the concatenated tree?
-  * Explain why the concatenation method was able to recover a specific topology with high support, even though 40% of the genes (2 out of 5) supported contradictory histories.
-
-**3. Methodological Comparison (Consensus vs. ASTRAL)**
-
-  * Compare the ascii outputs of `astral_tree.nw` and `all_newicks.txt.contree`. Did the ASTRAL tree topology differ from the Consensus tree?
-  * Imagine a scenario where the ancestral population size was very large and speciation events occurred very rapidly (high ILS). In such a case, the "most common gene tree" might mathematically differ from the "true species tree" (a phenomenon known as the **Anomaly Zone**).
-      * In the Anomaly Zone, which method is theoretically more robust: **Concatenation** or **ASTRAL**? Explain why.
-
-
-
+<sub>**Files and versions.** `data/gene1-5.faa`: five single-copy ortholog families (fictional genus). Results on
+this page were checked with MAFFT 7.526, IQ-TREE 3.1.4, ASTRAL-IV (ASTER 1.25) and ete4 4.4.0. Other versions can
+change support values slightly; the conclusions should not change.</sub>

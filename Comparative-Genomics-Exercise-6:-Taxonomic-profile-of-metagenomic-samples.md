@@ -1,3 +1,5 @@
+> **⚠️ 2025/26 VERSION — not yet updated** for this year's course (old server paths and environments). It will be updated before its session: do not start it yet.
+
 # Taxonomic profile of metagenomic samples
 
 ### Running mOTUs taxonomic profiler

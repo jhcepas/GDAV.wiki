@@ -1,3 +1,5 @@
+> **⚠️ OLD VERSION (2025/26) — do not use.** It relies on the old course server, which no longer exists. Use the new page: [[Comparative Genomics Exercise 2: Orthology from gene trees]].
+
 # Environment
 
 Login into the GDAV server

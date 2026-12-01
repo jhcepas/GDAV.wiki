@@ -1,3 +1,5 @@
+> **⚠️ 2025/26 VERSION — not yet updated** for this year's course (old server paths and environments). It will be updated before its session: do not start it yet.
+
 
 ## Exercise 1: Practical Exercise: Compositional Analysis of Plant Microbiomes
 

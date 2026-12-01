@@ -1,3 +1,5 @@
+> **⚠️ OLD VERSION (2025/26) — do not use.** It relies on the old course server, which no longer exists. Not part of this year's course.
+
 Login into the GDAV server
 
 ```sh
