@@ -215,7 +215,7 @@ Then in Python (with `show` and `leaves_of` defined as in section 1.4):
 ```python
 p = Tree(open('TP53_homologs.aln.treefile'))
 p.set_midpoint_outgroup()
-show(p)
+print(p)
 p.write(outfile='TP53_midpoint.nwk')
 ```
 
