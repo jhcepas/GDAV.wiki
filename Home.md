@@ -9,8 +9,10 @@
 | 3-4 | 2. [[Comparative Genomics Exercise 2: Orthology from gene trees]] |
 | 5 | 4. [[Comparative Genomics Exercise 4: Species tree reconstruction]] |
 | 6 | 3. [[Comparative Genomics Exercise 3: Functional annotation resources]] |
+| 7 | 8. [[Comparative Genomics Exercise 8: Remote homology by structure]] |
 
-Software: install it in your own conda environment (each page says how) or, on the course server, `micromamba activate gdav`.
+Software: install it in your own conda environment (each page says how) or, on the course server, `micromamba activate gdav`
+(exercise 8: `micromamba activate structures`).
 
 ## Not yet updated (2025/26 versions, updated before their session)
 
