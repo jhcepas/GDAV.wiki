@@ -39,7 +39,7 @@ mkdir -p ~/ex6 && cd ~/ex6                 # work here: /opt/gdav/data is read-o
 
 `export` gives a short name to a long path; **in a new terminal, run these lines again**.
 
-> **One run at a time.** `motus profile` against the full database takes about **75 seconds and 6 GB of RAM**.
+> **One run at a time.** `motus profile` against the full database takes **1 to 2 minutes and about 6 GB of RAM** (longer when several of you run at once).
 > That fits in your share of the server, but only once: do not launch several profiles at the same time, and do
 > not profile all five samples. You will run one or two yourself and use the precomputed profiles
 > (`$META/ex6/profiles/`) for the rest. They were computed with exactly the commands below.

@@ -1,0 +1,246 @@
+# From reads to MAGs: the whole metagenomics pipeline
+
+| | |
+|---|---|
+| **When** | After the session on the complete metagenomics pipeline |
+| **Time** | ~60 min, in pairs |
+| **You need** | The course server: `micromamba activate metapipe`; reads, databases and precomputed results are already there |
+| **You will learn** | To run a shotgun metagenomics pipeline end to end on one sample, and to measure what each step recovers against a composition you actually know |
+
+A greenhouse trial with tomato plants. Half of the plots were treated with a commercial
+**biofertiliser** (condition `C0`); in the other half the treatment was not applied and a
+**root disease** broke out (condition `C1`). Someone sequenced the rhizosphere soil of five
+plots per condition: 400,000 Illumina PE150 read pairs each. You are the bioinformatician,
+and the agronomist wants to know **what changed in the soil**.
+
+There is one unusual thing about these samples: they are **simulated**. Twenty-six genomes
+went in, at proportions that are written down in a file. So after every step you can ask the
+question you can never ask with real data: *how much of the truth did I just recover?*
+
+| Part | Tools | Question | Time |
+|---|---|---|---|
+| 1 | `fastqc`, `fastp` | is the run usable? what do we throw away? | 8 min |
+| 2 | `kraken2`, `bracken` | who is in there, and how well do we see them? | 14 min |
+| 3 | `megahit`, `seqkit` | why is the assembly so bad? | 12 min |
+| 4 | `prodigal`, `kraken2` | genes on broken contigs, and one organism that does not read the genetic code like us | 10 min |
+| 5 | `metabat2`, `checkm2`, `skani` | which genomes can we actually reconstruct? | 12 min |
+| 6 | precomputed eggNOG | what changed between the two conditions? | 4 min |
+
+Everything runs in the terminal and prints its results there.
+
+## Set up (2 min)
+
+```bash
+micromamba activate metapipe                       # fastqc, fastp, megahit, prodigal, kraken2, ...
+export P=/opt/gdav/data/metagenomics/pipeline      # reads, databases, precomputed results
+export TRUTH=$P/truth                              # the real composition of the samples
+mkdir -p ~/metapipe && cd ~/metapipe               # work here: $P is read-only
+ls $P            # reads  truth  db  precomputed  scripts
+```
+
+`export` gives a short name to a long path: after it, `$P` means that directory. These names only
+exist in the terminal where you typed them: **if you open a new terminal, run these lines again**.
+You have **4 cores and 8 GB of RAM**: always pass `-t 2` / `--threads 2` unless the text says otherwise.
+
+Pick one sample of each condition and keep them for the whole exercise:
+
+```bash
+export A=C0.R0        # healthy soil
+export B=C1.R0        # diseased soil
+```
+
+## Part 1. Is the run usable? (8 min)
+
+```bash
+fastqc -t 2 --outdir . $P/reads/$A.1.fq.gz $P/reads/$A.2.fq.gz
+fastp -i $P/reads/$A.1.fq.gz -I $P/reads/$A.2.fq.gz \
+      -o $A.1.fq.gz -O $A.2.fq.gz -w 2 \
+      --detect_adapter_for_pe --trim_poly_g --cut_tail \
+      -j $A.fastp.json -h $A.fastp.html
+```
+
+Open `C0.R0.1.fq.qc_fastqc.html` and `C0.R0.fastp.html` in your browser (copy them to your laptop
+with `scp`, or open them from the shared folder your teacher gives you). A MultiQC report of all ten
+samples is already made: `$P/precomputed/qc/multiqc_raw/multiqc_report.html`.
+
+**Questions**
+
+1. Look at *Per base sequence quality* for read 1 and read 2 of the same sample. Both come from the
+   same fragments of DNA. Why is read 2 worse, and why does the quality fall along the read?
+2. *Adapter Content* is flagged. What is an adapter doing **inside** a read? What does that tell you
+   about the length of those DNA fragments? (`fastp`'s log says how many reads it trimmed.)
+3. `fastp` discards very few reads here. Is that good news? Which of these would make you refuse to
+   analyse a real run: 70 % duplicates, Q20 falling below 25 at cycle 60, 40 % adapter content?
+
+## Part 2. Who is in there? (14 min)
+
+`kraken2` assigns every read to a node of the taxonomy by exact k-mer matching; `bracken` then
+redistributes the reads that only got as far as a genus or a family, and turns them into abundances.
+
+The database here is **custom and small**: it was built from the 25 microbial genomes that were used
+to simulate the samples, and nothing else.
+
+```bash
+kraken2 --db $P/db/k2_gdav --threads 2 --paired $A.1.fq.gz $A.2.fq.gz \
+        --report $A.k2report --output /dev/null
+bracken -d $P/db/k2_gdav -i $A.k2report -o $A.bracken.tsv -l S -r 150 -t 1
+
+# score the profile against the real composition of the sample
+python3 $P/scripts/compare_profile.py $A.bracken.tsv $A
+```
+
+**Questions**
+
+4. How many species were really in the sample, how many did Bracken report, and how big is the error
+   on their abundances? Would you have believed this result without the truth table?
+5. `kraken2` leaves about 3.5 % of the reads unclassified, and `compare_profile.py` reports exactly
+   one organism as missed. Which one, and why could the database never find it? What would the same
+   number look like in a real soil sample?
+6. Two species are reported under a name that is not in the truth table
+   (*Affinirhizobium rhizoryzae*, *Martinezella tropici*). The script resolves them for you. What
+   happened, and what does it mean for a table of abundances you published two years ago?
+
+Now compare with a **real-world** database. The same samples were profiled during the original
+workshop with Kraken2 + Bracken against **PlusPFP** (~100 GB: all of RefSeq bacteria, archaea,
+viruses, protozoa, fungi and plants), at two values of `--confidence`:
+
+```bash
+for c in 0.0 0.3; do
+  echo -n "confidence $c -> species reported: "
+  tail -n +2 $P/precomputed/_csic/04.taxonomic_profiling/kraken_braken_confidence_$c/bracken/${A}_report_species.txt | wc -l
+  head -1 $P/precomputed/_csic/04.taxonomic_profiling/kraken_braken_confidence_$c/k2_reports/${A}_report.txt
+done
+```
+
+7. The sample contains 23 species. The big database reports hundreds at `--confidence 0.0` and far
+   fewer at `0.3`. Where do the extra species come from, and what does `--confidence` actually do?
+   Which number would you put in a paper, and what would you have to say about the threshold?
+
+## Part 3. Why is the assembly so bad? (12 min)
+
+Assembling 400,000 pairs takes about five minutes, so assemble a **subsample** of 150,000 pairs.
+Predict first: this is 45 Mbp of sequence from a community of 23 genomes.
+
+```bash
+seqkit head -n 150000 $A.1.fq.gz -o sub.1.fq.gz
+seqkit head -n 150000 $A.2.fq.gz -o sub.2.fq.gz
+megahit -1 sub.1.fq.gz -2 sub.2.fq.gz -o asm -t 2 --min-contig-len 500 --k-list 27,47,67,87
+seqkit stats -a asm/final.contigs.fa
+```
+
+**Questions**
+
+8. How many contigs, what total length, what N50, what is the longest contig? A bacterial genome is
+   5-7 Mb. How much of *one* genome did you reconstruct?
+9. Before explaining it, work out the depth. The truth table and the genome sizes give it directly:
+
+   ```bash
+   python3 $P/scripts/expected_coverage.py $A 150000
+   ```
+
+   Which organism gets the most coverage, and why is it not the most abundant one? What coverage do
+   you need to assemble a bacterial genome, roughly?
+10. Compare three assemblies: yours (150k pairs), the full sample, and the **co-assembly** of all ten
+    samples together.
+
+    ```bash
+    seqkit stats -a asm/final.contigs.fa \
+                    $P/precomputed/assembly/$A/final.contigs.fa \
+                    $P/precomputed/coassembly/megahit/final.contigs.fa
+    ```
+
+    What does pooling the ten samples buy you? What does it cost you? (Think about what happens to
+    the eight *Rhizobium* species, which are 90-95 % identical to each other.)
+
+## Part 4. Genes on broken contigs (10 min)
+
+```bash
+prodigal -p meta -i asm/final.contigs.fa -a genes.faa -f gff -o genes.gff -q
+grep -c '^>' genes.faa                       # genes predicted
+grep -c 'partial=00' genes.faa               # genes with both ends inside a contig
+seqkit stats genes.faa
+```
+
+**Questions**
+
+11. What fraction of your genes is **complete**? A real bacterial protein averages about 300 aa:
+    what is the average length of yours? What does that do to a functional annotation based on
+    full-length similarity?
+
+Now the organism that does not read the genetic code the way *E. coli* does. Classify your contigs
+and pull out those of *Candidatus* Gracilibacteria (Patescibacteria):
+
+```bash
+kraken2 --db $P/db/k2_gdav --use-names --threads 2 asm/final.contigs.fa \
+        --output contigs.k2out --report contigs.k2report
+cut -f3 contigs.k2out | sort | uniq -c | sort -rn | head
+grep Gracilibacteria contigs.k2out | cut -f2 > grac.ids
+seqkit grep -f grac.ids asm/final.contigs.fa > grac.fa
+
+for g in 11 25; do
+  prodigal -p single -g $g -i grac.fa -a g$g.faa -o /dev/null -q
+  echo -n "table $g: $(grep -c '^>' g$g.faa) genes, "
+  seqkit stats g$g.faa | tail -1 | awk '{print "average length " $7 " aa"}'
+done
+```
+
+12. Table 11 is the standard bacterial code; in table 25 the stop codon TGA codes for glycine. Which
+    one gives longer proteins on these contigs, and by how much? If you had annotated this genome
+    with the standard code, what would you have concluded about it? (GTDB-Tk, in the precomputed
+    results, reports translation table 4 for this bin: look at
+    `$P/precomputed/_csic/08.MAG_phylogenetic_analysis/all_gtdbtk.summary.csv`.)
+
+## Part 5. Which genomes can we reconstruct? (12 min)
+
+Binning groups contigs that belong to the same genome, using their composition (k-mer profile) and
+their **coverage across samples**: contigs of the same organism rise and fall together. This was run
+on the co-assembly, with the ten samples mapped back onto it.
+
+```bash
+ls $P/precomputed/binning/metabat | head
+python3 $P/scripts/bin_report.py $P/precomputed/binning
+```
+
+The report gives, per bin: its size, CheckM2 **completeness** and **contamination**, the source
+genome it matches best (`skani`, ANI and aligned fraction) and what Kraken2 calls its contigs.
+
+**Questions**
+
+13. Which of the 25 microbial genomes came back as a bin, and which did not? Line the winners up
+    against `expected_coverage.py` and against their genome size. What is the rule?
+14. Take the best bin. Its ANI against the source genome is very high, but its **aligned fraction**
+    is not. What is the difference between those two numbers, and which one tells you the MAG is
+    incomplete? Does CheckM2 agree?
+15. Look at a bin whose contigs Kraken2 splits among several *Rhizobium* species. What is a
+    **chimeric bin**, and why do the eight *Rhizobium* species of this experiment produce one?
+    Would MIMAG standards (>90 % complete, <5 % contamination = high quality) accept it?
+16. In the original workshop the bins were classified with **GTDB-Tk**
+    (`all_gtdbtk.summary.csv`). One bin is placed to the species, the other only to the genus
+    *Rhizobium*, with no species. Using your answer to 15, explain the difference. What would you
+    write in the methods of a paper about that second MAG?
+
+## Part 6. What changed between the two conditions? (4 min)
+
+The contigs of all ten samples were annotated with **eggNOG-mapper** during the original workshop
+(`$P/precomputed/_csic/06.gene_pred_and_func_annotation/`). Nitrogen fixation is done by the *nif*
+genes, and the biofertiliser of this trial is a mixture of rhizobia.
+
+```bash
+E=$P/precomputed/_csic/06.gene_pred_and_func_annotation
+for s in C0.R0 C0.R1 C1.R0 C1.R1; do
+  echo -n "$s  nif genes: "
+  grep -v '^#' $E/$s/$s.emapper.annotations | cut -f9 | grep -cE '^nif'
+done
+```
+
+17. The difference is large. Is it a difference in **function** or a difference in **who is there**?
+    How would you tell the two apart with the data you already produced in parts 2 and 5? And what
+    would you tell the agronomist?
+
+## If you have time
+
+* Run `metaquast.py` on your assembly against the source genomes
+  (`$P/truth/genomes/`) and see which genomes the contigs actually cover.
+* Repeat parts 1-3 with a `C1` sample and compare the profiles of the two conditions.
+* Look at `$P/precomputed/binning/coassembly_depth.tsv`: plot the coverage of a few contigs across
+  the ten samples and see the differential-coverage signal that MetaBAT2 uses.
