@@ -154,16 +154,15 @@ done
 
 ## Part 3. What can you assemble? (12 min)
 
-Assembling the 400,000 pairs of a sample takes about seven minutes, and 36 of you at once would not
-fit in the server, so assemble a **subsample** of 150,000 pairs (about two minutes).
-Predict first: this is 45 Mbp of sequence from a community of 23 genomes.
+Assemble the whole sample. Predict first: this is 120 Mbp of sequence from a community of 23
+genomes, none of which you have ever seen separately.
 
 ```bash
-seqkit head -n 150000 $A.1.fq.gz -o sub.1.fq.gz
-seqkit head -n 150000 $A.2.fq.gz -o sub.2.fq.gz
-megahit -1 sub.1.fq.gz -2 sub.2.fq.gz -o asm -t 2 --min-contig-len 500 --k-list 27,47,67,87
+megahit -1 $A.1.fq.gz -2 $A.2.fq.gz -o asm -t 2 --min-contig-len 500 --k-list 27,47,67,87
 seqkit stats -a asm/final.contigs.fa
 ```
+
+This takes about **6 minutes**. Start it and read the questions while it runs.
 
 **Questions**
 
@@ -173,22 +172,22 @@ seqkit stats -a asm/final.contigs.fa
 12. Before explaining it, work out the depth. The truth table and the genome sizes give it directly:
 
    ```bash
-   python3 $P/scripts/expected_coverage.py $A 150000
+   python3 $P/scripts/expected_coverage.py $A 400000
    ```
 
    Which organism gets the most coverage, and why is it not the most abundant one? What coverage do
    you need to assemble a bacterial genome, roughly?
-13. Compare three assemblies: yours (150k pairs), the full sample, and the **co-assembly** of all ten
-    samples together.
+13. Now compare your assembly with the **co-assembly** of all ten samples together.
 
     ```bash
     seqkit stats -a asm/final.contigs.fa \
-                    $P/precomputed/assembly/$A/final.contigs.fa \
                     $P/precomputed/coassembly/megahit/final.contigs.fa
     ```
 
-    What does pooling the ten samples buy you? What does it cost you? (Think about what happens to
-    the eight *Rhizobium* species, which are 90-95 % identical to each other.)
+    Look at the longest contig of the co-assembly in particular. What does pooling the ten samples
+    buy you, and why does it work when no single sample has enough depth for anything? What does it
+    cost you? (Think about what happens to the eight *Rhizobium* species, which are 90-95 %
+    identical to each other, and about which samples each of them is actually present in.)
 
 ## Part 4. Genes on broken contigs (10 min)
 
