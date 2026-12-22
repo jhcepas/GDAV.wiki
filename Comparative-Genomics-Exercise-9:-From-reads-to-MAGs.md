@@ -21,12 +21,16 @@ question you can never ask with real data: *how much of the truth did I just rec
 |---|---|---|---|
 | 1 | `fastqc`, `fastp` | is the run usable? what do we throw away? | 8 min |
 | 2 | `kraken2`, `bracken` | who is in there, and how well do we see them? | 14 min |
-| 3 | `megahit`, `seqkit` | why is the assembly so bad? | 12 min |
+| 3 | `megahit`, `seqkit` | what can you assemble, and what can you not? | 12 min |
 | 4 | `prodigal`, `kraken2` | genes on broken contigs, and one organism that does not read the genetic code like us | 10 min |
 | 5 | `metabat2`, `checkm2`, `skani` | which genomes can we actually reconstruct? | 12 min |
 | 6 | precomputed eggNOG | what changed between the two conditions? | 4 min |
 
-Everything runs in the terminal and prints its results there.
+Parts 1 to 4 you run yourself on one sample. Parts 5 and 6 explore results that are already
+computed: a co-assembly of the ten samples, its binning and its annotation do not fit in a class
+(or in 8 GB of RAM).
+
+Everything runs in the terminal, except the two QC reports of part 1, which are web pages.
 
 ## Set up (2 min)
 
@@ -59,7 +63,7 @@ fastp -i $P/reads/$A.1.fq.gz -I $P/reads/$A.2.fq.gz \
       -j $A.fastp.json -h $A.fastp.html
 ```
 
-Open `C0.R0.1.fq.qc_fastqc.html` and `C0.R0.fastp.html` in your browser (copy them to your laptop
+Open `C0.R0.1_fastqc.html`, `C0.R0.2_fastqc.html` and `C0.R0.fastp.html` in your browser (copy them to your laptop
 with `scp`, or open them from the shared folder your teacher gives you). A MultiQC report of all ten
 samples is already made: `$P/precomputed/qc/multiqc_raw/multiqc_report.html`.
 
@@ -100,8 +104,8 @@ python3 $P/scripts/compare_profile.py $A.bracken.tsv $A
    (*Affinirhizobium rhizoryzae*, *Martinezella tropici*). The script resolves them for you. What
    happened, and what does it mean for a table of abundances you published two years ago?
 
-Now compare with a **real-world** database. The same samples were profiled during the original
-workshop with Kraken2 + Bracken against **PlusPFP** (~100 GB: all of RefSeq bacteria, archaea,
+Now compare with a **real-world** database. This same experiment was profiled in an earlier run
+with Kraken2 + Bracken against **PlusPFP** (~100 GB: all of RefSeq bacteria, archaea,
 viruses, protozoa, fungi and plants), at two values of `--confidence`:
 
 ```bash
@@ -116,9 +120,10 @@ done
    fewer at `0.3`. Where do the extra species come from, and what does `--confidence` actually do?
    Which number would you put in a paper, and what would you have to say about the threshold?
 
-## Part 3. Why is the assembly so bad? (12 min)
+## Part 3. What can you assemble? (12 min)
 
-Assembling 400,000 pairs takes about five minutes, so assemble a **subsample** of 150,000 pairs.
+Assembling the 400,000 pairs of a sample takes about seven minutes, and 36 of you at once would not
+fit in the server, so assemble a **subsample** of 150,000 pairs (about two minutes).
 Predict first: this is 45 Mbp of sequence from a community of 23 genomes.
 
 ```bash
@@ -131,7 +136,8 @@ seqkit stats -a asm/final.contigs.fa
 **Questions**
 
 8. How many contigs, what total length, what N50, what is the longest contig? A bacterial genome is
-   5-7 Mb. How much of *one* genome did you reconstruct?
+   5-7 Mb. How much of *one* genome did you reconstruct? Look at the GC content too, and keep it in
+   mind for question 9: the rhizobia are around 60 % GC.
 9. Before explaining it, work out the depth. The truth table and the genome sizes give it directly:
 
    ```bash
@@ -184,44 +190,61 @@ for g in 11 25; do
 done
 ```
 
+(`-p single` trains one model on these contigs and uses the table you ask for. `-p meta`, which you
+used above, picks among pre-trained models by itself and had already chosen the right one — which
+is why you have to force the table to see the effect.)
+
 12. Table 11 is the standard bacterial code; in table 25 the stop codon TGA codes for glycine. Which
     one gives longer proteins on these contigs, and by how much? If you had annotated this genome
-    with the standard code, what would you have concluded about it? (GTDB-Tk, in the precomputed
-    results, reports translation table 4 for this bin: look at
-    `$P/precomputed/_csic/08.MAG_phylogenetic_analysis/all_gtdbtk.summary.csv`.)
+    with the standard code and no one had warned you, what would you have concluded about it?
+    How could a tool *detect* the right table without being told? (You will see two tools do exactly
+    that in part 5.)
 
 ## Part 5. Which genomes can we reconstruct? (12 min)
 
 Binning groups contigs that belong to the same genome, using their composition (k-mer profile) and
 their **coverage across samples**: contigs of the same organism rise and fall together. This was run
-on the co-assembly, with the ten samples mapped back onto it.
+on the co-assembly, with the ten samples mapped back onto it, and then every bin was checked with
+**CheckM2** (completeness and contamination from single-copy marker genes) and compared with the
+genomes that really went into the samples (**skani**, ANI).
 
 ```bash
-ls $P/precomputed/binning/metabat | head
+ls $P/precomputed/binning/metabat | wc -l            # how many bins came out
 python3 $P/scripts/bin_report.py $P/precomputed/binning
 ```
 
-The report gives, per bin: its size, CheckM2 **completeness** and **contamination**, the source
-genome it matches best (`skani`, ANI and aligned fraction) and what Kraken2 calls its contigs.
+Each line is one bin: its size, CheckM2 **completeness** and **contamination**, the source genome it
+matches best, the ANI to it, how much of the **bin** aligns to that genome (`ofBin`), how much of the
+**source genome** the bin covers (`ofGen`), and what Kraken2 calls its contigs.
 
 **Questions**
 
-13. Which of the 25 microbial genomes came back as a bin, and which did not? Line the winners up
-    against `expected_coverage.py` and against their genome size. What is the rule?
-14. Take the best bin. Its ANI against the source genome is very high, but its **aligned fraction**
-    is not. What is the difference between those two numbers, and which one tells you the MAG is
-    incomplete? Does CheckM2 agree?
-15. Look at a bin whose contigs Kraken2 splits among several *Rhizobium* species. What is a
-    **chimeric bin**, and why do the eight *Rhizobium* species of this experiment produce one?
-    Would MIMAG standards (>90 % complete, <5 % contamination = high quality) accept it?
-16. In the original workshop the bins were classified with **GTDB-Tk**
-    (`all_gtdbtk.summary.csv`). One bin is placed to the species, the other only to the genus
-    *Rhizobium*, with no species. Using your answer to 15, explain the difference. What would you
-    write in the methods of a paper about that second MAG?
+13. How many bins came out, and how many of the 25 microbial genomes are represented? Which groups of
+    the experiment are missing entirely? Put the winners next to `expected_coverage.py $A 400000` and
+    next to the genome sizes: what do the organisms that gave a good bin have in common, and why do
+    the two fungi and the tomato give none?
+14. Take `bin.17` (*Methanococcus*) and `bin.3` (*Pseudomonas*). Both match their source genome at
+    ~100 % **ANI**, but one of them is a usable MAG and the other is not. Which number tells you
+    that, and why is ANI useless here? Does CheckM2 agree with `ofGen`? (Compare the two columns over
+    the whole table: this is a rare chance to check a completeness estimate against the truth.)
+15. Now `bin.6`: 6,020 contigs, 31.7 Mb, CheckM2 says **94 % complete and 97 % contaminated**, and
+    Kraken2 splits its contigs among several *Rhizobium* species. What is a **chimeric bin**, and why
+    do the eight *Rhizobium* species of this experiment produce one? Could a binner have avoided it,
+    with this data? Where do `bin.1` and `bin.7` (also *Rhizobium*) fit in that story?
+16. MIMAG calls a MAG **high quality** at > 90 % complete and < 5 % contamination, **medium quality**
+    at ≥ 50 % and < 10 %. Classify the 18 bins. How many would you be willing to deposit in a
+    database, and what would you say about `bin.6` in the methods of a paper?
+17. `bin.12` and `bin.16` are the two Gracilibacteria, and CheckM2 reports
+    `Translation_Table_Used = 4` for them
+    (`$P/precomputed/binning/checkm2/quality_report.tsv`). In an earlier run of this experiment the
+    bins were classified with **GTDB-Tk**, which also reported table 4
+    (`$P/precomputed/_csic/08.MAG_phylogenetic_analysis/all_gtdbtk.summary.csv`) and placed that bin
+    to the species while it could only place the *Rhizobium* bin to the genus. Using your answers to
+    12 and 15, explain both results.
 
 ## Part 6. What changed between the two conditions? (4 min)
 
-The contigs of all ten samples were annotated with **eggNOG-mapper** during the original workshop
+The contigs of an earlier run of this experiment were annotated with **eggNOG-mapper**
 (`$P/precomputed/_csic/06.gene_pred_and_func_annotation/`). Nitrogen fixation is done by the *nif*
 genes, and the biofertiliser of this trial is a mixture of rhizobia.
 
@@ -233,14 +256,23 @@ for s in C0.R0 C0.R1 C1.R0 C1.R1; do
 done
 ```
 
-17. The difference is large. Is it a difference in **function** or a difference in **who is there**?
+18. The difference is large. Is it a difference in **function** or a difference in **who is there**?
     How would you tell the two apart with the data you already produced in parts 2 and 5? And what
     would you tell the agronomist?
 
 ## If you have time
 
-* Run `metaquast.py` on your assembly against the source genomes
-  (`$P/truth/genomes/`) and see which genomes the contigs actually cover.
+* Measure part 3 instead of arguing about it. `metaquast.py` aligns your contigs to reference
+  genomes and reports the fraction of each one you recovered (~30 s):
+
+  ```bash
+  metaquast.py -t 2 -o quast asm/final.contigs.fa \
+    -r $P/truth/genomes/GCA_004563595.2.fna,$P/truth/genomes/GCA_002761215.1.fna,$P/truth/genomes/GCA_000092045.1.fna,$P/truth/genomes/GCA_002945325.1.fna
+  cat quast/summary/TSV/Genome_fraction.tsv
+  ```
+
+  (the two Gracilibacteria, *Rhizobium etli* and *Methanococcus maripaludis*). Put the four numbers
+  next to the coverages of question 9. Never give MetaQUAST the tomato genome: it is 840 Mb.
 * Repeat parts 1-3 with a `C1` sample and compare the profiles of the two conditions.
 * Look at `$P/precomputed/binning/coassembly_depth.tsv`: plot the coverage of a few contigs across
   the ten samples and see the differential-coverage signal that MetaBAT2 uses.
