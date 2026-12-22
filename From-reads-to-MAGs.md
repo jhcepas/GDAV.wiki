@@ -177,17 +177,24 @@ This takes about **6 minutes**. Start it and read the questions while it runs.
 
    Which organism gets the most coverage, and why is it not the most abundant one? What coverage do
    you need to assemble a bacterial genome, roughly?
-13. Now compare your assembly with the **co-assembly** of all ten samples together.
+13. **What would happen if you had fewer reads?** Predict first, from the coverages you just
+    computed: if the sequencing run had delivered 150,000 pairs instead of 400,000, would the
+    assembly be about a third smaller, or something else? Write down your guess, then find out.
+    It costs 16 seconds at 50,000 pairs.
 
     ```bash
-    seqkit stats -a asm/final.contigs.fa \
-                    $P/precomputed/coassembly/megahit/final.contigs.fa
+    seqkit head -n 50000 $A.1.fq.gz -o small.1.fq.gz
+    seqkit head -n 50000 $A.2.fq.gz -o small.2.fq.gz
+    megahit -1 small.1.fq.gz -2 small.2.fq.gz -o asm_small -t 2 \
+            --min-contig-len 500 --k-list 27,47,67,87
+    seqkit stats -a asm_small/final.contigs.fa asm/final.contigs.fa
     ```
 
-    Look at the longest contig of the co-assembly in particular. What does pooling the ten samples
-    buy you, and why does it work when no single sample has enough depth for anything? What does it
-    cost you? (Think about what happens to the eight *Rhizobium* species, which are 90-95 %
-    identical to each other, and about which samples each of them is actually present in.)
+    Compare the total length and the longest contig with your full assembly. Is the relationship
+    between reads and assembly linear? Explain what you see in terms of coverage per genome and of
+    what a de Bruijn assembler needs in order to extend a contig. What does this tell you about how
+    to plan the sequencing depth of a metagenomics experiment, and why "we will just sequence a bit
+    less and see" is a bad idea?
 
 ## Part 4. Genes on broken contigs (10 min)
 
@@ -236,9 +243,16 @@ is why you have to force the table to see the effect.)
 
 ## Part 5. Which genomes can we reconstruct? (12 min)
 
-Binning groups contigs that belong to the same genome, using their composition (k-mer profile) and
-their **coverage across samples**: contigs of the same organism rise and fall together. This was run
-on the co-assembly, with the ten samples mapped back onto it, and then every bin was checked with
+Your assembly of one sample was not contiguous enough to recover a genome. The way out is to
+**co-assemble**: pool the reads of all ten samples, so that an organism present in all of them
+reaches ten times the depth it had in any one. That co-assembly is precomputed
+(`$P/precomputed/coassembly/megahit/`), and it has an N50 of 6.8 kb and a longest contig of 1.33 Mb,
+against the ~900 bp N50 you got. The price is that the eight *Rhizobium* species, 90-95 % identical
+to each other, collapse into chimeric contigs.
+
+Binning then groups contigs that belong to the same genome, using their composition (k-mer profile)
+and their **coverage across samples**: contigs of the same organism rise and fall together. This was
+run on the co-assembly, with the ten samples mapped back onto it, and then every bin was checked with
 **CheckM2** (completeness and contamination from single-copy marker genes) and compared with the
 genomes that really went into the samples (**skani**, ANI).
 
