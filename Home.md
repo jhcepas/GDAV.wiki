@@ -36,8 +36,8 @@ Exercises are numbered in the order they are given during the course.
 
 ## Software
 
-Install the tools in your own conda environment — each page says how — or use the shared environments on the
-course server:
+Install the tools in your own conda environment (each page says how), or use the shared environments on
+the course server:
 
 | Environment | For |
 |---|---|

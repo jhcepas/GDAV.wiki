@@ -48,9 +48,9 @@ Worth settling for each sequence:
    sequence-based tools leave unannotated. Find it and work out what it is.
 5. **Where would this protein be in the cell?** Look at the first thirty residues.
 
-## Hand in
+## What you should be able to say
 
-A one-page report with:
+Come to the discussion ready to defend three things:
 
 - What you think each protein is, and which of the two you are more confident about.
 - The evidence, with numbers (E-values, identities, coverages, scores) and the tool and database version

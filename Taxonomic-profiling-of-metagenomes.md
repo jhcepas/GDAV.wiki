@@ -160,10 +160,8 @@ one technical and one biological. How would you tell them apart?
 
 ---
 
-## Hand in
+## Next
 
-One file with your answers to Q1–Q9 (Q8 has two parts), and the output of the command you used for Q7.
-
-> **Next:** the same 65 species, but now 20 people, 10 controls and 10 patients with colorectal cancer. In
-> [Comparing microbial communities](Comparing-microbial-communities) you decide which
-> species differ between the two groups, and find out how easy it is to get that wrong.
+The same 65 species, but now 20 people, 10 controls and 10 patients with colorectal cancer. In
+[Comparing microbial communities](Comparing-microbial-communities) you decide which species differ between
+the two groups, and find out how easy it is to get that wrong.

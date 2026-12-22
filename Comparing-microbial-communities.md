@@ -156,10 +156,8 @@ this study cannot establish. Keep them short enough to go in an email.
 
 ---
 
-## Hand in
+## At the end of the session
 
-One file with the answers to Q1–Q13, and `da_results.tsv`.
-
-> At the end of the session you will be given the **true composition** of the 20 samples: which species really
-> changed, by how much, and which ones did not change at all. Compare it with your answers to Q9–Q11 before
-> you read anyone else's.
+You will be given the **true composition** of the 20 samples: which species really changed, by how much,
+and which ones did not change at all. Compare it with your answers to Q9 to Q11 before you read anyone
+else's.
