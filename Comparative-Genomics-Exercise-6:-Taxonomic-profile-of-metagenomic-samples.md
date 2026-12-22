@@ -39,8 +39,10 @@ mkdir -p ~/ex6 && cd ~/ex6                 # work here: /opt/gdav/data is read-o
 
 `export` gives a short name to a long path; **in a new terminal, run these lines again**.
 
-> **One run at a time.** `motus profile` against the full database takes **1 to 2 minutes and about 6 GB of RAM** (longer when several of you run at once).
-> That fits in your share of the server, but only once: do not launch several profiles at the same time, and do
+> **One run at a time.** `motus profile` against the full database takes **about 1.5 minutes and 9 GB of RAM**
+> (3 to 4 minutes when several of you run at once).
+> That is most of your share of the server, so run it through `gdav-motus`, which lets only three of them run at
+> a time and makes the rest wait instead of being killed. Do not launch several profiles at the same time, and do
 > not profile all five samples. You will run one or two yourself and use the precomputed profiles
 > (`$META/ex6/profiles/`) for the rest. They were computed with exactly the commands below.
 
@@ -61,12 +63,14 @@ difference between them, and what do you expect that to do to the profile?
 Now profile one sample. Pick `gut_healthy` (or `mock_even` if you want the fastest one):
 
 ```bash
-motus profile -s $META/ex6/reads/gut_healthy.fastq.gz -n gut_healthy -t 4 -o gut_healthy.motus
+gdav-motus profile -s $META/ex6/reads/gut_healthy.fastq.gz -n gut_healthy -t 4 -o gut_healthy.motus
 ```
 
 - `-s` single-end reads, `-n` the name that will appear in the column header, `-t` threads
-- `-c` report **counts** (inserts mapped to marker genes) instead of relative abundances. Counts are what the
-  statistics of session 9 need; relative abundances you can always compute from them.
+- `gdav-motus` is a wrapper around `motus` that queues the runs of the whole class. Call `motus` directly and you
+  skip the queue: with 36 of you on one machine that is how a run gets killed halfway through.
+- The output is **counts** (inserts mapped to marker genes), which is what the statistics of session 9 need;
+  relative abundances you can always compute from them.
 
 While it runs, read the output of `motus profile -h`. **Q2.** mOTUs maps the reads against ~3.4 million marker
 gene sequences, not against whole genomes. Why does a profiler use ten single-copy genes per species instead of
