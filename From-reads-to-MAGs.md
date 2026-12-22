@@ -147,7 +147,7 @@ python3 $P/scripts/compare_profile.py $P/precomputed/profiling_motus/$A.motus $A
 9. Compare the two scorecards. Kraken2 with the custom database gets 22 of the 23 species with a
    mean error of 0.14 points; mOTUs gets 12, misses 11 and reports 6 taxa that are not in the truth
    table. Before concluding that one tool is better than the other, list what is *unfair* about this
-   comparison — in **both** directions. (What exactly is in each database? Which question is each
+   comparison, in **both** directions. (What exactly is in each database? Which question is each
    tool being asked?)
 10. Three of the organisms mOTUs misses are the two *Candidatus* Gracilibacteria and the two fungi,
     and they are missing for two different reasons. Find out which is which. Which of the two
@@ -230,7 +230,7 @@ done
 ```
 
 (`-p single` trains one model on these contigs and uses the table you ask for. `-p meta`, which you
-used above, picks among pre-trained models by itself and had already chosen the right one — which
+used above, picks among pre-trained models by itself and had already chosen the right one, which
 is why you have to force the table to see the effect.)
 
 16. Table 11 is the standard bacterial code; in table 25 the stop codon TGA codes for glycine. Which

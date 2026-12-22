@@ -4,7 +4,7 @@
 |---|---|
 | **Time** | ~60 min, in pairs |
 | **You need** | The course server: `micromamba activate metagenomics` and `micromamba activate commstats` (R + ALDEx2). Profiles are precomputed |
-| **You will learn** | To measure alpha and beta diversity, to see what sequencing depth does to them, and to find out which species really differ between two groups — twice, with two methods that disagree |
+| **You will learn** | To measure alpha and beta diversity, to see what sequencing depth does to them, and to find out which species really differ between two groups: twice, with two methods that disagree |
 
 ## The case
 
@@ -59,7 +59,7 @@ Pielou's evenness, for every sample, and then compares the two groups with a per
 
 **Q2.** Which group has more species, and is the difference significant? Now look at Shannon and at evenness
 in the same table: do they tell the same story as richness, or a different one? A community can lose
-diversity in two different ways — say which one these patients show.
+diversity in two different ways. Say which one these patients show.
 
 **Q3.** Look at the `counts` row at the bottom of the comparison. Could the difference in Q2 be explained by
 something other than the patients' guts? Say exactly which number makes you suspicious.
@@ -70,7 +70,7 @@ Now give every sample the same sequencing effort and repeat:
 python3 $EX/diversity.py $P --metadata $M --rarefy min
 ```
 
-**Q4.** What happened to the richness comparison — to the size of the difference *and* to its p-value? Which
+**Q4.** What happened to the richness comparison, to the size of the difference *and* to its p-value? Which
 of the two runs would you put in the report to the clinician, and why? Note that the conclusion you would
 have written from the first run is not the same one you would write now.
 
@@ -129,7 +129,7 @@ The script does two things with the same counts:
    **effect size** as well as a p-value.
 
 **Q9.** Read the three lines the script prints at the end. How many species does each method call significant,
-out of how many tested? Write both numbers down before you look at anything else — the difference is the whole
+out of how many tested? Write both numbers down before you look at anything else. The difference is the whole
 point of this exercise.
 
 ```bash
@@ -148,7 +148,7 @@ of them known from the colorectal cancer literature? (One of them should look fa
 
 **Q12.** ALDEx2 reports an `aldex_effect` as well as a q-value, and here **every** species it calls has
 |effect| > 1. The naive test calls many more with effects near zero. Which of the two lists would you rather
-defend in a paper, and why? What is ALDEx2 likely to be *missing* in exchange for that caution — what kind of
+defend in a paper, and why? What is ALDEx2 likely to be *missing* in exchange for that caution? What kind of
 real change would slip past it? (Remember Nearing *et al.* 2022 from session 9.)
 
 **Q13.** Write the two sentences you would send to the clinician: one saying what you found, one saying what

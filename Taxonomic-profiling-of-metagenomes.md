@@ -15,7 +15,7 @@ The five samples are **simulated**, and that is deliberate. We wrote down how ma
 human gut species every sample contains, and generated shotgun reads from the real marker genes of those
 species. Everything downstream is real: you will profile those reads with **mOTUs 4.1 against the complete
 database** (124,300 species, 9 GB), exactly as you would profile a patient. The difference is that at the end
-of the class we can tell you what was really in the tube — and you can measure how much of it you found.
+of the class we can tell you what was really in the tube, and you can measure how much of it you found.
 
 | Sample | What your supervisor tells you |
 |---|---|
@@ -123,7 +123,7 @@ python3 $EX/profile_summary.py $P/gut_healthy.motus $P/gut_antibiotic.motus $P/g
 only that they are now a smaller share of the reads? What extra measurement would settle it?
 
 **Q7.** `gut_bloom` differs from `gut_healthy` in **one** species only: *Akkermansia muciniphila* is 20 times
-more abundant. Look at the other species in the table. Did they change? Write down what you see — this is the
+more abundant. Look at the other species in the table. Did they change? Write down what you see. This is the
 observation session 9 is built on.
 
 ---
@@ -149,7 +149,7 @@ awk -F'\t' 'NR>1 {n++; if ($3 == 0) z++} END {printf "%d of %d mOTUs have no iso
 ```
 
 **Q8b.** What fraction of the species mOTUs can detect has never been cultured? What do you actually know about
-one of those species — its name, its genome, its physiology? And what does that imply about the species your
+one of those species: its name, its genome, its physiology? And what does that imply about the species your
 simulated samples did *not* contain?
 
 Finally, look at the fraction of the counts that mOTUs could not assign to any species (`unassigned` in the
@@ -164,6 +164,6 @@ one technical and one biological. How would you tell them apart?
 
 One file with your answers to Q1–Q9 (Q8 has two parts), and the output of the command you used for Q7.
 
-> **Next:** the same 65 species, but now 20 people — 10 controls and 10 patients with colorectal cancer. In
+> **Next:** the same 65 species, but now 20 people, 10 controls and 10 patients with colorectal cancer. In
 > [Comparing microbial communities](Comparing-microbial-communities) you decide which
 > species differ between the two groups, and find out how easy it is to get that wrong.

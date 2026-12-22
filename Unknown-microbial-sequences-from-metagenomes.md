@@ -9,7 +9,7 @@
 ## The case
 
 Two proteins were recovered from genomes assembled from environmental metagenomes. Nobody has studied
-them. They reach you with no name, no organism and no accession — just `secret_seq1` and `secret_seq2` —
+them. They reach you with no name, no organism and no accession, just `secret_seq1` and `secret_seq2`,
 and the question is the one you will be asked for the rest of your career:
 
 > *"What is this protein, and how sure are you?"*
