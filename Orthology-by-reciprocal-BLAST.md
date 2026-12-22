@@ -1,8 +1,7 @@
-# Orthology by reciprocal BLAST
+# Exercise 1. Orthology by reciprocal BLAST
 
 | | |
 |---|---|
-| **When** | After session 2 (Homology) |
 | **Time** | ~50 min, in pairs |
 | **You need** | BLAST+ in your conda environment: `conda install -c conda-forge -c bioconda blast` |
 | **You will learn** | How to call orthologs with best reciprocal hits, and when that goes wrong |
@@ -148,7 +147,7 @@ Which values change for the human TPH1 hit, which do not, and why?
 ## Closing question
 
 Name the **three situations** where BRH misled you today. What extra information would tell you **when**
-each duplication happened relative to the speciations? *(→ Session 3 and Exercise 2.)*
+each duplication happened relative to the speciations? *(→ Orthology from gene trees.)*
 
 ---
 

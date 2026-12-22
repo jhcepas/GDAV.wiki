@@ -1,9 +1,8 @@
-# From reads to MAGs: the whole metagenomics pipeline
+# Exercise 9. From reads to MAGs
 
 | | |
 |---|---|
-| **When** | After the session on the complete metagenomics pipeline |
-| **Time** | ~70 min, in pairs |
+| **Time** | ~75 min, in pairs (plus an optional part 7) |
 | **You need** | The course server: `micromamba activate metapipe`; reads, databases and precomputed results are already there |
 | **You will learn** | To run a shotgun metagenomics pipeline end to end on one sample, and to measure what each step recovers against a composition you actually know |
 
@@ -24,7 +23,8 @@ question you can never ask with real data: *how much of the truth did I just rec
 | 3 | `megahit`, `seqkit` | what can you assemble, and what can you not? | 12 min |
 | 4 | `prodigal`, `kraken2` | genes on broken contigs, and one organism that does not read the genetic code like us | 10 min |
 | 5 | `metabat2`, `checkm2`, `skani` | which genomes can we actually reconstruct? | 12 min |
-| 6 | precomputed eggNOG | what changed between the two conditions? | 4 min |
+| 6 | precomputed eggNOG | what changed between the two conditions? | 6 min |
+| 7 | `bakta` | annotate the genome you just recovered (optional) | 10 min |
 
 Parts 1 to 4 you run yourself on one sample. Parts 5 and 6 explore results that are already
 computed: a co-assembly of the ten samples, its binning and its annotation do not fit in a class
@@ -127,7 +127,7 @@ Kraken2 asks *which reference genome does this read come from*, using every k-me
 and counts how many copies of each marker it sees. Those markers are about 0.1 % of a genome, so
 mOTUs throws away almost all of your data on purpose, in exchange for abundances that are
 comparable between samples and an explicit **unassigned** fraction for the organisms it cannot name.
-You used it in Exercise 6; here are the same ten samples profiled with mOTUs 4.1 against its full
+You used it in [Taxonomic profiling of metagenomes](Taxonomic-profiling-of-metagenomes); here are the same ten samples profiled with mOTUs 4.1 against its full
 database (124,300 species), already computed: one run needs 9 GB of RAM and 2-4 minutes, and there are only a few mOTUs
 slots on the server.
 
@@ -295,9 +295,59 @@ for s in C0.R0 C0.R1 C1.R0 C1.R1; do
 done
 ```
 
+> **This comparison is deliberately crude.** Counting annotation lines in two samples is not a
+> differential abundance analysis: the assemblies have different sizes, so the denominators are not
+> the same; nothing is rarefied or normalised; there is no statistics of any kind, no replicates
+> used even though we have five per condition, and no multiple-testing correction. Treat the two
+> numbers as a hint that something is worth looking at, never as a result.
+
 22. The difference is large. Is it a difference in **function** or a difference in **who is there**?
     How would you tell the two apart with the data you already produced in parts 2 and 5? And what
     would you tell the agronomist?
+23. List everything that is wrong with the way those numbers were obtained, and say how you would
+    do it properly. Three things to get you started: what is the denominator of "43 *nif* genes",
+    what do the five replicates per condition buy you that two samples do not, and what would you
+    need to correct for if you tested all the functions in the annotation instead of just *nif*?
+24. A better question than "does this function change" is **"do the organisms that carry this
+    function change"**. You already have what you need: the profiles of part 2 give you the
+    abundance of every species in the ten samples, and part 5 tells you which bins carry which
+    genes. Sketch that analysis. Why does it answer the agronomist's question, when counting
+    annotation lines does not?
+
+## Part 7. Annotate the genome you recovered (optional, 10 min)
+
+In part 4 you predicted genes on 700 bp contigs and got fragments. `bin.17` is a different animal:
+1.69 Mb of *Methanococcus* in 14 contigs, 99.7 % complete. That is a **genome**, and it deserves a
+genome annotation pipeline rather than a bare gene caller.
+
+**Bakta** does the whole job: gene calling, functional assignment against curated protein clusters,
+plus tRNAs, rRNAs, ncRNAs, CRISPR arrays and origins of replication. You will need it for the
+final project, so this is the place to meet it.
+
+```bash
+micromamba deactivate && micromamba activate bakta       # its own environment
+mkdir -p ~/metapipe/mag && cd ~/metapipe/mag
+
+bakta --db $BAKTA_DB --threads 2 --prefix bin17 --output . \
+      $P/precomputed/binning/metabat/bin.17.fa
+cat bin17.txt                                            # the summary
+```
+
+It takes about 4 minutes and 2.7 GB. `bin17.tsv` has one line per feature, `bin17.faa` the proteins,
+`bin17.gff3` the coordinates.
+
+**Questions**
+
+25. Compare the summary with what you know is true. *Methanococcus maripaludis* has a 1.66 Mb genome
+    with about 1,800 protein-coding genes. How many CDSs did Bakta call, at what coding density, and
+    how many tRNAs and rRNAs? Is this a genome you would be willing to deposit?
+26. Now look at the **hypothetical** count. Compare it with the number of genes that got a name.
+    Then compare the average protein length here with the one you measured in part 4 on your own
+    contigs. Which of the two numbers improved because the *assembly* is better, and which one
+    depends on the *database*?
+27. Bakta annotates bacteria and archaea with the same pipeline, and this bin is an archaeon. Look
+    for the genes of methanogenesis (`grep -i methyl-coenzyme bin17.tsv`, `grep -i mcr bin17.tsv`).
+    Did it find them? What would you check before claiming in a paper that this MAG is a methanogen?
 
 ## If you have time
 

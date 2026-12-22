@@ -1,8 +1,7 @@
-# Functional annotation of unknown sequences
+# Exercise 4. Functional annotation of unknown sequences
 
 | | |
 |---|---|
-| **When** | After session 6 (Comparative and functional genomics resources) |
 | **Time** | ~50 min, in pairs, then discussion |
 | **You need** | A web browser. Optional: the command-line fallback on the course server (below) |
 | **You will learn** | To combine online resources (BLAST, InterPro, UniProt, KEGG, taxonomy) to say what a protein is, where it comes from, and how sure you are |

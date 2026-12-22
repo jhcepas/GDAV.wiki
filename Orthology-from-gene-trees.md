@@ -1,15 +1,14 @@
-# Orthology from gene trees
+# Exercise 2. Orthology from gene trees
 
 | | |
 |---|---|
-| **When** | Goal 1 after session 3 (Molecular phylogenetics) · Goal 2 after session 4 (Inferring orthology) |
 | **Time** | ~55 min each goal, in pairs |
 | **You need** | BLAST+, MAFFT, IQ-TREE 3 and the Python library [ete4](https://etetoolkit.github.io/ete/) (see Setup) |
 | **You will learn** | Build a gene tree, root it, and read duplications, speciations and orthologs from it |
 
 ## Where we are
 
-In Exercise 1 you used best reciprocal hits (BRH) and found three situations where they mislead you:
+In [Orthology by reciprocal BLAST](Orthology-by-reciprocal-BLAST) you used best reciprocal hits (BRH) and found three situations where they mislead you:
 
 | Situation | Example |
 |---|---|
@@ -20,7 +19,7 @@ In Exercise 1 you used best reciprocal hits (BRH) and found three situations whe
 BLAST scores cannot tell you **when** a duplication happened relative to the speciations. A gene tree can.
 Today you build the trees of two gene families with the same four proteomes:
 
-- **Goal 1**: the aromatic amino acid hydroxylases (TPH1, TPH2, TH, PAH), the family of Exercise 1.
+- **Goal 1**: the aromatic amino acid hydroxylases (TPH1, TPH2, TH, PAH), the family of the reciprocal-BLAST exercise.
 - **Goal 2**: the p53 family (TP53, TP63, TP73), a tumour suppressor family with a story of its own.
 
 ---
@@ -39,7 +38,7 @@ python3 -c "import ete4; print(ete4.__version__)"        # 4.4 or newer
 > `mamba install ...` works the same and is faster. `brotli-python` is there only because the current ete4
 > conda package forgets it.
 
-**2. Get the data** (the proteomes of Exercise 1: Ensembl 116, one protein per gene):
+**2. Get the data** (the same proteomes as the reciprocal-BLAST exercise: Ensembl 116, one protein per gene):
 
 ```bash
 git clone https://github.com/jhcepas/GDAV.git        # or `git -C GDAV pull` if you already have it
@@ -82,7 +81,7 @@ blastp -task blastp -query HUMAN_TPH2.faa -db 4proteomes.blastdb \
 cut -f2 TPH2_homologs.tsv
 ```
 
-1. How many homologs did you find? Is any member of the family of Exercise 1 missing?
+1. How many homologs did you find? Is any member of the family of the reciprocal-BLAST exercise missing?
 
 ### 1.2 Extract the sequences and align them
 
@@ -95,7 +94,7 @@ mafft --auto TPH2_homologs.faa > TPH2_homologs.aln
 
 2. Open `TPH2_homologs.aln` (`less -S`). What is the main difference with the FASTA input? How long is the
    alignment (all sequences now have the same length) compared to the proteins (444-500 aa)?
-3. Find the two elephant fragments of Exercise 1 (`ENSLAFG00000007862` = G3T0S8, and
+3. Find the two elephant fragments seen earlier (`ENSLAFG00000007862` = G3T0S8, and
    `ENSLAFG00000030056`).
    - Which part of the alignment does each one cover? Do they overlap?
    - What will a tree program be able to say about how these two fragments are related to each other?
@@ -168,14 +167,14 @@ Use the **outgroup-rooted** tree (`show(t)`). For every internal node, look at t
 | share no species | **speciation** (S) |
 
 10. What is the relationship between `DANRE|tph1a` and `DANRE|tph1b`? When did the event that separated
-    them happen? Is the node well supported? (Compare with your answer in Exercise 1.)
+    them happen? Is the node well supported? (Compare with your BRH answer.)
 11. What is the relationship between human `TPH1` and `TPH2`? Did their duplication happen before or after
     the split between fish and mammals? Before or after the split from *Ciona*?
 12. What are the zebrafish ortholog(s) of human TPH1? And of human TPH2? Which kind of orthology
     (one-to-one, one-to-many) is each?
 13. Where is the *Ciona* TPH?
     - What is its relationship with human TPH1 and TPH2? How much support does its position have?
-    - In Exercise 1, BRH paired it with TPH1 only: does the tree agree?
+    - With BRH, it paired it with TPH1 only: does the tree agree?
     - Imagine instead that *Ciona* TPH were inside the TPH1 clade: what would that imply about when
       TPH1/TPH2 duplicated, and about *Ciona*?
 14. Where are the two elephant fragments? By the species rule, the node joining `LOXAF|ENSLAFG00000007862`
@@ -261,7 +260,7 @@ p.write(outfile='TP53_midpoint.nwk')
 
 ### 2.4 Trees vs BRH, rooting, and databases
 
-10. Use BLAST as in Exercise 1 to find the best reciprocal hits of human TP53 in the elephant, and of the
+10. Use BLAST as in the reciprocal-BLAST exercise to find the best reciprocal hits of human TP53 in the elephant, and of the
     *Ciona* `p53/p73-a` gene in human:
     ```bash
     grep -A 1 -F 'CIOIN|p53/p73-a|' 4proteomes.faa > CIOIN_p53.faa
@@ -299,7 +298,7 @@ wrong did today's trees show you? *(Think of question 14 of Goal 1 and question 
 ---
 
 <sub>**Files and versions.** Proteomes: Ensembl release 116 (`GDAV/exercises/orthology_brh/data/4proteomes.faa.gz`,
-see Exercise 1). Queries: human TPH2 (ENSP00000329093) and human TP53 (ENSP00000269305, identical to UniProt
+see the reciprocal-BLAST exercise). Queries: human TPH2 (ENSP00000329093) and human TP53 (ENSP00000269305, identical to UniProt
 P04637). Scripts and checksums:
 [`exercises/orthology_trees/`](https://github.com/jhcepas/GDAV/tree/master/exercises/orthology_trees).
 Results obtained with BLAST+ 2.17.0, MAFFT 7.526 (`--auto` chose L-INS-i), IQ-TREE 3.1.4

@@ -1,8 +1,7 @@
-# Comparing taxonomic profiles among samples (diversity, compositionality, ALDEx2)
+# Exercise 8. Comparing microbial communities
 
 | | |
 |---|---|
-| **When** | After session 9 (Metagenomics II: comparing microbial communities) |
 | **Time** | ~60 min, in pairs |
 | **You need** | The course server: `micromamba activate metagenomics` and `micromamba activate commstats` (R + ALDEx2). Profiles are precomputed |
 | **You will learn** | To measure alpha and beta diversity, to see what sequencing depth does to them, and to find out which species really differ between two groups — twice, with two methods that disagree |
@@ -15,7 +14,7 @@ colorectal cancer and 10 controls**, already profiled with mOTUs 4.1, and asks t
 > *"Which bacteria are different in my patients? I want a biomarker."*
 
 Your job is to answer, and to know how much your answer is worth. The samples are the same 65 human gut
-species of [Exercise 6](Comparative-Genomics-Exercise-6:-Taxonomic-profile-of-metagenomic-samples), and they
+species of [Taxonomic profiling of metagenomes](Taxonomic-profiling-of-metagenomes), and they
 are simulated, so at the end of the class you will be told exactly which species really changed. Until then,
 you only have what a real analyst has: the counts and the metadata.
 

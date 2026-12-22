@@ -1,4 +1,4 @@
-# Unknown microbial sequences from metagenomes
+# Exercise 6. Unknown microbial sequences from metagenomes
 
 | | |
 |---|---|

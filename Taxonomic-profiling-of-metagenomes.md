@@ -1,8 +1,7 @@
-# Taxonomic profile of metagenomic samples (mOTUs)
+# Exercise 7. Taxonomic profiling of metagenomes
 
 | | |
 |---|---|
-| **When** | After session 8 (Metagenomics I: introduction and who is there) |
 | **Time** | ~40 min, in pairs |
 | **You need** | The course server: `micromamba activate metagenomics` (mOTUs 4.1). Reads, database and precomputed profiles are already there |
 | **You will learn** | To run a marker-gene profiler, read its output, turn counts into relative abundances, and see what a profile can and cannot tell you |
@@ -166,5 +165,5 @@ one technical and one biological. How would you tell them apart?
 One file with your answers to Q1–Q9 (Q8 has two parts), and the output of the command you used for Q7.
 
 > **Next:** the same 65 species, but now 20 people — 10 controls and 10 patients with colorectal cancer. In
-> [Exercise 7](Comparative-Genomics-Exercise-7:-Comparing-taxonomic-profiles-among-samples) you decide which
+> [Comparing microbial communities](Comparing-microbial-communities) you decide which
 > species differ between the two groups, and find out how easy it is to get that wrong.

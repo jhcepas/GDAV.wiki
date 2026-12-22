@@ -1,6 +1,6 @@
-# Annotation detective
+# Challenge. Annotation detective
 
-*Challenge after session 1 (Comparative genomics). About 30-40 min, alone or in pairs.*
+*About 30-40 min, alone or in pairs.*
 
 You have sequenced the genome of a soil *Streptomyces*. The annotation pipeline calls one of its genes
 **"beta-lactamase"**, and a reviewer of your paper asks: *"what is the evidence that this protein

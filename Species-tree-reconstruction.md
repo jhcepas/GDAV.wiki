@@ -1,8 +1,7 @@
-# Species tree reconstruction: gene trees, supermatrix and ASTRAL
+# Exercise 3. Species tree reconstruction
 
 | | |
 |---|---|
-| **When** | After session 5 (Phylogenomics: gene trees vs. species trees) |
 | **Time** | ~60 min, in pairs |
 | **You need** | MAFFT, IQ-TREE 3, ASTRAL (ASTER package) and the Python library ete4 (see Setup) |
 | **You will learn** | Why gene trees disagree, and how concatenation and summary (coalescent) methods combine them |

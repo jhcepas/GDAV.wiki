@@ -1,8 +1,7 @@
-# Remote homology by structure
+# Exercise 5. Remote homology by structure
 
 | | |
 |---|---|
-| **When** | After session 7 (Structures and AI: homology beyond sequence) |
 | **Time** | ~50 min, alone or in pairs |
 | **You need** | The course server: `micromamba activate structures` (HMMER, BLAST+, Foldseek, TM-align); data and databases are already there |
 | **You will learn** | To read the confidence of a predicted structure (pLDDT, PAE, MSA depth), cut a domain, find remote homologs with Foldseek and compare a ligand pocket with TM-align |
